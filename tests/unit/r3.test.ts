@@ -127,4 +127,28 @@ describe("R3 cost basis", () => {
     expect(out.result).toBe("fire");
     expect(out.reason).toBe("cost_basis_mismatch");
   });
+
+  it("fires on zero claimed average with units held", () => {
+    const snap = baseSnapshot([
+      row(1, 10, 10, 1000, 0),
+      row(2, 10, 20, 1000, 0),
+    ]);
+    // recomputed 100 vs claimed 0 -> diff 100 > allowed max(0, 0.01) -> fire
+    const out = evaluateR3(snap);
+    expect(out.result).toBe("fire");
+    expect(out.reason).toBe("cost_basis_mismatch");
+    expect(out.detail?.["rows_compared"]).toBeGreaterThanOrEqual(1);
+    const maxRatio = out.detail?.["max_deviation_ratio"] as number;
+    expect(Number.isFinite(maxRatio)).toBe(true);
+  });
+
+  it("zero counts as a claimed average for presence", () => {
+    const snap = baseSnapshot([
+      row(1, 10, 10, 1000, null),
+      row(2, 10, 20, 1000, 0),
+    ]);
+    const out = evaluateR3(snap);
+    expect(out.result).not.toBe("not_applicable");
+    expect(out.reason).not.toBe("no_claimed_average_entry");
+  });
 });
