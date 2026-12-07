@@ -13,7 +13,7 @@ function baseSnapshot(
     truncated: false,
     transactions: txs,
     prices,
-    chain: { status: "no_address", address: null, total_lamports: null },
+    chain: { status: "no_address", address: null, total_lamports: null, slot: null },
     holdings: null,
     rule_config: {
       r1_balance_tolerance: 0.5,

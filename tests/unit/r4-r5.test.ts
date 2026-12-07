@@ -13,7 +13,7 @@ function baseSnapshot(
     truncated: false,
     transactions: txs,
     prices: {},
-    chain: { status: "no_address", address: null, total_lamports: null },
+    chain: { status: "no_address", address: null, total_lamports: null, slot: null },
     holdings: null,
     rule_config: {
       r1_balance_tolerance: 0.5,
@@ -76,7 +76,7 @@ describe("R5 chain agreement", () => {
   it("returns unavailable no_published_address", () => {
     const snap = baseSnapshot([row(1, before, 100)], {
       captured_at: captured,
-      chain: { status: "no_address", address: null, total_lamports: null },
+      chain: { status: "no_address", address: null, total_lamports: null, slot: null },
       holdings: 100,
     });
     const out = evaluateR5(snap);
@@ -87,7 +87,7 @@ describe("R5 chain agreement", () => {
   it("returns unavailable on chain_read_failed", () => {
     const snap = baseSnapshot([row(1, before, 100)], {
       captured_at: captured,
-      chain: { status: "error", address: "A", total_lamports: null },
+      chain: { status: "error", address: "A", total_lamports: null, slot: null },
       holdings: 100,
     });
     const out = evaluateR5(snap);
@@ -98,7 +98,7 @@ describe("R5 chain agreement", () => {
   it("fails closed on malformed lamports", () => {
     const snap = baseSnapshot([row(1, before, 100)], {
       captured_at: captured,
-      chain: { status: "ok", address: "A", total_lamports: "not-a-number" },
+      chain: { status: "ok", address: "A", total_lamports: "not-a-number", slot: null },
       holdings: 100,
     });
     const out = evaluateR5(snap);
@@ -109,7 +109,7 @@ describe("R5 chain agreement", () => {
   it("passes on match within tolerance", () => {
     const snap = baseSnapshot([row(1, before, 100)], {
       captured_at: captured,
-      chain: { status: "ok", address: "A", total_lamports: "100000000000" },
+      chain: { status: "ok", address: "A", total_lamports: "100000000000", slot: null },
       holdings: 100,
     });
     const out = evaluateR5(snap);
@@ -121,7 +121,7 @@ describe("R5 chain agreement", () => {
   it("fires on chain_disagreement", () => {
     const snap = baseSnapshot([row(1, before, 100)], {
       captured_at: captured,
-      chain: { status: "ok", address: "A", total_lamports: "200000000000" },
+      chain: { status: "ok", address: "A", total_lamports: "200000000000", slot: null },
       holdings: 100,
     });
     const out = evaluateR5(snap);
@@ -133,7 +133,7 @@ describe("R5 chain agreement", () => {
     // tolerance 1 SOL = 1_000_000_000 lamports; diff exactly 1 SOL passes
     const exact = baseSnapshot([row(1, before, 100)], {
       captured_at: captured,
-      chain: { status: "ok", address: "A", total_lamports: "101000000000" },
+      chain: { status: "ok", address: "A", total_lamports: "101000000000", slot: null },
       holdings: 100,
     });
     expect(evaluateR5(exact).result).toBe("pass");
@@ -141,7 +141,7 @@ describe("R5 chain agreement", () => {
     // diff 1 SOL + 1 lamport fires
     const over = baseSnapshot([row(1, before, 100)], {
       captured_at: captured,
-      chain: { status: "ok", address: "A", total_lamports: "101000000001" },
+      chain: { status: "ok", address: "A", total_lamports: "101000000001", slot: null },
       holdings: 100,
     });
     const out = evaluateR5(over);
@@ -152,7 +152,7 @@ describe("R5 chain agreement", () => {
   it("returns not_applicable with no disclosure before capture", () => {
     const snap = baseSnapshot([row(1, capturedSec + 86400, 100)], {
       captured_at: captured,
-      chain: { status: "ok", address: "A", total_lamports: "100000000000" },
+      chain: { status: "ok", address: "A", total_lamports: "100000000000", slot: null },
       holdings: 100,
     });
     const out = evaluateR5(snap);
@@ -163,7 +163,7 @@ describe("R5 chain agreement", () => {
   it("returns unavailable when holdings is null", () => {
     const snap = baseSnapshot([row(1, before, 100)], {
       captured_at: captured,
-      chain: { status: "ok", address: "A", total_lamports: "100000000000" },
+      chain: { status: "ok", address: "A", total_lamports: "100000000000", slot: null },
       holdings: null,
     });
     const out = evaluateR5(snap);

@@ -83,17 +83,14 @@ describe("seed:fixtures offline", () => {
             n: number;
           }>
         );
-        expect(verdicts).toHaveLength(1);
-        expect(verdicts[0]?.verdict).toBe("anomalous");
+        const byVerdict = new Map(verdicts.map((v) => [v.verdict, v.n]));
+        expect(byVerdict.get("anomalous")).toBe(8);
+        expect(byVerdict.get("unverifiable")).toBe(1);
+        expect(snapshots).toBe(9);
       } finally {
         db.close();
       }
-      for (const name of [
-        "broken-chain",
-        "price-band",
-        "cost-basis",
-        "chain-unavailable",
-      ]) {
+      for (const name of ["broken-chain", "price-band", "cost-basis"]) {
         const text = readFileSync(
           join(process.cwd(), "fixtures/scenarios", `${name}.json`),
           "utf-8",
@@ -102,6 +99,23 @@ describe("seed:fixtures offline", () => {
           expect?: { verdict?: unknown };
         };
         expect(parsed.expect?.verdict).toBe("anomalous");
+        expect(text).not.toContain(SENTINEL_KEY);
+      }
+      {
+        const text = readFileSync(
+          join(process.cwd(), "fixtures/scenarios", "chain-unavailable.json"),
+          "utf-8",
+        );
+        const parsed = JSON.parse(text) as {
+          expect?: { verdict?: unknown; fired?: unknown };
+          chain?: { status?: unknown };
+          fetch?: { errors?: Array<{ scope?: unknown }> };
+        };
+        expect(parsed.expect?.verdict).toBe("unverifiable");
+        expect(parsed.chain?.status).toBe("error");
+        expect(
+          (parsed.fetch?.errors ?? []).some((e) => e.scope === "chain"),
+        ).toBe(true);
         expect(text).not.toContain(SENTINEL_KEY);
       }
       for (const name of MISSING) {

@@ -51,7 +51,7 @@ function cleanSnapshot(): Snapshot {
       tx(2, d2, 10, 20, 1000, 100),
     ],
     prices: { [day1]: 100, [day2]: 100 },
-    chain: { status: "no_address", address: null, total_lamports: null },
+    chain: { status: "no_address", address: null, total_lamports: null, slot: null },
     holdings: 20,
     rule_config: ruleConfig(),
     fetch: { errors: [] },
