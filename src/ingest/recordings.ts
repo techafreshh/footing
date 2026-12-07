@@ -48,7 +48,19 @@ export interface LoadRecordedOptions {
   config: FootingConfig;
 }
 
-function manifestCapturedAt(manifestPath: string): string {
+interface ManifestEntry {
+  recorded_at?: unknown;
+  entity_id?: unknown;
+  cap_limited?: unknown;
+}
+
+type ManifestEntries = Record<string, ManifestEntry>;
+
+// Single hoisted manifest load for loadRecordedSnapshots: one readFileSync +
+// JSON.parse per call, then pure in-memory lookups per entity. The transport
+// keeps its own separate load under the fixture-transport: error namespace;
+// this stays recordings:-namespaced like the checks it replaces.
+function readManifestEntries(manifestPath: string): ManifestEntries {
   let parsed: unknown;
   try {
     parsed = JSON.parse(readFileSync(manifestPath, "utf-8")) as unknown;
@@ -60,16 +72,18 @@ function manifestCapturedAt(manifestPath: string): string {
   if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
     throw new Error(`recordings: manifest at "${manifestPath}" must be an object`);
   }
-  const entries = parsed as Record<
-    string,
-    { recorded_at?: unknown; entity_id?: unknown; cap_limited?: unknown }
-  >;
-  const ids = Object.keys(entries);
-  if (ids.length === 0) {
+  const entries = parsed as ManifestEntries;
+  if (Object.keys(entries).length === 0) {
     throw new Error(`recordings: manifest at "${manifestPath}" has no entries`);
   }
-  const listing = entries["companies-solana"];
-  const stamp = listing?.recorded_at;
+  return entries;
+}
+
+function capturedAtFromEntries(
+  entries: ManifestEntries,
+  manifestPath: string,
+): string {
+  const stamp = entries["companies-solana"]?.recorded_at;
   if (typeof stamp !== "string" || Number.isNaN(Date.parse(stamp))) {
     throw new Error(
       `recordings: manifest at "${manifestPath}" has no companies-solana recorded_at`,
@@ -78,21 +92,14 @@ function manifestCapturedAt(manifestPath: string): string {
   return stamp;
 }
 
-function manifestCapLimited(manifestPath: string, entityId: string): boolean {
-  let parsed: unknown;
+function isCapLimited(entries: ManifestEntries, entityId: string): boolean {
   try {
-    parsed = JSON.parse(readFileSync(manifestPath, "utf-8")) as unknown;
+    return Object.values(entries).some(
+      (entry) => entry.entity_id === entityId && entry.cap_limited === true,
+    );
   } catch {
     return false;
   }
-  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
-    return false;
-  }
-  return Object.values(
-    parsed as Record<string, { entity_id?: unknown; cap_limited?: unknown }>,
-  ).some(
-    (entry) => entry.entity_id === entityId && entry.cap_limited === true,
-  );
 }
 
 // Load the committed recordings, rebuild one canonical snapshot per
@@ -115,7 +122,15 @@ export async function loadRecordedSnapshots(
       `recordings: no listings found under "${options.recordedDir}"`,
     );
   }
-  const capturedAt = manifestCapturedAt(options.manifestPath);
+  const manifestEntries = readManifestEntries(options.manifestPath);
+  const capturedAt = capturedAtFromEntries(manifestEntries, options.manifestPath);
+  // Resolve cap-limited flags once, in memory: the per-entity buildSnapshot
+  // loop below must not touch the filesystem again.
+  const capLimitedByEntity = new Set(
+    enumeration.resolved
+      .map((listing) => listing.entityId)
+      .filter((entityId) => isCapLimited(manifestEntries, entityId)),
+  );
   const clock = fixedClock(capturedAt);
   // Offline price cache without a database handle: the snapshot prices map
   // is what gets stored and replayed, so catalog and seed snapshots carry
@@ -135,7 +150,7 @@ export async function loadRecordedSnapshots(
       listing,
       coinId: options.config.coin,
       historyBodies: bodies,
-      capLimited: manifestCapLimited(options.manifestPath, listing.entityId),
+      capLimited: capLimitedByEntity.has(listing.entityId),
       perPage: options.config.ingest.per_page,
       maxPages: options.config.ingest.max_pages,
       prices: priceCache,
