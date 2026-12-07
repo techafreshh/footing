@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 const DEFAULT_DB_PATH = "./data/footing.sqlite";
 
 export function resolveDbPath(): string {
-  return process.env.FOOTING_DB_PATH ?? DEFAULT_DB_PATH;
+  const value = process.env.FOOTING_DB_PATH;
+  return value !== undefined && value !== "" ? value : DEFAULT_DB_PATH;
 }
 
 function resolveSchemaPath(): string {

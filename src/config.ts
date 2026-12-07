@@ -43,7 +43,8 @@ export type FootingConfig = z.infer<typeof configSchema>;
 const DEFAULT_CONFIG_PATH = "./config/footing.config.json";
 
 export function resolveConfigPath(): string {
-  return process.env.FOOTING_CONFIG_PATH ?? DEFAULT_CONFIG_PATH;
+  const value = process.env.FOOTING_CONFIG_PATH;
+  return value !== undefined && value !== "" ? value : DEFAULT_CONFIG_PATH;
 }
 
 export function loadConfig(path: string = resolveConfigPath()): FootingConfig {

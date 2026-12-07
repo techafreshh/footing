@@ -10,7 +10,8 @@ const config = loadConfig();
 const store = openDatabase();
 const app = createApp({ config, store });
 
-const port = Number(process.env.PORT ?? 3000);
+const rawPort = process.env.PORT;
+const port = rawPort !== undefined && rawPort !== "" ? Number(rawPort) : 3000;
 const hostname = resolveHostname();
 
 serve({ fetch: app.fetch, port, hostname }, () => {

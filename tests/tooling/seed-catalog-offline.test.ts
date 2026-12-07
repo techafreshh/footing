@@ -21,6 +21,7 @@ function cleanEnv(extra: Record<string, string | undefined>): NodeJS.ProcessEnv 
   const env: NodeJS.ProcessEnv = { ...process.env };
   delete env.COINGECKO_API_KEY;
   delete env.COINGECKO_BASE_URL;
+  env.FOOTING_SKIP_DOTENV = "1";
   for (const [key, value] of Object.entries(extra)) {
     if (value === undefined) {
       delete env[key];
