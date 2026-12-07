@@ -116,24 +116,50 @@ describe("GET /verdict/:hash", () => {
     }
   });
 
-  it("returns 404 unknown_verdict for unknown hashes", async () => {
+  it("returns 404 unknown_hash for unknown hashes", async () => {
     const { db } = freshDb();
     try {
       const app = createApp({ config: loadConfig("config/footing.config.json"), store: db });
-      const res = await app.request("/verdict/sha256:doesnotexist");
+      const res = await app.request(`/verdict/sha256:${"0".repeat(64)}`);
       expect(res.status).toBe(404);
       const body = (await res.json()) as { error: { code: string } };
-      expect(body.error.code).toBe("unknown_verdict");
+      expect(body.error.code).toBe("unknown_hash");
     } finally {
       closeDatabase(db);
     }
   });
 
-  it("returns 404 unknown_verdict without a store", async () => {
+  it("returns 400 invalid_hash for malformed hashes", async () => {
+    const { db } = freshDb();
+    try {
+      const app = createApp({ config: loadConfig("config/footing.config.json"), store: db });
+      const res = await app.request("/verdict/sha256:zzzz");
+      expect(res.status).toBe(400);
+      const body = (await res.json()) as { error: { code: string } };
+      expect(body.error.code).toBe("invalid_hash");
+    } finally {
+      closeDatabase(db);
+    }
+  });
+
+  it("returns 400 invalid_entity_id for malformed entity ids", async () => {
+    const { db } = freshDb();
+    try {
+      const app = createApp({ config: loadConfig("config/footing.config.json"), store: db });
+      const res = await app.request("/verdict/BAD_ID!!");
+      expect(res.status).toBe(400);
+      const body = (await res.json()) as { error: { code: string } };
+      expect(body.error.code).toBe("invalid_entity_id");
+    } finally {
+      closeDatabase(db);
+    }
+  });
+
+  it("returns 404 unknown_hash without a store", async () => {
     const app = createApp({ config: loadConfig("config/footing.config.json") });
-    const res = await app.request("/verdict/sha256:anything");
+    const res = await app.request(`/verdict/sha256:${"f".repeat(64)}`);
     expect(res.status).toBe(404);
     const body = (await res.json()) as { error: { code: string } };
-    expect(body.error.code).toBe("unknown_verdict");
+    expect(body.error.code).toBe("unknown_hash");
   });
 });

@@ -1,5 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
 import {
+  getLatestVerdictForEntity as getLatestRow,
   getSnapshotInputs,
   getVerdictJson,
   insertSnapshot,
@@ -21,10 +22,10 @@ export class ReplayMismatchError extends Error {
 }
 
 export class UnknownVerdictError extends Error {
-  readonly code = "unknown_verdict" as const;
+  readonly code = "unknown_hash" as const;
 
   constructor(hash: string) {
-    super(`unknown_verdict: no stored verdict for '${hash}'`);
+    super(`unknown_hash: no stored verdict for '${hash}'`);
     this.name = "UnknownVerdictError";
   }
 }
@@ -55,4 +56,15 @@ export function replayVerdict(db: DatabaseSync, hash: string): string {
     throw new ReplayMismatchError(hash);
   }
   return fresh;
+}
+
+export function getLatestVerdictForEntity(
+  db: DatabaseSync,
+  entityId: string,
+): { hash: string; verdictJson: string } | null {
+  const row = getLatestRow(db, entityId);
+  if (row === null) {
+    return null;
+  }
+  return { hash: row.hash, verdictJson: row.verdictJson };
 }
