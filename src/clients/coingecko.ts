@@ -1,4 +1,5 @@
 import { loadConfig } from "../config.js";
+import type { Transport } from "./transport.js";
 
 export const PRO_API_BASE = "https://pro-api.coingecko.com/api/v3";
 
@@ -78,7 +79,14 @@ export interface FetchWithRetryOptions {
   apiKey?: string;
   maxAttempts?: number;
   minIntervalMs?: number;
+  timeoutMs?: number;
   fetchImpl?: typeof fetch;
+}
+
+const FETCH_TIMEOUT_MS = 15000;
+
+function isRetryableStatus(status: number): boolean {
+  return status === 429 || (status >= 500 && status <= 599);
 }
 
 export async function fetchWithRetry(
@@ -88,6 +96,7 @@ export async function fetchWithRetry(
   const timing = resolveTiming();
   const maxAttempts = options.maxAttempts ?? timing.maxAttempts;
   const minIntervalMs = options.minIntervalMs ?? timing.minIntervalMs;
+  const timeoutMs = options.timeoutMs ?? FETCH_TIMEOUT_MS;
   const fetchImpl = options.fetchImpl ?? fetch;
   let lastError: unknown = null;
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
@@ -98,6 +107,7 @@ export async function fetchWithRetry(
           options.apiKey === undefined || options.apiKey === ""
             ? {}
             : { [API_KEY_HEADER]: options.apiKey },
+        signal: AbortSignal.timeout(timeoutMs),
       });
     } catch (err) {
       lastError = err;
@@ -107,7 +117,7 @@ export async function fetchWithRetry(
       }
       throw err;
     }
-    if (response.status !== 429 || attempt >= maxAttempts) {
+    if (!isRetryableStatus(response.status) || attempt >= maxAttempts) {
       return response;
     }
     await response.arrayBuffer().catch(() => undefined);
@@ -116,4 +126,59 @@ export async function fetchWithRetry(
   throw lastError instanceof Error
     ? lastError
     : new Error("fetchWithRetry: exhausted attempts");
+}
+
+export interface LiveTransportOptions {
+  baseUrl: string;
+  apiKey: string;
+}
+
+async function getJson(url: string, options: LiveTransportOptions): Promise<unknown> {
+  const response = await fetchWithRetry(url, { apiKey: options.apiKey });
+  if (response.status < 200 || response.status >= 300) {
+    throw new Error(
+      `coingecko: GET ${redactUrl(url)} returned HTTP ${response.status}`,
+    );
+  }
+  const text = await response.text();
+  try {
+    return text === "" ? null : (JSON.parse(text) as unknown);
+  } catch {
+    throw new Error(`coingecko: GET ${redactUrl(url)} returned non-JSON body`);
+  }
+}
+
+export function createLiveTransport(options: LiveTransportOptions): Transport {
+  const base = options.baseUrl.replace(/\/+$/, "");
+  return {
+    listCompanies(): Promise<unknown> {
+      return getJson(`${base}/companies/public_treasury/solana`, options);
+    },
+    listGovernments(): Promise<unknown> {
+      return getJson(`${base}/governments/public_treasury/solana`, options);
+    },
+    listEntities(): Promise<unknown> {
+      return getJson(`${base}/entities/list?coin_ids=solana`, options);
+    },
+    historyPage(entityId: string, page: number, perPage: number): Promise<unknown> {
+      const params = new URLSearchParams({
+        per_page: String(perPage),
+        page: String(page),
+      });
+      return getJson(
+        `${base}/public_treasury/${encodeURIComponent(entityId)}/transaction_history?${params.toString()}`,
+        options,
+      );
+    },
+    coinHistory(coinId: string, ddMmYyyy: string): Promise<unknown> {
+      const params = new URLSearchParams({
+        date: ddMmYyyy,
+        localization: "false",
+      });
+      return getJson(
+        `${base}/coins/${encodeURIComponent(coinId)}/history?${params.toString()}`,
+        options,
+      );
+    },
+  };
 }
