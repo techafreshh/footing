@@ -76,3 +76,59 @@ export function getCounts(db: DatabaseSync): LedgerCounts {
     verdicts: countRows(db, "verdicts"),
   };
 }
+
+// Watcher run accounting. The runs table is operational state (started and
+// finished by the same pass), not ledger content: insertRun opens the row
+// and finishRun rewrites that same row by id with INSERT OR REPLACE. The
+// immutable ledger tables above stay INSERT OR IGNORE plus SELECT only.
+export function insertRun(db: DatabaseSync, startedAt: string): number {
+  const result = db
+    .prepare("INSERT INTO runs(started_at, status) VALUES (?, ?)")
+    .run(startedAt, "running");
+  return Number(result.lastInsertRowid);
+}
+
+export function finishRun(
+  db: DatabaseSync,
+  id: number,
+  startedAt: string,
+  finishedAt: string,
+  status: string,
+  statsJson: string,
+): void {
+  db.prepare(
+    "INSERT OR REPLACE INTO runs(id, started_at, finished_at, status, stats_json) VALUES (?, ?, ?, ?, ?)",
+  ).run(id, startedAt, finishedAt, status, statsJson);
+}
+
+export function countRuns(db: DatabaseSync): number {
+  return countRows(db, "runs");
+}
+
+export function countSnapshots(db: DatabaseSync): number {
+  return countRows(db, "snapshots");
+}
+
+// Observed (coin_id, UTC-day) prices. First write wins; misses are never
+// stored, so a stored row is always an observed market price.
+export function upsertPrice(
+  db: DatabaseSync,
+  coinId: string,
+  day: string,
+  priceUsd: number,
+): void {
+  db.prepare(
+    "INSERT OR IGNORE INTO prices(coin_id, day, price_usd) VALUES (?, ?, ?)",
+  ).run(coinId, day, priceUsd);
+}
+
+export function getPrice(
+  db: DatabaseSync,
+  coinId: string,
+  day: string,
+): number | null {
+  const row = db
+    .prepare("SELECT price_usd AS priceUsd FROM prices WHERE coin_id = ? AND day = ?")
+    .get(coinId, day) as { priceUsd: number } | undefined;
+  return row?.priceUsd ?? null;
+}
