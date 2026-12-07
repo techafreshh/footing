@@ -421,7 +421,8 @@
   "chain": {
     "status": "no_address",
     "address": null,
-    "total_lamports": null
+    "total_lamports": null,
+    "slot": null
   },
   "holdings": 2600948,
   "rule_config": {
