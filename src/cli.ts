@@ -23,10 +23,9 @@ Usage: footing watch --once [--db <path>] [--fixture-dir <dir>] [--clock <iso>]
 Options:
   --once             Required: run a single pass and exit.
   --db <path>        SQLite path (default: FOOTING_DB_PATH or ./data/footing.sqlite).
-  --fixture-dir <dir>  Recordings root (default: fixtures/recorded). When set,
-                       the pass reads the committed recordings offline; without
-                       it the pass uses the live API and requires
-                       COINGECKO_API_KEY.
+  --fixture-dir <dir>  Recordings root. When set, the pass reads the committed
+                       recordings offline; without it the pass uses the live
+                       API and requires COINGECKO_API_KEY.
   --clock <iso>      Freeze time at the given ISO timestamp (tests only).
 `;
 
@@ -123,7 +122,7 @@ export async function runWatch(
 }
 
 const isMain =
-  process.argv[1] !== undefined && /src\/cli(\.ts)?$/.test(process.argv[1]);
+  process.argv[1] !== undefined && /cli(\.js|\.ts)?$/.test(process.argv[1]);
 
 if (isMain) {
   runWatch(process.argv.slice(2)).then(
