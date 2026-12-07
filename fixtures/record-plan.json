@@ -2,7 +2,6 @@
   "coin": "solana",
   "per_page": 250,
   "max_pages": 10,
-  "price_dates": ["01-01-2025", "01-06-2025", "01-12-2025"],
   "requests": [
     {
       "id": "entities-list",
@@ -20,33 +19,18 @@
       "path": "/governments/public_treasury/solana"
     },
     {
-      "id": "history-p1",
+      "id": "history-companies",
       "method": "GET",
       "path": "/public_treasury/{entity_id}/transaction_history",
-      "entity_ref": { "from": "companies-solana", "strategy": "first" },
-      "params": { "page": 1, "per_page": 250 }
+      "entity_ref": { "from": "companies-solana", "strategy": "all" },
+      "paginate": true
     },
     {
-      "id": "history-p2",
+      "id": "history-governments",
       "method": "GET",
       "path": "/public_treasury/{entity_id}/transaction_history",
-      "entity_ref": { "from": "companies-solana", "strategy": "first" },
-      "params": { "page": 2, "per_page": 250 }
-    },
-    {
-      "id": "price-01-01-2025",
-      "method": "GET",
-      "path": "/coins/solana/history?date=01-01-2025&localization=false"
-    },
-    {
-      "id": "price-01-06-2025",
-      "method": "GET",
-      "path": "/coins/solana/history?date=01-06-2025&localization=false"
-    },
-    {
-      "id": "price-01-12-2025",
-      "method": "GET",
-      "path": "/coins/solana/history?date=01-12-2025&localization=false"
+      "entity_ref": { "from": "governments-solana", "strategy": "all" },
+      "paginate": true
     }
   ]
 }

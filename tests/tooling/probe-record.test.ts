@@ -77,6 +77,65 @@ function jsonBody(res: import("node:http").ServerResponse, status: number, value
   res.end(text);
 }
 
+const D1_SEC = 1700000000;
+const D1_MS = 1700000000000;
+const D2_SEC = 1700086400;
+
+function historyFor(entity: string, page: number, perPage: number): unknown[] | null {
+  const safePerPage =
+    Number.isFinite(perPage) && perPage > 0 && perPage <= 1000 ? perPage : 2;
+  if (entity === "acme") {
+    if (page === 1) {
+      const items: unknown[] = [];
+      for (let i = 0; i < safePerPage; i += 1) {
+        if (i === 0) {
+          items.push({
+            transaction_date: D1_SEC,
+            holding_net_change: 10,
+            holding_balance: 10,
+          });
+        } else if (i === 1) {
+          items.push({
+            transaction_date: D1_MS,
+            holding_net_change: -5,
+            holding_balance: 5,
+          });
+        } else {
+          items.push({
+            transaction_date: D1_SEC,
+            holding_net_change: 1,
+            holding_balance: 1,
+          });
+        }
+      }
+      return items;
+    }
+    if (page === 2) {
+      return [
+        {
+          transaction_date: D2_SEC,
+          holding_net_change: 3,
+          holding_balance: 8,
+        },
+      ];
+    }
+    return [];
+  }
+  if (entity === "fallback-corp") {
+    if (page === 1) {
+      return [
+        {
+          transaction_date: D2_SEC,
+          holding_net_change: 7,
+          holding_balance: 7,
+        },
+      ];
+    }
+    return [];
+  }
+  return null;
+}
+
 async function startMock(): Promise<MockState> {
   const requests: string[] = [];
   const server = createServer((req, res) => {
@@ -89,39 +148,44 @@ async function startMock(): Promise<MockState> {
     res.setHeader("x-ratelimit-limit", "500");
     res.setHeader("x-ratelimit-remaining", "499");
     if (url.pathname === "/entities/list") {
-      jsonBody(res, 200, [{ id: "solana", name: "Solana" }]);
+      jsonBody(res, 200, [
+        { id: "acme", name: "Acme" },
+        { id: "fallback-corp", name: "fallback corp" },
+      ]);
       return;
     }
     if (url.pathname === "/companies/public_treasury/solana") {
       jsonBody(res, 200, [
-        {
-          id: "mock-company",
-          name: "Mock Company",
-          holding_net_change: -12.5,
-          transaction_date: 1700000000,
-        },
+        { id: "acme", name: "Acme" },
+        { name: "Fallback Corp" },
       ]);
       return;
     }
     if (url.pathname === "/governments/public_treasury/solana") {
-      jsonBody(res, 200, [{ id: "mock-government", name: "Mock Government" }]);
+      jsonBody(res, 200, [{ name: "Ghost Gov" }]);
       return;
     }
     const history = url.pathname.match(
       /^\/public_treasury\/([^/]+)\/transaction_history$/,
     );
     if (history !== null) {
-      if (history[1] === "__footing_probe_missing__") {
+      const entity = decodeURIComponent(history[1] ?? "");
+      if (entity === "__footing_probe_missing__") {
         jsonBody(res, 404, { error: "not found" });
         return;
       }
-      jsonBody(res, 200, [
-        {
-          transaction_date: 1700000000,
-          holding_net_change: 10,
-          holding_balance: 10,
-        },
-      ]);
+      const page = Number(url.searchParams.get("page") ?? "1");
+      const perPage = Number(url.searchParams.get("per_page") ?? "2");
+      const body = historyFor(
+        entity,
+        Number.isFinite(page) ? page : 1,
+        Number.isFinite(perPage) ? perPage : 2,
+      );
+      if (body === null) {
+        jsonBody(res, 404, { error: "unknown entity" });
+        return;
+      }
+      jsonBody(res, 200, body);
       return;
     }
     if (url.pathname === "/coins/solana/history") {
@@ -156,6 +220,90 @@ async function startMock(): Promise<MockState> {
 
 function tmpRoot(prefix: string): string {
   return mkdtempSync(join(tmpdir(), prefix));
+}
+
+function writeTempPlan(
+  dir: string,
+  overrides?: { per_page?: number; max_pages?: number; price_dates?: string[] },
+): string {
+  const plan = {
+    coin: "solana",
+    per_page: overrides?.per_page ?? 2,
+    max_pages: overrides?.max_pages ?? 5,
+    ...(overrides?.price_dates !== undefined
+      ? { price_dates: overrides.price_dates }
+      : {}),
+    requests: [
+      { id: "entities-list", method: "GET", path: "/entities/list?coin_ids=solana" },
+      {
+        id: "companies-solana",
+        method: "GET",
+        path: "/companies/public_treasury/solana",
+      },
+      {
+        id: "governments-solana",
+        method: "GET",
+        path: "/governments/public_treasury/solana",
+      },
+      {
+        id: "history-companies",
+        method: "GET",
+        path: "/public_treasury/{entity_id}/transaction_history",
+        entity_ref: { from: "companies-solana", strategy: "all" },
+        paginate: true,
+      },
+      {
+        id: "history-governments",
+        method: "GET",
+        path: "/public_treasury/{entity_id}/transaction_history",
+        entity_ref: { from: "governments-solana", strategy: "all" },
+        paginate: true,
+      },
+    ],
+  };
+  const file = join(dir, "plan.json");
+  writeFileSync(file, `${JSON.stringify(plan, null, 2)}\n`, "utf-8");
+  return file;
+}
+
+const REQUIRED_ENTRY_KEYS = [
+  "body_sha256",
+  "content_type",
+  "file",
+  "recorded_at",
+  "status",
+  "tool_version",
+  "url",
+];
+
+function assertEntryShape(
+  entries: Record<string, Record<string, unknown>>,
+  id: string,
+): void {
+  const entry = entries[id] as Record<string, unknown>;
+  expect(entry, `manifest entry ${id}`).toBeDefined();
+  for (const key of REQUIRED_ENTRY_KEYS) {
+    expect(entry[key], `${id}.${key}`).toBeDefined();
+  }
+  const allowed = new Set([
+    ...REQUIRED_ENTRY_KEYS,
+    "entity_id",
+    "page",
+    "cap_limited",
+    "unresolved",
+  ]);
+  for (const key of Object.keys(entry)) {
+    expect(allowed.has(key), `${id} unexpected key ${key}`).toBe(true);
+  }
+  expect(entry["status"]).toBe(200);
+  expect(typeof entry["url"]).toBe("string");
+  expect(typeof entry["content_type"]).toBe("string");
+  expect(typeof entry["body_sha256"]).toBe("string");
+  expect(typeof entry["recorded_at"]).toBe("string");
+  expect(typeof entry["tool_version"]).toBe("string");
+  expect(typeof entry["file"]).toBe("string");
+  const bodyText = readFileSync(entry["file"] as string, "utf-8");
+  expect(sha256Hex(bodyText)).toBe(entry["body_sha256"]);
 }
 
 let mock: MockState;
@@ -334,13 +482,225 @@ describe("fixtures:record", () => {
     }
   });
 
-  it("records twice idempotently with a complete manifest and no key leak", async () => {
-    const dir = tmpRoot("footing-record-ok-");
+  it("expands all entities with one entry per page and one price per date", async () => {
+    const dir = tmpRoot("footing-record-expand-");
     try {
       const out = join(dir, "recorded");
       const manifest = join(dir, "manifest.json");
       const gate = join(dir, "gate.md");
       writeFileSync(gate, "notes\nprobe_gate: passed\n", "utf-8");
+      const planFile = writeTempPlan(dir, { per_page: 2, max_pages: 5 });
+      const args = [
+        "--plan",
+        planFile,
+        "--out",
+        out,
+        "--manifest",
+        manifest,
+        "--probe-file",
+        gate,
+        "--base-url",
+        mock.baseUrl,
+      ];
+      const env = cleanEnv({ COINGECKO_API_KEY: SENTINEL_KEY });
+      mock.requests.length = 0;
+      const first = await runCli("scripts/record-fixtures.ts", args, env);
+      expect(first.code).toBe(0);
+      expect(mock.requests.length).toBeGreaterThan(0);
+
+      const entries = JSON.parse(
+        readFileSync(manifest, "utf-8"),
+      ) as Record<string, Record<string, unknown>>;
+      const ids = Object.keys(entries);
+      for (const expected of [
+        "entities-list",
+        "companies-solana",
+        "governments-solana",
+        "history-companies-acme-p1",
+        "history-companies-acme-p2",
+        "history-companies-fallback-corp-p1",
+        "price-14-11-2023",
+        "price-15-11-2023",
+      ]) {
+        expect(ids, `manifest contains ${expected}`).toContain(expected);
+      }
+      expect(ids).toContain("history-governments--unresolved--0");
+      expect(ids.filter((id) => id.startsWith("price-")).sort()).toEqual(
+        ["price-14-11-2023", "price-15-11-2023"],
+      );
+      for (const id of ids) {
+        assertEntryShape(entries, id);
+      }
+      const historyIds = ids.filter((id) => id.startsWith("history-companies-"));
+      expect(historyIds.sort()).toEqual(
+        [
+          "history-companies-acme-p1",
+          "history-companies-acme-p2",
+          "history-companies-fallback-corp-p1",
+        ].sort(),
+      );
+      const historyRequests = mock.requests.filter((r) =>
+        r.includes("/public_treasury/") && r.includes("transaction_history"),
+      );
+      expect(historyRequests.length).toBe(3);
+      for (const r of historyRequests) {
+        expect(r.toLowerCase()).toMatch(/acme|fallback-corp/);
+      }
+      expect(
+        historyRequests.some((r) => r.toLowerCase().includes("ghost")),
+      ).toBe(false);
+
+      const leaked: string[] = [];
+      const scan = (text: string, where: string): void => {
+        if (text.includes(SENTINEL_KEY)) {
+          leaked.push(where);
+        }
+      };
+      scan(readFileSync(manifest, "utf-8"), manifest);
+      for (const id of ids) {
+        const file = entries[id]!["file"] as string;
+        scan(readFileSync(file, "utf-8"), file);
+      }
+      expect(leaked).toEqual([]);
+      expect(mock.baseUrl).not.toContain(LIVE_HOST_DOC);
+
+      mock.requests.length = 0;
+      const second = await runCli("scripts/record-fixtures.ts", args, env);
+      expect(second.code).toBe(0);
+      expect(mock.requests.length).toBe(0);
+      const rerun = JSON.parse(readFileSync(manifest, "utf-8")) as Record<
+        string,
+        Record<string, unknown>
+      >;
+      expect(Object.keys(rerun).sort()).toEqual(ids.sort());
+      for (const id of ids) {
+        expect(rerun[id]!["recorded_at"]).toBe(entries[id]!["recorded_at"]);
+      }
+
+      const forced = await runCli(
+        "scripts/record-fixtures.ts",
+        [...args, "--force"],
+        env,
+      );
+      expect(forced.code).toBe(0);
+      expect(mock.requests.length).toBeGreaterThan(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("marks unresolvable listings unresolved without history requests", async () => {
+    const dir = tmpRoot("footing-record-unresolved-");
+    try {
+      const out = join(dir, "recorded");
+      const manifest = join(dir, "manifest.json");
+      const gate = join(dir, "gate.md");
+      writeFileSync(gate, "probe_gate: passed\n", "utf-8");
+      const planFile = writeTempPlan(dir, { per_page: 2, max_pages: 5 });
+      const args = [
+        "--plan",
+        planFile,
+        "--out",
+        out,
+        "--manifest",
+        manifest,
+        "--probe-file",
+        gate,
+        "--base-url",
+        mock.baseUrl,
+      ];
+      const env = cleanEnv({ COINGECKO_API_KEY: SENTINEL_KEY });
+      mock.requests.length = 0;
+      const result = await runCli("scripts/record-fixtures.ts", args, env);
+      expect(result.code).toBe(0);
+      const entries = JSON.parse(
+        readFileSync(manifest, "utf-8"),
+      ) as Record<string, Record<string, unknown>>;
+      const markers = Object.keys(entries).filter((id) =>
+        id.includes("--unresolved--"),
+      );
+      expect(markers.length).toBeGreaterThan(0);
+      for (const marker of markers) {
+        expect(entries[marker]!["unresolved"]).toBe(true);
+        assertEntryShape(entries, marker);
+      }
+      const historyHits = mock.requests.filter(
+        (r) =>
+          r.includes("/public_treasury/") &&
+          r.includes("transaction_history"),
+      );
+      expect(historyHits.length).toBeGreaterThan(0);
+      for (const hit of historyHits) {
+        expect(hit.toLowerCase()).not.toContain("ghost");
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("marks cap_limited when history exceeds max_pages", async () => {
+    const dir = tmpRoot("footing-record-cap-");
+    try {
+      const out = join(dir, "recorded");
+      const manifest = join(dir, "manifest.json");
+      const gate = join(dir, "gate.md");
+      writeFileSync(gate, "probe_gate: passed\n", "utf-8");
+      const planFile = writeTempPlan(dir, { per_page: 2, max_pages: 1 });
+      const args = [
+        "--plan",
+        planFile,
+        "--out",
+        out,
+        "--manifest",
+        manifest,
+        "--probe-file",
+        gate,
+        "--base-url",
+        mock.baseUrl,
+      ];
+      const env = cleanEnv({ COINGECKO_API_KEY: SENTINEL_KEY });
+      mock.requests.length = 0;
+      const result = await runCli("scripts/record-fixtures.ts", args, env);
+      expect(result.code).toBe(0);
+      const entries = JSON.parse(
+        readFileSync(manifest, "utf-8"),
+      ) as Record<string, Record<string, unknown>>;
+      const capped = Object.entries(entries).filter(
+        ([, entry]) => entry["cap_limited"] === true,
+      );
+      expect(capped.length).toBeGreaterThan(0);
+      for (const [id] of capped) {
+        expect(id).toMatch(/^history-.*-p1$/);
+        assertEntryShape(entries, id);
+        expect(existsSync(entries[id]!["file"] as string)).toBe(true);
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("records the committed plan with derived prices and no fixed dates", async () => {
+    const plan = JSON.parse(readFileSync(PLAN_PATH, "utf-8")) as {
+      price_dates?: string[];
+      requests: Array<{
+        id: string;
+        entity_ref?: { strategy?: string };
+        paginate?: boolean;
+      }>;
+    };
+    const byId = new Map(plan.requests.map((r) => [r.id, r]));
+    expect(byId.get("history-companies")?.entity_ref?.strategy).toBe("all");
+    expect(byId.get("history-governments")?.entity_ref?.strategy).toBe("all");
+    expect(byId.get("history-companies")?.paginate).toBe(true);
+    expect(byId.get("history-governments")?.paginate).toBe(true);
+    expect(plan.price_dates ?? []).toEqual([]);
+
+    const dir = tmpRoot("footing-record-committed-");
+    try {
+      const out = join(dir, "recorded");
+      const manifest = join(dir, "manifest.json");
+      const gate = join(dir, "gate.md");
+      writeFileSync(gate, "probe_gate: passed\n", "utf-8");
       const args = [
         "--plan",
         PLAN_PATH,
@@ -355,86 +715,31 @@ describe("fixtures:record", () => {
       ];
       const env = cleanEnv({ COINGECKO_API_KEY: SENTINEL_KEY });
       mock.requests.length = 0;
-      const first = await runCli("scripts/record-fixtures.ts", args, env);
-      expect(first.code).toBe(0);
-      const firstHits = mock.requests.length;
-      expect(firstHits).toBeGreaterThan(0);
-
-      const plan = JSON.parse(readFileSync(PLAN_PATH, "utf-8")) as {
-        requests: Array<{ id: string }>;
-      };
-      const expectedIds = plan.requests.map((r) => r.id);
-      const manifest_entries = JSON.parse(
+      const result = await runCli("scripts/record-fixtures.ts", args, env);
+      expect(result.code).toBe(0);
+      const entries = JSON.parse(
         readFileSync(manifest, "utf-8"),
       ) as Record<string, Record<string, unknown>>;
-      expect(Object.keys(manifest_entries).sort()).toEqual(
-        [...expectedIds].sort(),
+      const ids = Object.keys(entries);
+      expect(ids).toContain("history-companies-acme-p1");
+      expect(ids).toContain("history-companies-acme-p2");
+      expect(ids.filter((id) => id.startsWith("price-")).sort()).toEqual(
+        ["price-14-11-2023", "price-15-11-2023"],
       );
-      const bodiesBefore = new Map<string, string>();
-      for (const id of expectedIds) {
-        const entry = manifest_entries[id] as Record<string, unknown>;
-        expect(entry).toBeDefined();
-        expect(Object.keys(entry).sort()).toEqual(
-          [
-            "body_sha256",
-            "content_type",
-            "file",
-            "recorded_at",
-            "status",
-            "tool_version",
-            "url",
-          ].sort(),
-        );
-        expect(entry["status"]).toBe(200);
-        expect(typeof entry["url"]).toBe("string");
-        expect(typeof entry["content_type"]).toBe("string");
-        expect(typeof entry["body_sha256"]).toBe("string");
-        expect(typeof entry["recorded_at"]).toBe("string");
-        expect(typeof entry["tool_version"]).toBe("string");
-        expect(typeof entry["file"]).toBe("string");
-        const bodyText = readFileSync(entry["file"] as string, "utf-8");
-        expect(sha256Hex(bodyText)).toBe(entry["body_sha256"]);
-        bodiesBefore.set(id, bodyText);
+      for (const id of ids) {
+        assertEntryShape(entries, id);
       }
-
-      mock.requests.length = 0;
-      const second = await runCli("scripts/record-fixtures.ts", args, env);
-      expect(second.code).toBe(0);
-      expect(mock.requests.length).toBe(0);
-      const rerun = JSON.parse(readFileSync(manifest, "utf-8")) as Record<
-        string,
-        Record<string, unknown>
-      >;
-      expect(Object.keys(rerun).sort()).toEqual([...expectedIds].sort());
-      for (const id of expectedIds) {
-        const firstEntry = manifest_entries[id] as Record<string, unknown>;
-        const againEntry = rerun[id] as Record<string, unknown>;
-        expect(againEntry?.["recorded_at"]).toBe(firstEntry["recorded_at"]);
-        const bodyText = readFileSync(againEntry["file"] as string, "utf-8");
-        expect(bodyText).toBe(bodiesBefore.get(id));
-      }
-
-      const forced = await runCli(
-        "scripts/record-fixtures.ts",
-        [...args, "--force"],
-        env,
-      );
-      expect(forced.code).toBe(0);
-      expect(mock.requests.length).toBeGreaterThan(0);
-
       const leaked: string[] = [];
-      const scan = (text: string, where: string): void => {
-        if (text.includes(SENTINEL_KEY)) {
-          leaked.push(where);
+      if (readFileSync(manifest, "utf-8").includes(SENTINEL_KEY)) {
+        leaked.push(manifest);
+      }
+      for (const id of ids) {
+        const file = entries[id]!["file"] as string;
+        if (readFileSync(file, "utf-8").includes(SENTINEL_KEY)) {
+          leaked.push(file);
         }
-      };
-      scan(readFileSync(manifest, "utf-8"), manifest);
-      for (const id of expectedIds) {
-        const file = (rerun[id] as Record<string, unknown>)["file"] as string;
-        scan(readFileSync(file, "utf-8"), file);
       }
       expect(leaked).toEqual([]);
-      expect(mock.baseUrl).not.toContain(LIVE_HOST_DOC);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
