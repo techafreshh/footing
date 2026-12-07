@@ -27,6 +27,9 @@ describe("/report", () => {
     const res = await app.request("/report");
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toContain("text/html");
+    const text = await res.text();
+    expect(text).toContain("FOOTING");
+    expect(text).toContain("no_runs_yet");
   });
 });
 
