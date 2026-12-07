@@ -1,22 +1,70 @@
 import { Hono } from "hono";
+import type { DatabaseSync } from "node:sqlite";
 import type { FootingConfig } from "../config.js";
-import { ENGINE_VERSION } from "../version.js";
+import { getHealth } from "../services/health-service.js";
+import {
+  ReplayMismatchError,
+  UnknownVerdictError,
+  replayVerdict,
+} from "../services/verdict-service.js";
 
 export type AppDeps = {
   config: FootingConfig;
+  store?: DatabaseSync;
 };
 
 export function createApp(deps: AppDeps): Hono {
-  const { config } = deps;
+  const { config, store } = deps;
   const app = new Hono();
 
   app.get("/health", (c) => {
-    return c.json({
-      status: "degraded",
-      engine_version: ENGINE_VERSION,
-      thresholds: config.rules,
-      warnings: ["no_runs_yet"],
-    });
+    return c.json(getHealth(store, config));
+  });
+
+  app.get("/verdict/:hash", (c) => {
+    const hash = c.req.param("hash");
+    if (store === undefined) {
+      return c.json(
+        {
+          error: {
+            code: "unknown_verdict",
+            message: `No verdict stored for '${hash}'.`,
+          },
+        },
+        404,
+      );
+    }
+    try {
+      const bytes = replayVerdict(store, hash);
+      return new Response(bytes, {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    } catch (err) {
+      if (err instanceof ReplayMismatchError) {
+        return c.json(
+          {
+            error: {
+              code: "replay_mismatch",
+              message: err.message,
+            },
+          },
+          500,
+        );
+      }
+      if (err instanceof UnknownVerdictError) {
+        return c.json(
+          {
+            error: {
+              code: "unknown_verdict",
+              message: err.message,
+            },
+          },
+          404,
+        );
+      }
+      throw err;
+    }
   });
 
   app.get("/report", (c) => {

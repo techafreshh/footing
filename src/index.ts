@@ -1,9 +1,11 @@
 import { serve } from "@hono/node-server";
 import { loadConfig } from "./config.js";
+import { openDatabase } from "./db/database.js";
 import { createApp } from "./http/app.js";
 
 const config = loadConfig();
-const app = createApp({ config });
+const store = openDatabase();
+const app = createApp({ config, store });
 
 const port = Number(process.env.PORT ?? 3000);
 const hostname = process.env.HOST ?? "0.0.0.0";
