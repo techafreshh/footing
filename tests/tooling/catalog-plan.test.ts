@@ -7,7 +7,6 @@ import { describe, expect, it } from "vitest";
 
 const execFileAsync = promisify(execFile);
 const TSX_CLI = join(process.cwd(), "node_modules/tsx/dist/cli.mjs");
-const TOOLING_DIR = join(process.cwd(), "tests/fixtures/tooling");
 const PLAN_PATH = join(process.cwd(), "fixtures/record-plan.json");
 
 async function runCatalog(
@@ -42,15 +41,24 @@ function listFilesRecursive(dir: string, found: string[]): void {
 }
 
 describe("fixtures:catalog", () => {
-  it("prints an entity x rule matrix for the synthetic tooling set", async () => {
-    const result = await runCatalog(["--dir", TOOLING_DIR]);
+  it("prints an entity x rule matrix derived from the committed recordings", async () => {
+    const result = await runCatalog([]);
     expect(result.code).toBe(0);
     const lines = result.stdout.split("\n").filter((l) => l.trim().length > 0);
-    expect(lines.length).toBeGreaterThanOrEqual(2);
-    const withBoth = lines.filter(
-      (l) => l.includes("R1") && l.includes("R4"),
-    );
-    expect(withBoth.length).toBeGreaterThan(0);
+    expect(lines[0]).toBe("entity\tverdict\tR1\tR2\tR3\tR4\tR5");
+    const dataRows = lines
+      .slice(1)
+      .filter((l) => !l.startsWith("unresolved:") && !l.startsWith("coverage:"));
+    expect(dataRows).toHaveLength(8);
+    for (const row of dataRows) {
+      const [, verdict, r1] = row.split("\t");
+      expect(verdict).toBe("anomalous");
+      expect(r1).toBe("fire");
+    }
+    expect(result.stdout).toContain("unresolved: 16 (never guessed)");
+    for (const name of ["clean-chain", "zero-history", "truncated-trail"]) {
+      expect(result.stdout).toContain(name);
+    }
   });
 
   it("fails with a no recordings message on an empty directory", async () => {
