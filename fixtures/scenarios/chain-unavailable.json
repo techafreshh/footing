@@ -1,0 +1,437 @@
+{
+  "entity": {
+    "id": "exodus-movement",
+    "name": "Exodus Movement",
+    "coin": "solana",
+    "type": "company"
+  },
+  "captured_at": "2026-12-07T19:01:32.570Z",
+  "truncated": false,
+  "transactions": [
+    {
+      "seq": 1,
+      "date_unix": 1703980800,
+      "signed_delta": 1787,
+      "holding_balance": 1787,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1821534/000114036124010148/ny20022043x1_1012g.htm#tFS",
+      "type": "buy"
+    },
+    {
+      "seq": 2,
+      "date_unix": 1727654400,
+      "signed_delta": 13,
+      "holding_balance": 1800,
+      "transaction_value_usd": 53194000,
+      "average_entry_value_usd": 4091846.15,
+      "source_url": "https://www.sec.gov/ix?doc=/Archives/edgar/data/1821534/000095017024125820/exod-20240930.htm",
+      "type": "buy"
+    },
+    {
+      "seq": 3,
+      "date_unix": 1733961600,
+      "signed_delta": 100,
+      "holding_balance": 1900,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2024/12/12/2996009/0/en/Exodus-Movement-Inc-Announces-Bitcoin-Holdings-increased-to-over-1-900-Provides-Swap-Volume-Update.html",
+      "type": "buy"
+    },
+    {
+      "seq": 4,
+      "date_unix": 1743379200,
+      "signed_delta": 111,
+      "holding_balance": 2011,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1821534/000095017025069184/exod-ex99_1.htm",
+      "type": "buy"
+    },
+    {
+      "seq": 5,
+      "date_unix": 1749513600,
+      "signed_delta": 27,
+      "holding_balance": 2038,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://x.com/btcNLNico/status/1932398832102355174",
+      "type": "buy"
+    },
+    {
+      "seq": 6,
+      "date_unix": 1753920000,
+      "signed_delta": 2742,
+      "holding_balance": 2742,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2025/08/05/3127219/0/en/Exodus-Movement-Inc-July-2025-Treasury-Update-and-Monthly-Metrics.html",
+      "type": "buy"
+    },
+    {
+      "seq": 7,
+      "date_unix": 1753920000,
+      "signed_delta": 34578,
+      "holding_balance": 34578,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2025/08/05/3127219/0/en/Exodus-Movement-Inc-July-2025-Treasury-Update-and-Monthly-Metrics.html",
+      "type": "buy"
+    },
+    {
+      "seq": 8,
+      "date_unix": 1754352000,
+      "signed_delta": 49,
+      "holding_balance": 2087,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2025/08/05/3127219/0/en/Exodus-Movement-Inc-July-2025-Treasury-Update-and-Monthly-Metrics.html",
+      "type": "buy"
+    },
+    {
+      "seq": 9,
+      "date_unix": 1757289600,
+      "signed_delta": 29,
+      "holding_balance": 2116,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/84/exodus-movement-inc-august-2025-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 10,
+      "date_unix": 1757289600,
+      "signed_delta": 9160,
+      "holding_balance": 43738,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/84/exodus-movement-inc-august-2025-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 11,
+      "date_unix": 1757289600,
+      "signed_delta": 14,
+      "holding_balance": 2756,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/84/exodus-movement-inc-august-2025-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 12,
+      "date_unix": 1759968000,
+      "signed_delta": 7,
+      "holding_balance": 2123,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/85/exodus-movement-inc-september-2025-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 13,
+      "date_unix": 1759968000,
+      "signed_delta": 3764,
+      "holding_balance": 47502,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/85/exodus-movement-inc-september-2025-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 14,
+      "date_unix": 1759968000,
+      "signed_delta": 14,
+      "holding_balance": 2770,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/85/exodus-movement-inc-september-2025-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 15,
+      "date_unix": 1761868800,
+      "signed_delta": 2065,
+      "holding_balance": 49567,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/88/exodus-movement-inc-october-2025-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 16,
+      "date_unix": 1761868800,
+      "signed_delta": 14,
+      "holding_balance": 2784,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/88/exodus-movement-inc-october-2025-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 17,
+      "date_unix": 1761868800,
+      "signed_delta": 24,
+      "holding_balance": 2147,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/88/exodus-movement-inc-october-2025-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 18,
+      "date_unix": 1764460800,
+      "signed_delta": -18517,
+      "holding_balance": 31050,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/94/update----exodus-movement-inc-november-2025-treasury-update-and-monthly-metrics",
+      "type": "sell"
+    },
+    {
+      "seq": 19,
+      "date_unix": 1764460800,
+      "signed_delta": -245,
+      "holding_balance": 1902,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/94/update----exodus-movement-inc-november-2025-treasury-update-and-monthly-metrics",
+      "type": "sell"
+    },
+    {
+      "seq": 20,
+      "date_unix": 1764460800,
+      "signed_delta": 18,
+      "holding_balance": 2802,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/94/update----exodus-movement-inc-november-2025-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 21,
+      "date_unix": 1767139200,
+      "signed_delta": -198,
+      "holding_balance": 1704,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/96/exodus-movement-inc-december-2025-treasury-update-and-monthly-metrics",
+      "type": "sell"
+    },
+    {
+      "seq": 22,
+      "date_unix": 1767139200,
+      "signed_delta": -18577,
+      "holding_balance": 12473,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/96/exodus-movement-inc-december-2025-treasury-update-and-monthly-metrics",
+      "type": "sell"
+    },
+    {
+      "seq": 23,
+      "date_unix": 1767139200,
+      "signed_delta": -904,
+      "holding_balance": 1898,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "Exodus Movement, Inc. December 2025 Treasury Update and Monthly Metrics",
+      "type": "sell"
+    },
+    {
+      "seq": 24,
+      "date_unix": 1769817600,
+      "signed_delta": -11,
+      "holding_balance": 1887,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/97/exodus-movement-inc-january-2026-treasury-update-and-monthly-metrics",
+      "type": "sell"
+    },
+    {
+      "seq": 25,
+      "date_unix": 1769817600,
+      "signed_delta": 1334,
+      "holding_balance": 13807,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/97/exodus-movement-inc-january-2026-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 26,
+      "date_unix": 1769817600,
+      "signed_delta": -10,
+      "holding_balance": 1694,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/97/exodus-movement-inc-january-2026-treasury-update-and-monthly-metrics",
+      "type": "sell"
+    },
+    {
+      "seq": 27,
+      "date_unix": 1772236800,
+      "signed_delta": -1084,
+      "holding_balance": 610,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/101/exodus-movement-inc-march-2026-treasury-update-and-monthly-metrics",
+      "type": "sell"
+    },
+    {
+      "seq": 28,
+      "date_unix": 1772236800,
+      "signed_delta": -47,
+      "holding_balance": 1840,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/101/exodus-movement-inc-march-2026-treasury-update-and-monthly-metrics",
+      "type": "sell"
+    },
+    {
+      "seq": 29,
+      "date_unix": 1772236800,
+      "signed_delta": 1887,
+      "holding_balance": 15694,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/101/exodus-movement-inc-march-2026-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 30,
+      "date_unix": 1774915200,
+      "signed_delta": 18,
+      "holding_balance": 628,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/101/exodus-movement-inc-march-2026-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 31,
+      "date_unix": 1774915200,
+      "signed_delta": 1847,
+      "holding_balance": 17541,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/101/exodus-movement-inc-march-2026-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 32,
+      "date_unix": 1774915200,
+      "signed_delta": 17,
+      "holding_balance": 1857,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/101/exodus-movement-inc-march-2026-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 33,
+      "date_unix": 1777507200,
+      "signed_delta": 15,
+      "holding_balance": 1872,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/114/exodus-movement-inc-april-2026-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 34,
+      "date_unix": 1777507200,
+      "signed_delta": 1,
+      "holding_balance": 629,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/114/exodus-movement-inc-april-2026-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 35,
+      "date_unix": 1777507200,
+      "signed_delta": 1693,
+      "holding_balance": 19234,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/114/exodus-movement-inc-april-2026-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 36,
+      "date_unix": 1780185600,
+      "signed_delta": -439,
+      "holding_balance": 1433,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/118/exodus-movement-inc-may-2026-treasury-update-and-monthly-metrics",
+      "type": "sell"
+    },
+    {
+      "seq": 37,
+      "date_unix": 1780185600,
+      "signed_delta": 27,
+      "holding_balance": 656,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/118/exodus-movement-inc-may-2026-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    },
+    {
+      "seq": 38,
+      "date_unix": 1780185600,
+      "signed_delta": 1439,
+      "holding_balance": 20673,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.exodus.com/investors/news-events/press-releases/detail/118/exodus-movement-inc-may-2026-treasury-update-and-monthly-metrics",
+      "type": "buy"
+    }
+  ],
+  "prices": {
+    "2023-12-31": 101.82989367704002,
+    "2024-09-30": 158.53240629869666,
+    "2024-12-12": 227.42797704698128,
+    "2025-03-31": 124.68140286594496,
+    "2025-06-10": 161.07828408236898,
+    "2025-07-31": 177.80967896677046,
+    "2025-08-05": 169.23693901090616,
+    "2025-09-08": 206.43780404375596,
+    "2025-10-09": 229.091625881658,
+    "2025-10-31": 184.49846534649268,
+    "2025-11-30": 136.02333573557007,
+    "2025-12-31": 124.82656574921522,
+    "2026-01-31": 117.47753461829744,
+    "2026-02-28": 82.04418185445192,
+    "2026-03-31": 82.4461259589699,
+    "2026-04-30": 83.03560020545386,
+    "2026-05-31": 82.68649732797877
+  },
+  "chain": {
+    "status": "no_address",
+    "address": null,
+    "total_lamports": null
+  },
+  "holdings": 20673,
+  "rule_config": {
+    "r1_balance_tolerance": 0.5,
+    "r2_price_band": 0.25,
+    "r3_cost_basis_tolerance": 0.01,
+    "r3_cost_basis_floor_usd": 0.01,
+    "r5_chain_tolerance_sol": 1,
+    "freshness_days": 120
+  },
+  "fetch": {
+    "errors": []
+  },
+  "schema_version": "1",
+  "engine_version": "1.0.0",
+  "expect": {
+    "verdict": "anomalous",
+    "fired": [
+      "R1",
+      "R2"
+    ]
+  }
+}

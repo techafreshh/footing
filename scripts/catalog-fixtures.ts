@@ -1,20 +1,24 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { basename, join } from "node:path";
-import { classify } from "../src/domain/verdict.js";
-import type { Snapshot } from "../src/domain/types.js";
-import { evaluateAllRules } from "../src/rules/index.js";
+import { resolveManifestPath } from "../src/clients/fixture-transport.js";
+import { loadConfig } from "../src/config.js";
+import { loadEnv } from "../src/env.js";
+import {
+  loadRecordedSnapshots,
+  missingScenariosLine,
+} from "../src/ingest/recordings.js";
 
-const USAGE = `footing fixtures:catalog — print an entity x rule (R1-R5) matrix from recordings.
+const USAGE = `footing fixtures:catalog — print an entity x rule (R1-R5) matrix from the recordings.
 
 Usage: npm run fixtures:catalog [-- --dir <path>]
+
+Derives canonical snapshots from fixtures/recorded/ plus
+fixtures/manifest.json through the same ingest normalization the watcher
+uses (zero usd values to null, stable date-ascending order, signed deltas,
+truncated detection), then evaluates R1-R5 per resolved entity. Unresolved
+listings are counted and never guessed.
 
 Options:
   --help         Print this usage and exit 0.
   --dir <path>   Recordings root (default: fixtures/recorded). Read recursively.
-
-Input contract: each *.json file must be Snapshot-shaped (an object with a
-"transactions" array; extra keys such as "synthetic" or "label" are tolerated).
-Files that do not match are skipped silently.
 `;
 
 function isHelp(argv: string[]): boolean {
@@ -31,29 +35,6 @@ function flagValue(argv: string[], name: string): string | undefined {
     throw new Error(`catalog: ${name} requires a value`);
   }
   return value;
-}
-
-function collectJsonFiles(dir: string, found: string[]): void {
-  let entries: string[];
-  try {
-    entries = readdirSync(dir);
-  } catch {
-    return;
-  }
-  for (const entry of entries.sort()) {
-    const full = join(dir, entry);
-    let stat;
-    try {
-      stat = statSync(full);
-    } catch {
-      continue;
-    }
-    if (stat.isDirectory()) {
-      collectJsonFiles(full, found);
-    } else if (stat.isFile() && entry.endsWith(".json")) {
-      found.push(full);
-    }
-  }
 }
 
 export async function runCatalog(
@@ -75,60 +56,60 @@ export async function runCatalog(
     return 1;
   }
 
-  const files: string[] = [];
-  if (existsSync(dir)) {
-    collectJsonFiles(dir, files);
+  loadEnv();
+  let config;
+  try {
+    config = loadConfig();
+  } catch (err) {
+    process.stderr.write(`catalog: ${(err as Error).message}\n`);
+    return 1;
   }
-  const rows: string[] = [];
-  for (const file of files) {
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(readFileSync(file, "utf-8")) as unknown;
-    } catch {
-      continue;
-    }
-    if (
-      parsed === null ||
-      typeof parsed !== "object" ||
-      !Array.isArray((parsed as Record<string, unknown>).transactions)
-    ) {
-      continue;
-    }
-    try {
-      const snapshot = parsed as Snapshot;
-      const outcomes = evaluateAllRules(snapshot);
-      const verdict = classify(snapshot, outcomes);
-      const byId = new Map(outcomes.map((o) => [o.id, o.result]));
-      const entity =
-        snapshot.entity !== null &&
-        typeof snapshot.entity === "object" &&
-        typeof (snapshot.entity as { id?: unknown }).id === "string" &&
-        ((snapshot.entity as { id: string }).id.length > 0)
-          ? (snapshot.entity as { id: string }).id
-          : basename(file, ".json");
-      rows.push(
-        [
-          entity,
-          verdict,
-          byId.get("R1") ?? "?",
-          byId.get("R2") ?? "?",
-          byId.get("R3") ?? "?",
-          byId.get("R4") ?? "?",
-          byId.get("R5") ?? "?",
-        ].join("\t"),
-      );
-    } catch {
-      continue;
-    }
-  }
-  if (rows.length === 0) {
+  let manifestPath: string;
+  try {
+    manifestPath = resolveManifestPath(dir);
+  } catch {
     process.stderr.write(`catalog: no recordings found in ${dir}\n`);
     return 1;
   }
-  process.stdout.write("entity\tverdict\tR1\tR2\tR3\tR4\tR5\n");
-  for (const row of rows) {
-    process.stdout.write(`${row}\n`);
+
+  let universe;
+  try {
+    universe = await loadRecordedSnapshots({
+      recordedDir: dir,
+      manifestPath,
+      config,
+    });
+  } catch (err) {
+    process.stderr.write(`catalog: ${(err as Error).message}\n`);
+    if (/no listings|no entries|missing or invalid/.test((err as Error).message)) {
+      process.stderr.write(`catalog: no recordings found in ${dir}\n`);
+    }
+    return 1;
   }
+  if (universe.evaluated.length === 0) {
+    process.stderr.write(`catalog: no recordings found in ${dir}\n`);
+    return 1;
+  }
+
+  process.stdout.write("entity\tverdict\tR1\tR2\tR3\tR4\tR5\n");
+  for (const item of universe.evaluated) {
+    const byId = new Map(item.outcomes.map((o) => [o.id, o.result]));
+    process.stdout.write(
+      [
+        item.listing.entityId,
+        item.verdict,
+        byId.get("R1") ?? "?",
+        byId.get("R2") ?? "?",
+        byId.get("R3") ?? "?",
+        byId.get("R4") ?? "?",
+        byId.get("R5") ?? "?",
+      ].join("\t") + "\n",
+    );
+  }
+  process.stdout.write(
+    `unresolved: ${universe.unresolved.length} (never guessed)\n`,
+  );
+  process.stdout.write(`${missingScenariosLine()}\n`);
   return 0;
 }
 

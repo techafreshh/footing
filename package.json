@@ -2,6 +2,9 @@
   "name": "footing",
   "version": "0.1.0",
   "private": true,
+  "bin": {
+    "footing": "dist/cli.js"
+  },
   "type": "module",
   "engines": {
     "node": ">=24"
@@ -14,7 +17,8 @@
     "dev": "tsx watch src/index.ts",
     "fixtures:probe": "tsx scripts/probe-api.ts",
     "fixtures:record": "tsx scripts/record-fixtures.ts",
-    "fixtures:catalog": "tsx scripts/catalog-fixtures.ts"
+    "fixtures:catalog": "tsx scripts/catalog-fixtures.ts",
+    "seed:fixtures": "tsx scripts/seed-fixture-db.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

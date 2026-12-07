@@ -1,0 +1,107 @@
+import type { DatabaseSync } from "node:sqlite";
+import type { Transport } from "../clients/transport.js";
+import { getPrice as readStoredPrice, upsertPrice } from "../db/repository.js";
+import { utcDay } from "../rules/r2-price-plausibility.js";
+
+// (coin_id, UTC-day) price cache backed by the DB prices table with the
+// transport coin-history endpoint as the fallback source. The UTC-day key
+// uses the same utcDay derivation as R2 so cache keys and rule lookups
+// agree. Misses resolve to null without throwing; callers leave those days
+// out of the snapshot prices map and R2 reports them unevaluable.
+
+export interface PriceCacheOptions {
+  maxLookups?: number;
+}
+
+export function formatPriceDate(dateUnixSeconds: number): string {
+  const d = new Date(dateUnixSeconds * 1000);
+  const dd = String(d.getUTCDate()).padStart(2, "0");
+  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+  return `${dd}-${mm}-${d.getUTCFullYear()}`;
+}
+
+export function extractUsdPrice(body: unknown): number | null {
+  if (body === null || typeof body !== "object" || Array.isArray(body)) {
+    return null;
+  }
+  const marketData = (body as Record<string, unknown>)["market_data"];
+  if (
+    marketData === null ||
+    typeof marketData !== "object" ||
+    Array.isArray(marketData)
+  ) {
+    return null;
+  }
+  const current = (marketData as Record<string, unknown>)["current_price"];
+  if (current === null || typeof current !== "object" || Array.isArray(current)) {
+    return null;
+  }
+  const usd = (current as Record<string, unknown>)["usd"];
+  if (typeof usd !== "number" || !Number.isFinite(usd) || usd <= 0) {
+    return null;
+  }
+  return usd;
+}
+
+export interface PriceCache {
+  getPrice(coinId: string, dateUnixSeconds: number): Promise<number | null>;
+  lookupCount(): number;
+}
+
+export function createPriceCache(
+  db: DatabaseSync | null,
+  transport: Transport,
+  options: PriceCacheOptions = {},
+): PriceCache {
+  const memory = new Map<string, number | null>();
+  const budget = options.maxLookups ?? Number.POSITIVE_INFINITY;
+  let lookups = 0;
+  return {
+    lookupCount(): number {
+      return lookups;
+    },
+    async getPrice(
+      coinId: string,
+      dateUnixSeconds: number,
+    ): Promise<number | null> {
+      if (typeof dateUnixSeconds !== "number" || !Number.isFinite(dateUnixSeconds)) {
+        return null;
+      }
+      const day = utcDay(dateUnixSeconds);
+      const key = `${coinId}::${day}`;
+      const remembered = memory.get(key);
+      if (remembered !== undefined) {
+        return remembered;
+      }
+      if (db !== null) {
+        const stored = readStoredPrice(db, coinId, day);
+        if (stored !== null) {
+          memory.set(key, stored);
+          return stored;
+        }
+      }
+      if (lookups >= budget) {
+        return null;
+      }
+      lookups += 1;
+      let price: number | null = null;
+      try {
+        const body = await transport.coinHistory(
+          coinId,
+          formatPriceDate(dateUnixSeconds),
+        );
+        price = extractUsdPrice(body);
+      } catch {
+        price = null;
+      }
+      // Cache misses in memory too so each distinct day costs at most one
+      // transport lookup per cache lifetime. Misses are never written to the
+      // DB prices table, which only stores observed prices.
+      memory.set(key, price);
+      if (price !== null && db !== null) {
+        upsertPrice(db, coinId, day, price);
+      }
+      return price;
+    },
+  };
+}
