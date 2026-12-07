@@ -222,7 +222,8 @@ function buildUrl(base: string, request: PlanRequest, entityId?: string): string
     }
     path = path.split("{entity_id}").join(entityId);
   }
-  const url = new URL(path, base.endsWith("/") ? base : `${base}/`);
+  const baseUrl = base.endsWith("/") ? base : `${base}/`;
+  const url = new URL(path.replace(/^\/+/, ""), baseUrl);
   const params = request.params ?? {};
   for (const [key, value] of Object.entries(params)) {
     url.searchParams.set(key, String(value));
@@ -234,13 +235,19 @@ function buildUrl(base: string, request: PlanRequest, entityId?: string): string
 }
 
 function priceUrlForDate(base: string, date: string): string {
-  const url = new URL(
-    "/coins/solana/history",
-    base.endsWith("/") ? base : `${base}/`,
-  );
+  const baseUrl = base.endsWith("/") ? base : `${base}/`;
+  const url = new URL("coins/solana/history", baseUrl);
   url.searchParams.set("date", date);
   url.searchParams.set("localization", "false");
   return url.toString();
+}
+
+function isRequiredListing(request: PlanRequest): boolean {
+  const path = request.path.split("?")[0] ?? request.path;
+  return (
+    path === "/entities/list" ||
+    /^\/(?:companies|governments)\/public_treasury\/[^/]+$/.test(path)
+  );
 }
 
 function pagedBody(body: unknown, perPage: number): boolean {
@@ -718,6 +725,15 @@ export async function runRecord(
         } catch {
           // Leave unparsed; downstream entity resolution will fail loudly.
         }
+        if (isRequiredListing(request)) {
+          const status = manifest.get(entryId)?.status;
+          if (status !== undefined && (status < 200 || status >= 300)) {
+            process.stderr.write(
+              `record: required listing "${entryId}" has HTTP ${status} in the existing manifest; rerun with --force or remove the stale output.\n`,
+            );
+            return 1;
+          }
+        }
         continue;
       }
 
@@ -759,6 +775,16 @@ export async function runRecord(
         file: filePath,
       });
       persistManifest();
+
+      if (
+        isRequiredListing(request) &&
+        (response.status < 200 || response.status >= 300)
+      ) {
+        process.stderr.write(
+          `record: required listing "${entryId}" returned HTTP ${response.status}; aborting before derived history/price requests.\n`,
+        );
+        return 1;
+      }
 
       if (request.paginate === true) {
         const perPage = Number(

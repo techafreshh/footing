@@ -136,10 +136,19 @@ function historyFor(entity: string, page: number, perPage: number): unknown[] | 
   return null;
 }
 
-async function startMock(): Promise<MockState> {
+async function startMock(opts?: {
+  prefix?: string;
+  companiesStatus?: number;
+}): Promise<MockState> {
+  const prefix = opts?.prefix ?? "";
+  const companiesStatus = opts?.companiesStatus ?? 200;
   const requests: string[] = [];
   const server = createServer((req, res) => {
     const url = new URL(req.url ?? "/", "http://mock");
+    const path =
+      prefix !== "" && url.pathname.startsWith(prefix)
+        ? url.pathname.slice(prefix.length)
+        : url.pathname;
     requests.push(`${req.method} ${url.pathname}${url.search}`);
     if (req.headers["x-cg-pro-api-key"] !== SENTINEL_KEY) {
       jsonBody(res, 401, { error: "unauthorized" });
@@ -147,25 +156,31 @@ async function startMock(): Promise<MockState> {
     }
     res.setHeader("x-ratelimit-limit", "500");
     res.setHeader("x-ratelimit-remaining", "499");
-    if (url.pathname === "/entities/list") {
+    if (path === "/entities/list") {
       jsonBody(res, 200, [
         { id: "acme", name: "Acme" },
         { id: "fallback-corp", name: "fallback corp" },
       ]);
       return;
     }
-    if (url.pathname === "/companies/public_treasury/solana") {
-      jsonBody(res, 200, [
-        { id: "acme", name: "Acme" },
-        { name: "Fallback Corp" },
-      ]);
+    if (path === "/companies/public_treasury/solana") {
+      jsonBody(
+        res,
+        companiesStatus,
+        companiesStatus === 200
+          ? [
+              { id: "acme", name: "Acme" },
+              { name: "Fallback Corp" },
+            ]
+          : { error: "not found" },
+      );
       return;
     }
-    if (url.pathname === "/governments/public_treasury/solana") {
+    if (path === "/governments/public_treasury/solana") {
       jsonBody(res, 200, [{ name: "Ghost Gov" }]);
       return;
     }
-    const history = url.pathname.match(
+    const history = path.match(
       /^\/public_treasury\/([^/]+)\/transaction_history$/,
     );
     if (history !== null) {
@@ -188,7 +203,7 @@ async function startMock(): Promise<MockState> {
       jsonBody(res, 200, body);
       return;
     }
-    if (url.pathname === "/coins/solana/history") {
+    if (path === "/coins/solana/history") {
       jsonBody(res, 200, {
         id: "solana",
         symbol: "sol",
@@ -778,6 +793,101 @@ describe("fixtures:record", () => {
       expect(mock.requests.length).toBeGreaterThan(0);
     } finally {
       rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("preserves a base URL path prefix such as /api/v3", async () => {
+    const prefixed = await startMock({ prefix: "/api/v3" });
+    const dir = tmpRoot("footing-record-prefix-");
+    try {
+      const out = join(dir, "recorded");
+      const manifest = join(dir, "manifest.json");
+      const gate = join(dir, "gate.md");
+      writeFileSync(gate, "probe_gate: passed\n", "utf-8");
+      const planFile = writeTempPlan(dir, { per_page: 2, max_pages: 5 });
+      const result = await runCli(
+        "scripts/record-fixtures.ts",
+        [
+          "--plan",
+          planFile,
+          "--out",
+          out,
+          "--manifest",
+          manifest,
+          "--probe-file",
+          gate,
+          "--base-url",
+          `${prefixed.baseUrl}/api/v3`,
+        ],
+        cleanEnv({ COINGECKO_API_KEY: SENTINEL_KEY }),
+      );
+      expect(result.code).toBe(0);
+      const entries = JSON.parse(readFileSync(manifest, "utf-8")) as Record<
+        string,
+        Record<string, unknown>
+      >;
+      for (const [id, entry] of Object.entries(entries)) {
+        expect(
+          String(entry["url"]).startsWith(`${prefixed.baseUrl}/api/v3/`),
+          `${id} keeps /api/v3`,
+        ).toBe(true);
+        assertEntryShape(entries, id);
+      }
+      expect(
+        prefixed.requests.some((r) => r.startsWith("GET /api/v3/entities/list")),
+      ).toBe(true);
+      expect(
+        prefixed.requests.some((r) => r.includes("/api/v3/coins/solana/history")),
+      ).toBe(true);
+      expect(prefixed.requests.every((r) => !r.includes("/api/v3//"))).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+      await prefixed.close();
+    }
+  });
+
+  it("exits nonzero and stops when a required listing is non-2xx", async () => {
+    const broken = await startMock({ companiesStatus: 404 });
+    const dir = tmpRoot("footing-record-listing404-");
+    try {
+      const out = join(dir, "recorded");
+      const manifest = join(dir, "manifest.json");
+      const gate = join(dir, "gate.md");
+      writeFileSync(gate, "probe_gate: passed\n", "utf-8");
+      const planFile = writeTempPlan(dir, { per_page: 2, max_pages: 5 });
+      const result = await runCli(
+        "scripts/record-fixtures.ts",
+        [
+          "--plan",
+          planFile,
+          "--out",
+          out,
+          "--manifest",
+          manifest,
+          "--probe-file",
+          gate,
+          "--base-url",
+          broken.baseUrl,
+        ],
+        cleanEnv({ COINGECKO_API_KEY: SENTINEL_KEY }),
+      );
+      expect(result.code).not.toBe(0);
+      expect(result.stderr).toContain("companies-solana");
+      expect(result.stderr).toContain("404");
+      expect(
+        broken.requests.some((r) => r.includes("transaction_history")),
+      ).toBe(false);
+      expect(
+        broken.requests.some((r) => r.includes("/coins/solana/history")),
+      ).toBe(false);
+      const entries = JSON.parse(readFileSync(manifest, "utf-8")) as Record<
+        string,
+        Record<string, unknown>
+      >;
+      expect(entries["companies-solana"]?.["status"]).toBe(404);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+      await broken.close();
     }
   });
 
