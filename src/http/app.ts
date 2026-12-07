@@ -1,12 +1,11 @@
 import { Hono } from "hono";
 import type { DatabaseSync } from "node:sqlite";
 import type { FootingConfig } from "../config.js";
-import { getHealth } from "../services/health-service.js";
 import {
-  ReplayMismatchError,
-  UnknownVerdictError,
-  replayVerdict,
-} from "../services/verdict-service.js";
+  registerEntityRoutes,
+  registerHealthRoute,
+  registerVerdictRoutes,
+} from "./routes.js";
 
 export type AppDeps = {
   config: FootingConfig;
@@ -17,55 +16,9 @@ export function createApp(deps: AppDeps): Hono {
   const { config, store } = deps;
   const app = new Hono();
 
-  app.get("/health", (c) => {
-    return c.json(getHealth(store, config));
-  });
-
-  app.get("/verdict/:hash", (c) => {
-    const hash = c.req.param("hash");
-    if (store === undefined) {
-      return c.json(
-        {
-          error: {
-            code: "unknown_verdict",
-            message: `No verdict stored for '${hash}'.`,
-          },
-        },
-        404,
-      );
-    }
-    try {
-      const bytes = replayVerdict(store, hash);
-      return new Response(bytes, {
-        status: 200,
-        headers: { "content-type": "application/json" },
-      });
-    } catch (err) {
-      if (err instanceof ReplayMismatchError) {
-        return c.json(
-          {
-            error: {
-              code: "replay_mismatch",
-              message: err.message,
-            },
-          },
-          500,
-        );
-      }
-      if (err instanceof UnknownVerdictError) {
-        return c.json(
-          {
-            error: {
-              code: "unknown_verdict",
-              message: err.message,
-            },
-          },
-          404,
-        );
-      }
-      throw err;
-    }
-  });
+  registerHealthRoute(app, { config, store });
+  registerEntityRoutes(app, { config, store });
+  registerVerdictRoutes(app, { config, store });
 
   app.get("/report", (c) => {
     return c.html(`<!doctype html>

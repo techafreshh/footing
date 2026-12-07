@@ -132,3 +132,105 @@ export function getPrice(
     .get(coinId, day) as { priceUsd: number } | undefined;
   return row?.priceUsd ?? null;
 }
+
+export interface EntityRow {
+  entity_id: string;
+  name: string;
+  coin: string;
+  type: string;
+}
+
+export function listEntitiesOrderedByName(db: DatabaseSync): EntityRow[] {
+  const rows = db
+    .prepare(
+      "SELECT entity_id AS entityId, name AS name, coin AS coin, type AS type FROM entities ORDER BY name ASC",
+    )
+    .all() as Array<{ entityId: string; name: string; coin: string; type: string }>;
+  const mapped: EntityRow[] = rows.map((r) => ({
+    entity_id: r.entityId,
+    name: r.name,
+    coin: r.coin,
+    type: r.type,
+  }));
+  mapped.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  return mapped;
+}
+
+export function getEntityById(
+  db: DatabaseSync,
+  entityId: string,
+): EntityRow | null {
+  const row = db
+    .prepare(
+      "SELECT entity_id AS entityId, name AS name, coin AS coin, type AS type FROM entities WHERE entity_id = ?",
+    )
+    .get(entityId) as
+    | { entityId: string; name: string; coin: string; type: string }
+    | undefined;
+  if (row === undefined) {
+    return null;
+  }
+  return {
+    entity_id: row.entityId,
+    name: row.name,
+    coin: row.coin,
+    type: row.type,
+  };
+}
+
+export interface LatestVerdictRow {
+  hash: string;
+  verdict: string;
+  verdictJson: string;
+  capturedAt: string;
+}
+
+export function getLatestVerdictForEntity(
+  db: DatabaseSync,
+  entityId: string,
+): LatestVerdictRow | null {
+  const row = db
+    .prepare(
+      "SELECT v.hash AS hash, v.verdict AS verdict, v.verdict_json AS verdictJson, s.captured_at AS capturedAt " +
+        "FROM verdicts v JOIN snapshots s ON s.hash = v.hash " +
+        "WHERE v.entity_id = ? ORDER BY s.captured_at DESC, s.rowid DESC LIMIT 1",
+    )
+    .get(entityId) as
+    | { hash: string; verdict: string; verdictJson: string; capturedAt: string }
+    | undefined;
+  return row ?? null;
+}
+
+export interface RunRow {
+  id: number;
+  started_at: string | null;
+  finished_at: string | null;
+  status: string | null;
+  stats_json: string | null;
+}
+
+export function getLastRun(db: DatabaseSync): RunRow | null {
+  const row = db
+    .prepare(
+      "SELECT id AS id, started_at AS startedAt, finished_at AS finishedAt, status AS status, stats_json AS statsJson FROM runs ORDER BY id DESC LIMIT 1",
+    )
+    .get() as
+    | {
+        id: number;
+        startedAt: string | null;
+        finishedAt: string | null;
+        status: string | null;
+        statsJson: string | null;
+      }
+    | undefined;
+  if (row === undefined) {
+    return null;
+  }
+  return {
+    id: row.id,
+    started_at: row.startedAt,
+    finished_at: row.finishedAt,
+    status: row.status,
+    stats_json: row.statsJson,
+  };
+}
