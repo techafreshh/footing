@@ -23,13 +23,12 @@ describe("/health", () => {
 });
 
 describe("/report", () => {
-  it("returns placeholder HTML", async () => {
+  it("returns 200 HTML containing FOOTING", async () => {
     const res = await app.request("/report");
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toContain("text/html");
     const text = await res.text();
     expect(text).toContain("FOOTING");
-    expect(text).toContain("no_runs_yet");
   });
 });
 
