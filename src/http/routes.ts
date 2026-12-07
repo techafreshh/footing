@@ -35,7 +35,7 @@ function jsonBytes(body: string, status: number, cacheControl: string): Response
 
 export function registerEntityRoutes(app: Hono, deps: RouteDeps): void {
   const { config, store } = deps;
-  app.get("/entities", (c) => {
+  app.get("/entities", () => {
     const denominators = getDenominators(store, config);
     const entities =
       store === undefined ? [] : listEntitiesWithVerdicts(store);

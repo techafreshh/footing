@@ -1,0 +1,19 @@
+# systemd oneshot service for a single FOOTING watcher pass.
+# It is triggered by footing-watch.timer every 6 hours; never run by hand
+# against the live API except for a first smoke test:
+#   systemctl start footing-watch.service && journalctl -u footing-watch --since "5 min ago"
+[Unit]
+Description=FOOTING watcher single pass
+Documentation=https://github.com/techafreshh/footing
+After=network-online.target footing.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=footing
+Group=footing
+WorkingDirectory=/var/lib/footing
+ExecStart=/usr/bin/node /opt/footing/dist/cli.js watch --once
+EnvironmentFile=/etc/footing/footing.env
+NoNewPrivileges=true
+PrivateTmp=true

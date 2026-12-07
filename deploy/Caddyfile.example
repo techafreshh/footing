@@ -1,0 +1,7 @@
+# Caddy example: terminate TLS and reverse-proxy to the FOOTING API
+# listening on 127.0.0.1:3000 (see deploy/footing.service).
+# Replace footing.example.org with the real hostname, then `caddy reload`.
+footing.example.org {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}

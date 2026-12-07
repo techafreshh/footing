@@ -108,7 +108,7 @@ function pickWitness(
 
 export async function runSeed(
   argv: string[],
-  env: NodeJS.ProcessEnv = process.env,
+  _env: NodeJS.ProcessEnv = process.env,
 ): Promise<number> {
   if (isHelp(argv)) {
     process.stdout.write(USAGE);
