@@ -57,6 +57,7 @@ export interface SnapshotChain {
   status: "ok" | "no_address" | "error";
   address: string | null;
   total_lamports: string | null;
+  slot: number | null;
 }
 
 export interface SnapshotFetchError {
