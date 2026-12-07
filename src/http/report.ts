@@ -682,7 +682,7 @@ ${detailBlocks}
 }
 
 export function registerReportRoute(app: Hono, deps: ReportDeps): void {
-  app.get("/report", (c) => {
+  app.get("/report", () => {
     const model = buildReportModel(deps.store, deps.config);
     const body = renderReport(model);
     return new Response(body, {
