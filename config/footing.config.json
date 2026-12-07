@@ -1,0 +1,31 @@
+{
+  "coin": "solana",
+  "entities": {
+    "include": [],
+    "exclude": []
+  },
+  "rules": {
+    "r1_balance_tolerance": 0.5,
+    "r2_price_band": 0.25,
+    "r3_cost_basis_tolerance": 0.01,
+    "r3_cost_basis_floor_usd": 0.01,
+    "r5_chain_tolerance_sol": 1.0,
+    "freshness_days": 120
+  },
+  "ingest": {
+    "per_page": 250,
+    "max_pages": 10,
+    "max_price_lookups_per_run": 250
+  },
+  "coingecko": {
+    "min_interval_ms": 250,
+    "max_attempts": 5
+  },
+  "watcher": {
+    "interval_hours": 6
+  },
+  "chain": {
+    "commitment": "finalized",
+    "allowlist": "config/treasury-addresses.json"
+  }
+}
