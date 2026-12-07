@@ -1,6 +1,10 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
+export function resolveHostname(env: NodeJS.ProcessEnv = process.env): string {
+  return env.HOST || "127.0.0.1";
+}
+
 export function loadEnv(dotenvPath?: string): void {
   const target = dotenvPath ?? resolve(process.cwd(), ".env");
   if (!existsSync(target)) {
