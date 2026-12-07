@@ -1,0 +1,17 @@
+# systemd timer owning the 6-hour FOOTING watcher schedule.
+# Install: copy to /etc/systemd/system/footing-watch.timer, then
+#   systemctl daemon-reload && systemctl enable --now footing-watch.timer
+# Check: systemctl list-timers footing-watch.timer
+# The config key watcher.interval_hours (6) documents the same cadence;
+# systemd owns the actual schedule.
+[Unit]
+Description=FOOTING watcher every 6 hours
+Documentation=https://github.com/techafreshh/footing
+
+[Timer]
+OnCalendar=*-*-* 00/6:00:00
+Persistent=true
+Unit=footing-watch.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,25 @@
+# systemd service for the FOOTING HTTP API.
+# Install: copy to /etc/systemd/system/footing.service, then
+#   systemctl daemon-reload && systemctl enable --now footing.service
+# The service runs the compiled server (npm run build) as the unprivileged
+# `footing` user. Secrets live only in /etc/footing/footing.env (mode 0600).
+[Unit]
+Description=FOOTING reconciliation API
+Documentation=https://github.com/techafreshh/footing
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=footing
+Group=footing
+WorkingDirectory=/var/lib/footing
+ExecStart=/usr/bin/node /opt/footing/dist/index.js
+EnvironmentFile=/etc/footing/footing.env
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
