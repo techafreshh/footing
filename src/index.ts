@@ -1,7 +1,10 @@
 import { serve } from "@hono/node-server";
+import { loadEnv } from "./env.js";
 import { loadConfig } from "./config.js";
 import { openDatabase } from "./db/database.js";
 import { createApp } from "./http/app.js";
+
+loadEnv();
 
 const config = loadConfig();
 const store = openDatabase();
