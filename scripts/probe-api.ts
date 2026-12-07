@@ -230,32 +230,162 @@ function entitlementNote(calls: ProbedCall[]): string {
     .join("\n");
 }
 
-function resolveEntityId(listing: unknown): string {
-  const candidates: unknown[] = Array.isArray(listing)
-    ? listing
-    : listing !== null && typeof listing === "object"
-      ? (
-        (Object.values(listing as Record<string, unknown>).find((v) =>
-          Array.isArray(v),
-        ) as unknown[]) ?? []
-      )
-      : [];
+function extractProbeRows(body: unknown): unknown[] {
+  if (Array.isArray(body)) {
+    return body;
+  }
+  if (body !== null && typeof body === "object") {
+    const found = Object.values(body as Record<string, unknown>).find((v) =>
+      Array.isArray(v),
+    ) as unknown[] | undefined;
+    return found ?? [];
+  }
+  return [];
+}
+
+function probeRowId(row: unknown): string | undefined {
+  if (row === null || typeof row !== "object" || Array.isArray(row)) {
+    return undefined;
+  }
+  const record = row as Record<string, unknown>;
   for (const key of ["id", "entity_id", "slug"] as const) {
-    for (const item of candidates) {
-      if (
-        item !== null &&
-        typeof item === "object" &&
-        typeof (item as Record<string, unknown>)[key] === "string" &&
-        ((item as Record<string, unknown>)[key] as string).length > 0
-      ) {
-        return (item as Record<string, unknown>)[key] as string;
-      }
+    const value = record[key];
+    if (typeof value === "string" && value.length > 0) {
+      return value;
     }
   }
-  throw new Error(
-    "probe: companies listing has no id/entity_id/slug field to resolve the history entity id",
-  );
+  return undefined;
 }
+
+function probeRowName(row: unknown): string | undefined {
+  if (row === null || typeof row !== "object" || Array.isArray(row)) {
+    return undefined;
+  }
+  const record = row as Record<string, unknown>;
+  for (const key of [
+    "name",
+    "company_name",
+    "entity_name",
+    "government_name",
+  ] as const) {
+    const value = record[key];
+    if (typeof value === "string" && value.trim().length > 0) {
+      return value;
+    }
+  }
+  return undefined;
+}
+
+function topLevelKeysOf(value: unknown): string {
+  if (Array.isArray(value)) {
+    return "(bare array)";
+  }
+  if (value !== null && typeof value === "object") {
+    const keys = Object.keys(value as Record<string, unknown>);
+    return keys.length > 0 ? keys.join(", ") : "(empty object)";
+  }
+  return `(scalar ${typeof value})`;
+}
+
+function firstRowKeysOf(body: unknown): string {
+  const rows = extractProbeRows(body);
+  if (rows.length === 0) {
+    return "(no rows)";
+  }
+  const first = rows[0];
+  if (first !== null && typeof first === "object" && !Array.isArray(first)) {
+    const keys = Object.keys(first as Record<string, unknown>);
+    return keys.length > 0 ? keys.join(", ") : "(empty object)";
+  }
+  return `(non-object ${typeof first})`;
+}
+
+function rowCountOf(body: unknown): number {
+  return extractProbeRows(body).length;
+}
+
+type HistoryResolution =
+  | { entityId: string }
+  | { unresolvedReason: string };
+
+function resolveHistoryEntity(
+  companiesBody: unknown,
+  governmentsBody: unknown,
+  entitiesBody: unknown,
+): HistoryResolution {
+  const companyRows = extractProbeRows(companiesBody);
+  const governmentRows = extractProbeRows(governmentsBody);
+  const authorityRows = extractProbeRows(entitiesBody);
+  for (const row of companyRows) {
+    const direct = probeRowId(row);
+    if (direct !== undefined) {
+      return { entityId: direct };
+    }
+  }
+  for (const row of governmentRows) {
+    const direct = probeRowId(row);
+    if (direct !== undefined) {
+      return { entityId: direct };
+    }
+  }
+  function uniqueNameMatch(name: string | undefined): string | undefined {
+    if (name === undefined || authorityRows.length === 0) {
+      return undefined;
+    }
+    const wanted = name.trim().toLowerCase();
+    const matches = authorityRows.filter((candidate) => {
+      const candidateName = probeRowName(candidate);
+      if (candidateName === undefined) {
+        return false;
+      }
+      return candidateName.trim().toLowerCase() === wanted;
+    });
+    if (matches.length === 1) {
+      return probeRowId(matches[0]);
+    }
+    return undefined;
+  }
+  for (const row of companyRows) {
+    if (probeRowId(row) !== undefined) {
+      continue;
+    }
+    const matched = uniqueNameMatch(probeRowName(row));
+    if (matched !== undefined) {
+      return { entityId: matched };
+    }
+  }
+  for (const row of governmentRows) {
+    if (probeRowId(row) !== undefined) {
+      continue;
+    }
+    const matched = uniqueNameMatch(probeRowName(row));
+    if (matched !== undefined) {
+      return { entityId: matched };
+    }
+  }
+  return {
+    unresolvedReason:
+      "probe: companies listing has no id/entity_id/slug field to resolve the history entity id; " +
+      "no unique case-insensitive name match in entities/list",
+  };
+}
+
+const LISTING_LABELS = new Set([
+  "Treasury listing (companies)",
+  "Entities list",
+  "Treasury listing (governments)",
+]);
+
+const REQUIRED_OK_LABELS = [
+  "Treasury listing (companies)",
+  "Entities list",
+  "Treasury listing (governments)",
+  "Transaction history page 1",
+  "Transaction history page 2",
+  "Coin history price",
+] as const;
+
+const NEGATIVE_LABEL = "NEGATIVE unknown entity (404 behavior)";
 
 function renderDocument(calls: ProbedCall[], gate: string): string {
   const lines: string[] = [];
@@ -269,6 +399,17 @@ function renderDocument(calls: ProbedCall[], gate: string): string {
       "never written to this document; URLs below are redacted.",
   );
   lines.push("");
+  lines.push("## Entity resolution");
+  lines.push("");
+  lines.push(
+    "The live companies listing currently has no entity IDs (rows carry " +
+      "name, symbol, country and holding fields but no id/entity_id/slug), " +
+      "so exact name matching is the only resolution path. The probe resolves " +
+      "the history entity in order: direct id/entity_id/slug from the " +
+      "companies listing, then the governments listing, then a unique " +
+      "case-insensitive name match against entities/list.",
+  );
+  lines.push("");
   for (const call of calls) {
     lines.push(`## ${call.label}`);
     lines.push("");
@@ -276,6 +417,11 @@ function renderDocument(calls: ProbedCall[], gate: string): string {
     lines.push(`- Status: ${call.status}`);
     lines.push(`- Content-Type: ${call.contentType || "(missing)"}`);
     lines.push(`- Top-level shape: ${summarizeShape(call.bodyJson, 2)}`);
+    if (LISTING_LABELS.has(call.label)) {
+      lines.push(`- Top-level keys: ${topLevelKeysOf(call.bodyJson)}`);
+      lines.push(`- First-row keys: ${firstRowKeysOf(call.bodyJson)}`);
+      lines.push(`- Row count: ${rowCountOf(call.bodyJson)}`);
+    }
     lines.push(`- First-item sample: \`${firstItemSample(call.bodyJson)}\``);
     const dates: string[] = [];
     sniffDateFields(call.bodyJson, dates);
@@ -291,6 +437,17 @@ function renderDocument(calls: ProbedCall[], gate: string): string {
       `- Rate-limit headers: ${rateEntries.length > 0 ? rateEntries.map(([k, v]) => `${k}=${v}`).join(", ") : "(none observed)"}`,
     );
     lines.push("");
+  }
+  const seen = new Set(calls.map((c) => c.label));
+  for (const missing of ["Transaction history page 1", "Transaction history page 2"] as const) {
+    if (!seen.has(missing)) {
+      lines.push(`## ${missing} (not attempted)`);
+      lines.push("");
+      lines.push(
+        `- Status: not attempted — no history entity could be resolved, so no HTTP request was possible.`,
+      );
+      lines.push("");
+    }
   }
   lines.push("## Entitlement errors");
   lines.push("");
@@ -357,59 +514,111 @@ export async function runProbe(
     };
   }
 
+  const calls: ProbedCall[] = [];
+  let pendingGate = "probe_gate: FAILED: probe did not complete";
+
+  function writeProbeDoc(): void {
+    mkdirSync(dirname(outPath), { recursive: true });
+    writeFileSync(outPath, renderDocument(calls, pendingGate), "utf-8");
+  }
+
   try {
     const companies = await get(
       "Treasury listing (companies)",
       "/companies/public_treasury/solana",
     );
-    let entityId: string;
-    try {
-      entityId = resolveEntityId(companies.bodyJson);
-    } catch (err) {
-      process.stderr.write(`${(err as Error).message}\n`);
+    calls.push(companies);
+    const entities = await get(
+      "Entities list",
+      "/entities/list?coin_ids=solana",
+    );
+    calls.push(entities);
+    const governments = await get(
+      "Treasury listing (governments)",
+      "/governments/public_treasury/solana",
+    );
+    calls.push(governments);
+    const resolution = resolveHistoryEntity(
+      companies.bodyJson,
+      governments.bodyJson,
+      entities.bodyJson,
+    );
+    if ("unresolvedReason" in resolution) {
+      const coin = await get(
+        "Coin history price",
+        `/coins/solana/history?date=${PRICE_PROBE_DATE}&localization=false`,
+      );
+      calls.push(coin);
+      const negative = await get(
+        NEGATIVE_LABEL,
+        `/public_treasury/${MISSING_ENTITY}/transaction_history?page=1&per_page=250`,
+      );
+      calls.push(negative);
+      pendingGate = `probe_gate: FAILED: ${resolution.unresolvedReason}`;
+      writeProbeDoc();
+      process.stderr.write(`probe: ${resolution.unresolvedReason}\n`);
       return 1;
     }
-    const calls: ProbedCall[] = [
-      companies,
-      await get("Entities list", "/entities/list?coin_ids=solana"),
-      await get(
-        "Treasury listing (governments)",
-        "/governments/public_treasury/solana",
-      ),
+    const entityId = resolution.entityId;
+    calls.push(
       await get(
         "Transaction history page 1",
         `/public_treasury/${entityId}/transaction_history?page=1&per_page=250`,
       ),
+    );
+    calls.push(
       await get(
         "Transaction history page 2",
         `/public_treasury/${entityId}/transaction_history?page=2&per_page=250`,
       ),
+    );
+    calls.push(
       await get(
         "Coin history price",
         `/coins/solana/history?date=${PRICE_PROBE_DATE}&localization=false`,
       ),
+    );
+    calls.push(
       await get(
-        "NEGATIVE unknown entity (404 behavior)",
+        NEGATIVE_LABEL,
         `/public_treasury/${MISSING_ENTITY}/transaction_history?page=1&per_page=250`,
       ),
-    ];
-    const required = calls.filter((c) => !c.label.startsWith("NEGATIVE"));
-    const failed = required.filter((c) => c.status < 200 || c.status >= 300);
-    const gate =
-      failed.length === 0
+    );
+    const byLabel = new Map(calls.map((c) => [c.label, c] as const));
+    const problems: string[] = [];
+    for (const label of REQUIRED_OK_LABELS) {
+      const call = byLabel.get(label);
+      if (call === undefined) {
+        problems.push(`${label} → not attempted`);
+      } else if (call.status < 200 || call.status >= 300) {
+        problems.push(`${label} → HTTP ${call.status}`);
+      }
+    }
+    const negativeCall = byLabel.get(NEGATIVE_LABEL);
+    if (negativeCall === undefined) {
+      problems.push(`${NEGATIVE_LABEL} → not attempted`);
+    } else if (negativeCall.status !== 404) {
+      problems.push(`${NEGATIVE_LABEL} → HTTP ${negativeCall.status} (expected 404)`);
+    }
+    pendingGate =
+      problems.length === 0
         ? "probe_gate: passed"
-        : `probe_gate: FAILED: ${failed.map((c) => `${c.label} → HTTP ${c.status}`).join("; ")}`;
-    mkdirSync(dirname(outPath), { recursive: true });
-    writeFileSync(outPath, renderDocument(calls, gate), "utf-8");
-    if (failed.length > 0) {
-      process.stderr.write(
-        `probe: required call(s) failed: ${failed.map((c) => `${c.label} → HTTP ${c.status}`).join("; ")}\n`,
-      );
+        : `probe_gate: FAILED: ${problems.join("; ")}`;
+    writeProbeDoc();
+    if (problems.length > 0) {
+      process.stderr.write(`probe: ${problems.join("; ")}\n`);
       return 1;
     }
     return 0;
   } catch (err) {
-    process.stderr.write(`probe: ${(err as Error).message}\n`);
+    const message = (err as Error).message;
+    pendingGate = `probe_gate: FAILED: ${message}`;
+    try {
+      writeProbeDoc();
+    } catch {
+      // If the document cannot be written there is nothing further to record.
+    }
+    process.stderr.write(`probe: ${message}\n`);
     return 1;
   }
 }

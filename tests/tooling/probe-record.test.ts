@@ -218,6 +218,92 @@ async function startMock(): Promise<MockState> {
   };
 }
 
+async function startProbeMock(opts: {
+  companies: unknown;
+  entities: unknown;
+  governments: unknown;
+}): Promise<MockState> {
+  const requests: string[] = [];
+  const server = createServer((req, res) => {
+    const url = new URL(req.url ?? "/", "http://mock");
+    requests.push(`${req.method} ${url.pathname}${url.search}`);
+    if (req.headers["x-cg-pro-api-key"] !== SENTINEL_KEY) {
+      jsonBody(res, 401, { error: "unauthorized" });
+      return;
+    }
+    res.setHeader("x-ratelimit-limit", "500");
+    res.setHeader("x-ratelimit-remaining", "499");
+    if (url.pathname === "/entities/list") {
+      jsonBody(res, 200, opts.entities);
+      return;
+    }
+    if (url.pathname === "/companies/public_treasury/solana") {
+      jsonBody(res, 200, opts.companies);
+      return;
+    }
+    if (url.pathname === "/governments/public_treasury/solana") {
+      jsonBody(res, 200, opts.governments);
+      return;
+    }
+    const history = url.pathname.match(
+      /^\/public_treasury\/([^/]+)\/transaction_history$/,
+    );
+    if (history !== null) {
+      const entity = decodeURIComponent(history[1] ?? "");
+      if (entity === "__footing_probe_missing__") {
+        jsonBody(res, 404, { error: "not found" });
+        return;
+      }
+      const rows = Array.isArray(opts.entities)
+        ? (opts.entities as Array<Record<string, unknown>>)
+        : [];
+      const known = rows.some((row) => row["id"] === entity);
+      if (!known) {
+        jsonBody(res, 404, { error: "unknown entity" });
+        return;
+      }
+      const page = Number(url.searchParams.get("page") ?? "1");
+      if (page === 2) {
+        jsonBody(res, 200, [
+          { transaction_date: D2_SEC, holding_net_change: 3 },
+        ]);
+        return;
+      }
+      jsonBody(res, 200, [
+        { transaction_date: D1_SEC, holding_net_change: 10 },
+      ]);
+      return;
+    }
+    if (url.pathname === "/coins/solana/history") {
+      jsonBody(res, 200, {
+        id: "solana",
+        symbol: "sol",
+        market_data: { current_price: { usd: 100 } },
+      });
+      return;
+    }
+    jsonBody(res, 404, { error: "unknown mock path" });
+  });
+  await new Promise<void>((resolve) => {
+    server.listen(0, "127.0.0.1", () => resolve());
+  });
+  const port = (server.address() as AddressInfo).port;
+  return {
+    baseUrl: `http://127.0.0.1:${port}`,
+    requests,
+    close: () =>
+      new Promise<void>((resolve, reject) => {
+        server.close((err) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve();
+          }
+        });
+      }),
+  };
+}
+
 function tmpRoot(prefix: string): string {
   return mkdtempSync(join(tmpdir(), prefix));
 }
@@ -375,6 +461,112 @@ describe("fixtures:probe", () => {
         expect(doc).toContain(endpoint);
       }
     } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("falls back to entities/list name match for history pages 1 and 2", async () => {
+    const fallback = await startProbeMock({
+      companies: [
+        {
+          name: "Fallback Corp",
+          symbol: "FBC",
+          country: "US",
+          total_holdings: 5,
+          total_entry_value_usd: 50,
+          total_current_value_usd: 60,
+          percentage_of_total_supply: 0.01,
+        },
+      ],
+      entities: [
+        { id: "fallback-corp", symbol: "FBC", name: "fallback corp", country: "US", figi: "BBG000" },
+      ],
+      governments: [{ name: "Ghost Gov" }],
+    });
+    const dir = tmpRoot("footing-probe-fallback-");
+    try {
+      const out = join(dir, "api-probe.md");
+      const result = await runCli(
+        "scripts/probe-api.ts",
+        ["--out", out, "--base-url", fallback.baseUrl],
+        cleanEnv({ COINGECKO_API_KEY: SENTINEL_KEY }),
+      );
+      expect(result.code).toBe(0);
+      const historyHits = fallback.requests.filter((r) =>
+        r.includes("/public_treasury/fallback-corp/transaction_history"),
+      );
+      expect(historyHits.some((r) => r.includes("page=1"))).toBe(true);
+      expect(historyHits.some((r) => r.includes("page=2"))).toBe(true);
+      const doc = readFileSync(out, "utf-8");
+      expect(doc.split("\n").some((line) => line.trim() === "probe_gate: passed")).toBe(true);
+      for (const marker of ["Top-level keys:", "First-row keys:", "Row count:"]) {
+        expect(doc).toContain(marker);
+      }
+      expect(doc).toContain("live companies listing currently has no entity IDs");
+      expect(doc).toContain("exact name matching is the only resolution path");
+      expect(doc).not.toContain(SENTINEL_KEY);
+      expect(doc).not.toContain("TOOLING-TEST-SENTINEL");
+    } finally {
+      await fallback.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("still writes the document with FAILED when no entity resolves", async () => {
+    const stuck = await startProbeMock({
+      companies: [
+        {
+          name: "Nope Corp",
+          symbol: "NOPE",
+          country: "US",
+          total_holdings: 1,
+          total_entry_value_usd: 10,
+          total_current_value_usd: 11,
+          percentage_of_total_supply: 0.001,
+        },
+      ],
+      entities: [{ id: "other", symbol: "OTH", name: "Other", country: "US", figi: "BBG999" }],
+      governments: [{ name: "Ghost Gov" }],
+    });
+    const dir = tmpRoot("footing-probe-unresolved-");
+    try {
+      const out = join(dir, "api-probe.md");
+      const result = await runCli(
+        "scripts/probe-api.ts",
+        ["--out", out, "--base-url", stuck.baseUrl],
+        cleanEnv({ COINGECKO_API_KEY: SENTINEL_KEY }),
+      );
+      expect(result.code).not.toBe(0);
+      expect(existsSync(out)).toBe(true);
+      const doc = readFileSync(out, "utf-8");
+      expect(doc.split("\n").some((line) => line.trim() === "probe_gate: passed")).toBe(false);
+      expect(doc).toContain("probe_gate: FAILED");
+      for (const marker of ["Top-level keys:", "First-row keys:", "Row count:"]) {
+        expect(doc).toContain(marker);
+      }
+      expect(doc).not.toContain(SENTINEL_KEY);
+      const recordOut = join(dir, "recorded");
+      const recordManifest = join(dir, "manifest.json");
+      const refused = await runCli(
+        "scripts/record-fixtures.ts",
+        [
+          "--plan",
+          PLAN_PATH,
+          "--out",
+          recordOut,
+          "--manifest",
+          recordManifest,
+          "--probe-file",
+          out,
+          "--base-url",
+          stuck.baseUrl,
+        ],
+        cleanEnv({ COINGECKO_API_KEY: SENTINEL_KEY }),
+      );
+      expect(refused.code).not.toBe(0);
+      expect(refused.stderr).toContain("probe_gate: passed");
+    } finally {
+      await stuck.close();
       rmSync(dir, { recursive: true, force: true });
     }
   });
