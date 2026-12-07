@@ -1,0 +1,98 @@
+import { execFile } from "node:child_process";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { promisify } from "node:util";
+import { describe, expect, it } from "vitest";
+
+const execFileAsync = promisify(execFile);
+const TSX_CLI = join(process.cwd(), "node_modules/tsx/dist/cli.mjs");
+const TOOLING_DIR = join(process.cwd(), "tests/fixtures/tooling");
+const PLAN_PATH = join(process.cwd(), "fixtures/record-plan.json");
+
+async function runCatalog(
+  args: string[],
+): Promise<{ code: number; stdout: string; stderr: string }> {
+  try {
+    const { stdout, stderr } = await execFileAsync(
+      process.execPath,
+      [TSX_CLI, "scripts/catalog-fixtures.ts", ...args],
+      { timeout: 60000 },
+    );
+    return { code: 0, stdout, stderr };
+  } catch (err) {
+    const e = err as { code?: number; stdout?: string; stderr?: string };
+    return {
+      code: typeof e.code === "number" ? e.code : 1,
+      stdout: e.stdout ?? "",
+      stderr: e.stderr ?? "",
+    };
+  }
+}
+
+function listFilesRecursive(dir: string, found: string[]): void {
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) {
+      listFilesRecursive(full, found);
+    } else if (entry.endsWith(".ts")) {
+      found.push(full);
+    }
+  }
+}
+
+describe("fixtures:catalog", () => {
+  it("prints an entity x rule matrix for the synthetic tooling set", async () => {
+    const result = await runCatalog(["--dir", TOOLING_DIR]);
+    expect(result.code).toBe(0);
+    const lines = result.stdout.split("\n").filter((l) => l.trim().length > 0);
+    expect(lines.length).toBeGreaterThanOrEqual(2);
+    const withBoth = lines.filter(
+      (l) => l.includes("R1") && l.includes("R4"),
+    );
+    expect(withBoth.length).toBeGreaterThan(0);
+  });
+
+  it("fails with a no recordings message on an empty directory", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "footing-catalog-empty-"));
+    try {
+      const result = await runCatalog(["--dir", dir]);
+      expect(result.code).not.toBe(0);
+      expect(result.stderr).toContain("no recordings");
+      expect(result.stderr).not.toMatch(/at .*\(.*:\d+:\d+\)/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("fixtures/record-plan.json", () => {
+  it("targets the solana coin and both treasury listings", () => {
+    const plan = JSON.parse(readFileSync(PLAN_PATH, "utf-8")) as unknown as {
+      coin: string;
+      requests: Array<{ path?: string }>;
+    };
+    expect(plan.coin).toBe("solana");
+    const text = JSON.stringify(plan);
+    expect(text).toContain("companies/public_treasury/solana");
+    expect(text).toContain("governments/public_treasury/solana");
+  });
+});
+
+describe("no live CoinGecko calls in tests", () => {
+  it("mentions the live host only in the declared mock-host constant", () => {
+    const needle = ["pro-api", "coingecko.com"].join(".");
+    const files: string[] = [];
+    listFilesRecursive(join(process.cwd(), "tests"), files);
+    const offenders: string[] = [];
+    for (const file of files) {
+      const lines = readFileSync(file, "utf-8").split("\n");
+      lines.forEach((line, index) => {
+        if (line.includes(needle) && !line.includes("LIVE_HOST_DOC")) {
+          offenders.push(`${file}:${index + 1}: ${line.trim()}`);
+        }
+      });
+    }
+    expect(offenders).toEqual([]);
+  });
+});

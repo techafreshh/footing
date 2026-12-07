@@ -3,3 +3,6 @@ dist/
 data/
 .env
 coverage/
+fixtures/recorded/
+fixtures/manifest.json
+docs/api-probe.md

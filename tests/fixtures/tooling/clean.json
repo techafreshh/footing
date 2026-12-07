@@ -1,0 +1,57 @@
+{
+  "entity": {
+    "id": "e1",
+    "name": "E1",
+    "coin": "solana",
+    "type": "company"
+  },
+  "captured_at": "2023-11-16T22:13:20Z",
+  "truncated": false,
+  "transactions": [
+    {
+      "seq": 1,
+      "date_unix": 1700000000,
+      "signed_delta": 10,
+      "holding_balance": 10,
+      "transaction_value_usd": 1000,
+      "average_entry_value_usd": 100,
+      "source_url": "https://example.com/1.pdf",
+      "type": "buy"
+    },
+    {
+      "seq": 2,
+      "date_unix": 1700086400,
+      "signed_delta": 10,
+      "holding_balance": 20,
+      "transaction_value_usd": 1000,
+      "average_entry_value_usd": 100,
+      "source_url": "https://example.com/2.pdf",
+      "type": "buy"
+    }
+  ],
+  "prices": {
+    "2023-11-14": 100,
+    "2023-11-15": 100
+  },
+  "chain": {
+    "status": "no_address",
+    "address": null,
+    "total_lamports": null
+  },
+  "holdings": 20,
+  "rule_config": {
+    "r1_balance_tolerance": 0.5,
+    "r2_price_band": 0.25,
+    "r3_cost_basis_tolerance": 0.01,
+    "r3_cost_basis_floor_usd": 0.01,
+    "r5_chain_tolerance_sol": 1,
+    "freshness_days": 120
+  },
+  "fetch": {
+    "errors": []
+  },
+  "schema_version": "1",
+  "engine_version": "1.0.0",
+  "synthetic": true,
+  "label": "synthetic clean chain: R1 pass, R4 pass"
+}
