@@ -1,0 +1,1015 @@
+{
+  "entities-list": {
+    "url": "https://pro-api.coingecko.com/api/v3/entities/list?coin_ids=solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:3f99e09b01dd43f775976d3f877e3dc8de4b351e1e04d27f61a5fe1fff50ad21",
+    "recorded_at": "2026-12-07T19:01:32.078Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/entities-list.json"
+  },
+  "companies-solana": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:32.570Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json"
+  },
+  "governments-solana": {
+    "url": "https://pro-api.coingecko.com/api/v3/governments/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:3ef70c9bda92dda6a7ca7d728af97971d98c1f68fe72af3e9a21c541a6e2b5dd",
+    "recorded_at": "2026-12-07T19:01:33.841Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/governments-solana.json"
+  },
+  "history-companies--unresolved--10": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:42.687Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--11": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:42.688Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--12": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:42.690Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--13": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:42.691Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--14": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:42.692Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--17": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:44.706Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--18": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:44.707Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--2": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:35.567Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--20": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:44.994Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--21": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:44.995Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--22": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:44.996Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--23": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:44.996Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--3": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:35.569Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--5": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:37.245Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--6": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:37.248Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies--unresolved--7": {
+    "url": "https://pro-api.coingecko.com/api/v3/companies/public_treasury/solana",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:517025a47570869244c3a0316923a80dfe2b1c3cc3da04a05d5857272ac19bcd",
+    "recorded_at": "2026-12-07T19:01:37.251Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/companies-solana.json",
+    "unresolved": true
+  },
+  "history-companies-bitgo-holdings-p1": {
+    "url": "https://pro-api.coingecko.com/api/v3/public_treasury/bitgo-holdings/transaction_history?per_page=250&page=1",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:ee0c72c520e870d703373663a14c7043dd14cbd26dcdf67ecdd29a96dc5a748d",
+    "recorded_at": "2026-12-07T19:01:39.377Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/history-companies-bitgo-holdings-p1.json",
+    "entity_id": "bitgo-holdings",
+    "page": 1
+  },
+  "history-companies-defi-dev-p1": {
+    "url": "https://pro-api.coingecko.com/api/v3/public_treasury/defi-dev/transaction_history?per_page=250&page=1",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:576fccf27d2f7c33c97f15e57f5d836c3756b241c0cf675bd8868c28153d98e5",
+    "recorded_at": "2026-12-07T19:01:35.567Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/history-companies-defi-dev-p1.json",
+    "entity_id": "defi-dev",
+    "page": 1
+  },
+  "history-companies-defi-technologies-p1": {
+    "url": "https://pro-api.coingecko.com/api/v3/public_treasury/defi-technologies/transaction_history?per_page=250&page=1",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:1b4e4891d5e679441990f69124d99be2f579c710916290e16e6a706b10047a2a",
+    "recorded_at": "2026-12-07T19:01:42.687Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/history-companies-defi-technologies-p1.json",
+    "entity_id": "defi-technologies",
+    "page": 1
+  },
+  "history-companies-devvstream-p1": {
+    "url": "https://pro-api.coingecko.com/api/v3/public_treasury/devvstream/transaction_history?per_page=250&page=1",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:f578558eac90f80f09cf4900a3aeffeaa4d68021611fa288da72ba76890def58",
+    "recorded_at": "2026-12-07T19:01:44.994Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/history-companies-devvstream-p1.json",
+    "entity_id": "devvstream",
+    "page": 1
+  },
+  "history-companies-digitalx-p1": {
+    "url": "https://pro-api.coingecko.com/api/v3/public_treasury/digitalx/transaction_history?per_page=250&page=1",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:9780df8c68fba05cf754c1e263c6c19db2f329453cf1a9e326f2af548eafbc5c",
+    "recorded_at": "2026-12-07T19:01:44.705Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/history-companies-digitalx-p1.json",
+    "entity_id": "digitalx",
+    "page": 1
+  },
+  "history-companies-exodus-movement-p1": {
+    "url": "https://pro-api.coingecko.com/api/v3/public_treasury/exodus-movement/transaction_history?per_page=250&page=1",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:bf5bdb54265b9b48401f2a61e36c01a972a797172941f5f3a30a5297f8674834",
+    "recorded_at": "2026-12-07T19:01:44.410Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/history-companies-exodus-movement-p1.json",
+    "entity_id": "exodus-movement",
+    "page": 1
+  },
+  "history-companies-forward-industries-p1": {
+    "url": "https://pro-api.coingecko.com/api/v3/public_treasury/forward-industries/transaction_history?per_page=250&page=1",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:a7f3864fc18ac73c9c6fe77dc0e6f07d9ab1772085c8251d58f37e0155c83b91",
+    "recorded_at": "2026-12-07T19:01:34.496Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/history-companies-forward-industries-p1.json",
+    "entity_id": "forward-industries",
+    "page": 1
+  },
+  "history-companies-galaxy-digital-holdings-ltd-p1": {
+    "url": "https://pro-api.coingecko.com/api/v3/public_treasury/galaxy-digital-holdings-ltd/transaction_history?per_page=250&page=1",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:721a9522371f905b4843bc8a0d3cae7cde9b6caf32c31b8f640c4e49c55dd0d5",
+    "recorded_at": "2026-12-07T19:01:37.242Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/history-companies-galaxy-digital-holdings-ltd-p1.json",
+    "entity_id": "galaxy-digital-holdings-ltd",
+    "page": 1
+  },
+  "price-01-10-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=01-10-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:e8a45450226928b430230ff191b0981c57b83ace391275c6eb072645275ee509",
+    "recorded_at": "2026-12-07T19:01:45.365Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-01-10-2026.json"
+  },
+  "price-02-11-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=02-11-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:76ec9f5ff79595258d416943186ea66bd62f06679ef9281d30902d64b5b47689",
+    "recorded_at": "2026-12-07T19:01:46.631Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-02-11-2026.json"
+  },
+  "price-03-06-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=03-06-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:0cd801c8849e0c645898ad348d7fd4158620c32bb680869907c5d7118a9d3799",
+    "recorded_at": "2026-12-07T19:01:47.109Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-03-06-2025.json"
+  },
+  "price-03-07-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=03-07-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:c7ea19ba533a0ca526b9c52e5b8fffc41e4e7d6d4d5977b31ae96b480cc2f9d7",
+    "recorded_at": "2026-12-07T19:01:47.513Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-03-07-2025.json"
+  },
+  "price-03-08-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=03-08-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:1fb1b952ef300b831e6081b857078446e90d58d4e1877a18ed263caced235d0c",
+    "recorded_at": "2026-12-07T19:01:47.886Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-03-08-2026.json"
+  },
+  "price-04-08-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=04-08-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:ab634ec7515f40e4af202d303792f693bd6b4fbb824e0cf1b55dd219bc3a2840",
+    "recorded_at": "2026-12-07T19:01:48.235Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-04-08-2025.json"
+  },
+  "price-04-09-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=04-09-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:57c5b35d3c64a874953f93523fd1cbbc04a953f95cf6a50b191795720c067df8",
+    "recorded_at": "2026-12-07T19:01:48.595Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-04-09-2025.json"
+  },
+  "price-05-08-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=05-08-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:a1afa7b125a76e3047c54e609bf94a71d993697dcb9bb3c010ad30962543f82f",
+    "recorded_at": "2026-12-07T19:01:50.033Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-05-08-2025.json"
+  },
+  "price-05-10-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=05-10-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:a6218eaea86353ad71c10a0e5d83058a84533fd08df6fee5331426dee38c377e",
+    "recorded_at": "2026-12-07T19:01:50.415Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-05-10-2026.json"
+  },
+  "price-06-05-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=06-05-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:1f7432f20a928f1f0ec980d42a8009160f2a5302c3075c5a8c8b01800d03a809",
+    "recorded_at": "2026-12-07T19:01:50.865Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-06-05-2025.json"
+  },
+  "price-06-08-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=06-08-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:4bef7f8ea7ae2791041209b0fc5b72ead01df3a1e4e94f4d24b71208ddaf35c9",
+    "recorded_at": "2026-12-07T19:01:51.405Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-06-08-2025.json"
+  },
+  "price-07-07-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=07-07-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:0a920bf4adc78fc8faee5e2e6586cd957498e7bbc1434bfd759192abc649981b",
+    "recorded_at": "2026-12-07T19:01:52.125Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-07-07-2025.json"
+  },
+  "price-07-08-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=07-08-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:34b319fef07f071ccd6e7fccaab22048ccb4ee0c59d01d94b0a5b259d5c48bb0",
+    "recorded_at": "2026-12-07T19:01:52.580Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-07-08-2025.json"
+  },
+  "price-07-10-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=07-10-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:b536fdd19c4e01d663e2e9f0741d67f5a485f2af231472f05bae882537429c44",
+    "recorded_at": "2026-12-07T19:01:52.974Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-07-10-2025.json"
+  },
+  "price-07-11-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=07-11-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:07443befd487e4a3a0a9e53983e8ab0fada3fb4fb12bab8682da39002a088f8f",
+    "recorded_at": "2026-12-07T19:01:53.356Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-07-11-2025.json"
+  },
+  "price-08-04-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=08-04-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:4d39e145669b79cebfe690b4df3a2453e2d9a6401240fd33a54eaab6dd0d4dc9",
+    "recorded_at": "2026-12-07T19:01:53.735Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-08-04-2025.json"
+  },
+  "price-08-05-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=08-05-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:11924b0e75145eefe709f6d3135fc7cd646c1066231183937617da3dea826c5a",
+    "recorded_at": "2026-12-07T19:01:54.114Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-08-05-2025.json"
+  },
+  "price-08-07-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=08-07-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:9b693712ddd6dd66e33eb9d1815ceed08072a2b1b44e3b432f219662a3bb2304",
+    "recorded_at": "2026-12-07T19:01:54.495Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-08-07-2025.json"
+  },
+  "price-08-09-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=08-09-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:22343e32d71c99d309c37c03bf7765179bd413a132cdaede75298061c1880643",
+    "recorded_at": "2026-12-07T19:01:54.911Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-08-09-2025.json"
+  },
+  "price-09-04-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=09-04-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:a72e9d8e70836094ea21335301714d0fca56c0c683370ec0f24dae7e4aff6a29",
+    "recorded_at": "2026-12-07T19:01:55.277Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-09-04-2025.json"
+  },
+  "price-09-10-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=09-10-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:8cda632ccdf585622aa5a069915d1cfaec38b338e187a0ef88c10f3cb0f7c378",
+    "recorded_at": "2026-12-07T19:01:55.648Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-09-10-2025.json"
+  },
+  "price-10-04-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=10-04-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:ecad256316e404a128573a6ec9c2222838a21e2ac88a5a056f31912066f51881",
+    "recorded_at": "2026-12-07T19:01:56.042Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-10-04-2025.json"
+  },
+  "price-10-06-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=10-06-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:5b82beb5d487adaae52ab86b471f75f4007d7af8756578ff3796a565c097594b",
+    "recorded_at": "2026-12-07T19:01:56.422Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-10-06-2025.json"
+  },
+  "price-10-07-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=10-07-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:1415585b2387fc9df4f082c58f16d5ca028e45fe9958b8b68e13097ece5efbf2",
+    "recorded_at": "2026-12-07T19:01:56.808Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-10-07-2025.json"
+  },
+  "price-10-10-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=10-10-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:5667d11940ab57e79457b858ecd7d0b7d27a1760e11ec5837eab44230af9c703",
+    "recorded_at": "2026-12-07T19:01:57.175Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-10-10-2025.json"
+  },
+  "price-10-11-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=10-11-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:f9d72d8f0a2a43dccb8e478e9369fb313c5d975a516ab3b295a0aee388538c7d",
+    "recorded_at": "2026-12-07T19:01:57.576Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-10-11-2026.json"
+  },
+  "price-11-07-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=11-07-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:29cefff2da4370e04661f339d7eb76b88e581d5ae139d223d21def210e2f8576",
+    "recorded_at": "2026-12-07T19:01:57.957Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-11-07-2025.json"
+  },
+  "price-12-05-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=12-05-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:1b68ad2f87975c4955bbe59fcb7423a3ba7a85b73ef9f7b4713a8aa0d87cd33b",
+    "recorded_at": "2026-12-07T19:01:58.331Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-12-05-2025.json"
+  },
+  "price-12-08-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=12-08-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:100debab1adba38c5c23fc105e5121764cd9defc51a900112553157b6e046afa",
+    "recorded_at": "2026-12-07T19:01:58.693Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-12-08-2025.json"
+  },
+  "price-12-08-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=12-08-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:530fcfa6fa17b3459c14c94444b5ae4db17d9227f889cd09df60332c96d1fec2",
+    "recorded_at": "2026-12-07T19:01:59.070Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-12-08-2026.json"
+  },
+  "price-12-10-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=12-10-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:3e4838fe040ff7bda0e4658ff35c619b7351ec138a9bd2a23def3fe928b53275",
+    "recorded_at": "2026-12-07T19:01:59.433Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-12-10-2026.json"
+  },
+  "price-12-12-2024": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=12-12-2024&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:694d5f64a7d95cf143df5beb07ba67272d1f930d6104916103da4bcdc27bea20",
+    "recorded_at": "2026-12-07T19:01:59.809Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-12-12-2024.json"
+  },
+  "price-13-04-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=13-04-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:f2e3d920438df59bfcaad8ddc981614d963f101fe92ee2fbf202f5020dcc3de4",
+    "recorded_at": "2026-12-07T19:02:00.172Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-13-04-2025.json"
+  },
+  "price-13-05-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=13-05-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:dfbd237f1f323848ec327ea13e5b298e8520ebcd9ac8248e2ea821e9eb474ab5",
+    "recorded_at": "2026-12-07T19:02:00.553Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-13-05-2026.json"
+  },
+  "price-14-04-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=14-04-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:d05b8400da544f9290875872322c39c5634fbc29306885ddb34a29f165ccdf90",
+    "recorded_at": "2026-12-07T19:02:00.918Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-14-04-2025.json"
+  },
+  "price-14-09-2022": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=14-09-2022&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:fd87ddacef8e6818b4607308fde88b8f4c79889a8b159ff3ce3aa429d0ffa2fe",
+    "recorded_at": "2026-12-07T19:02:01.310Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-14-09-2022.json"
+  },
+  "price-14-09-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=14-09-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:a0e0ad008d9f8f61a33334c703df15177a66127d20f7833a43de8b075724f4af",
+    "recorded_at": "2026-12-07T19:02:01.663Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-14-09-2026.json"
+  },
+  "price-15-05-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=15-05-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:604e6361adc723469fdde6e47ec48e153318928e4c73608037a9e3c29812cdb2",
+    "recorded_at": "2026-12-07T19:02:02.127Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-15-05-2025.json"
+  },
+  "price-15-08-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=15-08-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:9dfd7151e36107b53dedb0fdf4e709f54361c62c0a52f44d5870a113c2dc2cd0",
+    "recorded_at": "2026-12-07T19:02:02.488Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-15-08-2025.json"
+  },
+  "price-15-09-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=15-09-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:32086fccb8317579217d8ba773f0bb3fce0340f93184e870db910d09c3e4684d",
+    "recorded_at": "2026-12-07T19:02:02.850Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-15-09-2025.json"
+  },
+  "price-15-10-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=15-10-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:4b23b524be99e988a24f76ad4c08fd5337169415e18c65441835f05e11bbcfd2",
+    "recorded_at": "2026-12-07T19:02:03.227Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-15-10-2025.json"
+  },
+  "price-16-10-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=16-10-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:0ce52e49b4dc500d3774cf58b6112d96c3dd9d3e38ef4a31ff654fe52c66f1da",
+    "recorded_at": "2026-12-07T19:02:03.584Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-16-10-2025.json"
+  },
+  "price-16-11-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=16-11-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:19e9cb74d75b690ef8e89a7cc587ba43a831ec9ce019cf813971dcdf06d9fa94",
+    "recorded_at": "2026-12-07T19:02:03.964Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-16-11-2025.json"
+  },
+  "price-17-03-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=17-03-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:c64805de0cb481b65449355b776beefab221eb0751275c656a700c3ecdf93785",
+    "recorded_at": "2026-12-07T19:02:04.369Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-17-03-2026.json"
+  },
+  "price-17-07-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=17-07-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:61a65616ac3a08eebdd6bacc474ddbf6892e7ee2d256a13470b0019d031bc258",
+    "recorded_at": "2026-12-07T19:02:04.798Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-17-07-2025.json"
+  },
+  "price-17-09-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=17-09-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:4ee9dfc4361a12b3aa201985ead82f7e5d3c1c1dab8ad8ff426ab5b6ef335137",
+    "recorded_at": "2026-12-07T19:02:05.173Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-17-09-2025.json"
+  },
+  "price-17-12-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=17-12-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:239bb3954233fded38759e844abb0f570218a5470e04831c077e442fb1a2f21c",
+    "recorded_at": "2026-12-07T19:02:05.544Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-17-12-2025.json"
+  },
+  "price-18-07-2024": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=18-07-2024&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:56d7eb9943deb32496d50d730c3f5c925bb2e94ab01b8ef72858ea542bae95db",
+    "recorded_at": "2026-12-07T19:02:06.087Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-18-07-2024.json"
+  },
+  "price-19-08-2024": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=19-08-2024&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:a0331249bba520e468ca26a8d8476b7a263b548712046307ee34bcc89e7e86f6",
+    "recorded_at": "2026-12-07T19:02:06.518Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-19-08-2024.json"
+  },
+  "price-19-10-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=19-10-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:5d932af6446beb49b3be25e5f2d7476ac9869971697a9dd2b2452e805384f73a",
+    "recorded_at": "2026-12-07T19:02:06.905Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-19-10-2026.json"
+  },
+  "price-21-07-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=21-07-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:2e3a07edd4a9b1733cfc116962df129e20399d079364266f9ce1cc550cea8a78",
+    "recorded_at": "2026-12-07T19:02:07.272Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-21-07-2025.json"
+  },
+  "price-21-09-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=21-09-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:ac2e77a50034133ef3a529196468282c477c9c083947e3213822634d534580e7",
+    "recorded_at": "2026-12-07T19:02:07.633Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-21-09-2026.json"
+  },
+  "price-22-04-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=22-04-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:ee189b1fb6fbe9e035dfa0b958307b834b01f0668c7d7b4bc6748427c7128af5",
+    "recorded_at": "2026-12-07T19:02:07.993Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-22-04-2025.json"
+  },
+  "price-23-04-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=23-04-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:50c9db03e18535ce0c89ec04118da3ef040308669243994c2e803301ce817514",
+    "recorded_at": "2026-12-07T19:02:08.342Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-23-04-2025.json"
+  },
+  "price-23-04-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=23-04-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:99848f99e595741b3dfd5b12f0cb5414e996edb0840df598e8589180d3d4fc6a",
+    "recorded_at": "2026-12-07T19:02:08.680Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-23-04-2026.json"
+  },
+  "price-23-05-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=23-05-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:ba6f813e09a73f5e2ac8814c625946562b36e2920387c2a76488bc9be7f9240b",
+    "recorded_at": "2026-12-07T19:02:09.047Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-23-05-2025.json"
+  },
+  "price-23-07-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=23-07-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:f22d16b7e9dad5418a6973e8ab1cc9e860e224bd68be4f1bce799ff3e069514d",
+    "recorded_at": "2026-12-07T19:02:09.479Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-23-07-2025.json"
+  },
+  "price-26-10-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=26-10-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:82b5fbf8cc461b319ea3d5ae6e26f0255aa52ad1b619b7874efe341180ea9d44",
+    "recorded_at": "2026-12-07T19:02:09.877Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-26-10-2026.json"
+  },
+  "price-27-08-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=27-08-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:2c4e55a09c4f880d25ef2af2e5133bd25602f5ae13fe3dd064ba9a7d639d0cdc",
+    "recorded_at": "2026-12-07T19:02:10.230Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-27-08-2026.json"
+  },
+  "price-28-02-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=28-02-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:8d7be21a93d3ee8f9e196ba7be3f439942bcb05b233503fdddbc1dab2a0ea520",
+    "recorded_at": "2026-12-07T19:02:10.596Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-28-02-2026.json"
+  },
+  "price-28-07-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=28-07-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:8909db8f1e7598da1ed88d0472851c6842fcf34439f5c97cb7c3fc549420add4",
+    "recorded_at": "2026-12-07T19:02:10.960Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-28-07-2026.json"
+  },
+  "price-28-08-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=28-08-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:3d669ab3d3ee8c58b2e9fbf778d0c88d1646f71d2b4b7d8c5da451b3791d22e0",
+    "recorded_at": "2026-12-07T19:02:11.314Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-28-08-2025.json"
+  },
+  "price-28-09-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=28-09-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:26079e1e4dc42621dbcb4256653104725d51a0c8b6caaab76344291c6ab5246e",
+    "recorded_at": "2026-12-07T19:02:11.686Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-28-09-2026.json"
+  },
+  "price-29-07-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=29-07-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:63ecd4ab1889cbbd6daa969f6b55b0626c6d6ddb5bb32f50817f2e74b5ae0694",
+    "recorded_at": "2026-12-07T19:02:12.126Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-29-07-2025.json"
+  },
+  "price-30-04-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=30-04-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:3d382de8ab7173d233044ad8e82266c84ca667a5906a45de05f6b9ff99101353",
+    "recorded_at": "2026-12-07T19:02:12.504Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-30-04-2026.json"
+  },
+  "price-30-05-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=30-05-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:90f067d1458d98119da484f5124c98c787414485f4d882effedef8e1b05c1302",
+    "recorded_at": "2026-12-07T19:02:12.889Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-30-05-2025.json"
+  },
+  "price-30-06-2018": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=30-06-2018&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:98cfe46e5d8bbbfea9ad5f482127403fd94af297af8e622046c8a8552d8fb841",
+    "recorded_at": "2026-12-07T19:02:13.379Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-30-06-2018.json"
+  },
+  "price-30-06-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=30-06-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:b71438451167cbd63be60e6c96b28f15840cb05111b351114edecc39999b78cf",
+    "recorded_at": "2026-12-07T19:02:13.744Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-30-06-2026.json"
+  },
+  "price-30-07-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=30-07-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:3f37aca49ded90a6c327298a09c8db234edeb1799e67c5199f42fff3c07458db",
+    "recorded_at": "2026-12-07T19:02:14.126Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-30-07-2025.json"
+  },
+  "price-30-09-2024": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=30-09-2024&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:9ec4624b00831aac588a8e99b65fb3b9cedddc6347e84393b62b2ea32e02d3a0",
+    "recorded_at": "2026-12-07T19:02:14.513Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-30-09-2024.json"
+  },
+  "price-30-09-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=30-09-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:ef44164ae950e6724fa458be169691874668dce09975a09ddba9b39864306685",
+    "recorded_at": "2026-12-07T19:02:14.974Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-30-09-2025.json"
+  },
+  "price-30-11-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=30-11-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:8a03f4477a7395c030fbc180cfe0b906b79e03eb4727818db9831cb97d85b0a3",
+    "recorded_at": "2026-12-07T19:02:15.416Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-30-11-2025.json"
+  },
+  "price-31-01-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=31-01-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:85e47f19a095440598fc01e97f70eb617ab98e4fef1c599d4457b87e5b8c060e",
+    "recorded_at": "2026-12-07T19:02:15.985Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-31-01-2026.json"
+  },
+  "price-31-03-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=31-03-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:375d22c3b7223a382796ba18e992d7682e1b2616f9e6f111b64882b2051c85e0",
+    "recorded_at": "2026-12-07T19:02:16.438Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-31-03-2025.json"
+  },
+  "price-31-03-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=31-03-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:09bef677a5bf39098228577cc4e6a92ef61bd4d70f3dc67817c7b9539a5ff357",
+    "recorded_at": "2026-12-07T19:02:16.805Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-31-03-2026.json"
+  },
+  "price-31-05-2026": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=31-05-2026&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:4fbb8c304efd6b0f86d4ce3bf18f6a3a3223ea686da2e552a39ee4e53a7e59d7",
+    "recorded_at": "2026-12-07T19:02:17.317Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-31-05-2026.json"
+  },
+  "price-31-07-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=31-07-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:3581be7079a7bd328b259b8ea15d4aceec172bd4312d1e2e37a2f265adeb7a13",
+    "recorded_at": "2026-12-07T19:02:18.108Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-31-07-2025.json"
+  },
+  "price-31-10-2024": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=31-10-2024&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:889be1c69601400f9fd5c869a7c1d07bddecc10f23729eb480f4bc214e980967",
+    "recorded_at": "2026-12-07T19:02:18.821Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-31-10-2024.json"
+  },
+  "price-31-10-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=31-10-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:aa7093ab6cf9c569b244144e7c1ef10a83a617d30e8bd9b1709b17d5f464a206",
+    "recorded_at": "2026-12-07T19:02:19.201Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-31-10-2025.json"
+  },
+  "price-31-12-2023": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=31-12-2023&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:eaba362ceb0c0614204fd61a0fe90e2159f50ba5ac630fbcfc816000cdf1189c",
+    "recorded_at": "2026-12-07T19:02:19.574Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-31-12-2023.json"
+  },
+  "price-31-12-2024": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=31-12-2024&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:244998e3a151c1c0da2d9d0f86d8c874d937c203abc379141f701aa12df29db7",
+    "recorded_at": "2026-12-07T19:02:19.969Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-31-12-2024.json"
+  },
+  "price-31-12-2025": {
+    "url": "https://pro-api.coingecko.com/api/v3/coins/solana/history?date=31-12-2025&localization=false",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "body_sha256": "sha256:7dbf987e62cd534db08a495bafe198474b75fecce82a4336f83ca8d094b9a568",
+    "recorded_at": "2026-12-07T19:02:20.370Z",
+    "tool_version": "1.0.0",
+    "file": "fixtures/recorded/2026-12-07/price-31-12-2025.json"
+  }
+}
