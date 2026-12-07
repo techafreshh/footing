@@ -11,7 +11,10 @@
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "dev": "tsx watch src/index.ts"
+    "dev": "tsx watch src/index.ts",
+    "fixtures:probe": "tsx scripts/probe-api.ts",
+    "fixtures:record": "tsx scripts/record-fixtures.ts",
+    "fixtures:catalog": "tsx scripts/catalog-fixtures.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
