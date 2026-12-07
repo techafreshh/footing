@@ -7,8 +7,6 @@ on:
 jobs:
   build-test-accept:
     runs-on: ubuntu-latest
-    env:
-      FOOTING_SKIP_DOTENV: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
