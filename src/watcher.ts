@@ -1,4 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
+import type { Allowlist } from "./allowlist.js";
+import { lookupAllowlist } from "./allowlist.js";
+import type { SolanaChainReader } from "./clients/solana.js";
 import type { Transport } from "./clients/transport.js";
 import type { Clock } from "./clock.js";
 import type { FootingConfig } from "./config.js";
@@ -27,12 +30,18 @@ export interface WatchStats {
   fetchErrors: number;
 }
 
+export interface WatchChainOptions {
+  allowlist: Allowlist;
+  reader?: SolanaChainReader;
+}
+
 export interface WatchOnceOptions {
   transport: Transport;
   clock: Clock;
   store: DatabaseSync;
   config: FootingConfig;
   coinId?: string;
+  chain?: WatchChainOptions;
 }
 
 export interface WatchOnceResult extends WatchStats {
@@ -88,6 +97,50 @@ export async function watchOnce(
       config.ingest.per_page,
       config.ingest.max_pages,
     );
+    const chainEntry =
+      options.chain === undefined
+        ? undefined
+        : lookupAllowlist(options.chain.allowlist, listing.entityId);
+    if (chainEntry !== undefined && options.chain?.reader === undefined) {
+      errors.push({
+        scope: "chain",
+        message: "chain reader unavailable for allowlisted entity",
+      });
+    }
+    let chainOverride = undefined;
+    if (chainEntry !== undefined && options.chain?.reader === undefined) {
+      chainOverride = {
+        status: "error" as const,
+        address: chainEntry.address,
+        total_lamports: null,
+        slot: null,
+      };
+    }
+    if (chainEntry !== undefined && options.chain?.reader !== undefined) {
+      try {
+        const observed = await options.chain.reader.readEntity(
+          chainEntry.address,
+          chainEntry.stake_accounts,
+        );
+        chainOverride = {
+          status: "ok" as const,
+          address: chainEntry.address,
+          total_lamports: observed.totalLamports,
+          slot: observed.slot,
+        };
+      } catch (err) {
+        errors.push({
+          scope: "chain",
+          message: (err as Error).message,
+        });
+        chainOverride = {
+          status: "error" as const,
+          address: chainEntry.address,
+          total_lamports: null,
+          slot: null,
+        };
+      }
+    }
     fetchErrors += errors.length;
     if (pages.length === 0 && errors.length > 0) {
       continue;
@@ -104,6 +157,7 @@ export async function watchOnce(
         clock,
         config,
         fetchErrors: errors,
+        ...(chainOverride !== undefined ? { chain: chainOverride } : {}),
       });
       storeSnapshotAndVerdict(store, snapshot);
       verdicts += 1;
