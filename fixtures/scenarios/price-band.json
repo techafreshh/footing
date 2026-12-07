@@ -1,0 +1,340 @@
+{
+  "entity": {
+    "id": "galaxy-digital-holdings-ltd",
+    "name": "Galaxy Digital Holdings Ltd",
+    "coin": "solana",
+    "type": "company"
+  },
+  "captured_at": "2026-12-07T19:01:32.570Z",
+  "truncated": false,
+  "transactions": [
+    {
+      "seq": 1,
+      "date_unix": 1663113600,
+      "signed_delta": 4000,
+      "holding_balance": 4000,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": null,
+      "type": "buy"
+    },
+    {
+      "seq": 2,
+      "date_unix": 1724025600,
+      "signed_delta": -850,
+      "holding_balance": 3150,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.thecoinrepublic.com/2024/08/19/mike-novogratzs-galaxy-digital-acquires-400-btc-as-prices-drop/",
+      "type": "sell"
+    },
+    {
+      "seq": 3,
+      "date_unix": 1735603200,
+      "signed_delta": 10554,
+      "holding_balance": 13704,
+      "transaction_value_usd": 1335194000,
+      "average_entry_value_usd": 126510.71,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1859392/000110465925033095/tm253442-1_424b3.htm",
+      "type": "buy"
+    },
+    {
+      "seq": 4,
+      "date_unix": 1743379200,
+      "signed_delta": -874,
+      "holding_balance": 12830,
+      "transaction_value_usd": 245229000,
+      "average_entry_value_usd": -280582.38,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939225000005/glxy-20250331.htm",
+      "type": "sell"
+    },
+    {
+      "seq": 5,
+      "date_unix": 1753833600,
+      "signed_delta": -9680,
+      "holding_balance": 3150,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://ownbetf.com/",
+      "type": "sell"
+    },
+    {
+      "seq": 6,
+      "date_unix": 1754352000,
+      "signed_delta": 15387541,
+      "holding_balance": 15387541,
+      "transaction_value_usd": 33576000,
+      "average_entry_value_usd": 2.18,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#",
+      "type": "buy"
+    },
+    {
+      "seq": 7,
+      "date_unix": 1754352000,
+      "signed_delta": 1098828,
+      "holding_balance": 1098828,
+      "transaction_value_usd": 165717000,
+      "average_entry_value_usd": 150.81,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#",
+      "type": "buy"
+    },
+    {
+      "seq": 8,
+      "date_unix": 1754352000,
+      "signed_delta": 13952,
+      "holding_balance": 17102,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#",
+      "type": "buy"
+    },
+    {
+      "seq": 9,
+      "date_unix": 1754352000,
+      "signed_delta": 2334213,
+      "holding_balance": 2334213,
+      "transaction_value_usd": 51367000,
+      "average_entry_value_usd": 22.01,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#",
+      "type": "buy"
+    },
+    {
+      "seq": 10,
+      "date_unix": 1754352000,
+      "signed_delta": 90521,
+      "holding_balance": 90521,
+      "transaction_value_usd": 219824000,
+      "average_entry_value_usd": 2428.43,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/379a5701-72b8-4ee3-8ba7-724e70fc5564.html#",
+      "type": "buy"
+    },
+    {
+      "seq": 11,
+      "date_unix": 1759190400,
+      "signed_delta": -27574,
+      "holding_balance": 2306639,
+      "transaction_value_usd": 17654000,
+      "average_entry_value_usd": -640.24,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf",
+      "type": "sell"
+    },
+    {
+      "seq": 12,
+      "date_unix": 1759190400,
+      "signed_delta": 1298,
+      "holding_balance": 18400,
+      "transaction_value_usd": 273421000,
+      "average_entry_value_usd": 210647.92,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf",
+      "type": "buy"
+    },
+    {
+      "seq": 13,
+      "date_unix": 1759190400,
+      "signed_delta": -61321,
+      "holding_balance": 29200,
+      "transaction_value_usd": 102621000,
+      "average_entry_value_usd": -1673.5,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf",
+      "type": "sell"
+    },
+    {
+      "seq": 14,
+      "date_unix": 1759190400,
+      "signed_delta": -15387541,
+      "holding_balance": 0,
+      "transaction_value_usd": 33576000,
+      "average_entry_value_usd": -2.18,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf",
+      "type": "sell"
+    },
+    {
+      "seq": 15,
+      "date_unix": 1759190400,
+      "signed_delta": -439621,
+      "holding_balance": 659207,
+      "transaction_value_usd": 28662000,
+      "average_entry_value_usd": -65.2,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf",
+      "type": "sell"
+    },
+    {
+      "seq": 16,
+      "date_unix": 1759190400,
+      "signed_delta": 11115528,
+      "holding_balance": 11115528,
+      "transaction_value_usd": 35248000,
+      "average_entry_value_usd": 3.17,
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001859392/aee7e280-0073-4cda-9dbd-0c9258d64b44.pdf",
+      "type": "buy"
+    },
+    {
+      "seq": 17,
+      "date_unix": 1767139200,
+      "signed_delta": 116082,
+      "holding_balance": 775289,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7",
+      "type": "buy"
+    },
+    {
+      "seq": 18,
+      "date_unix": 1767139200,
+      "signed_delta": 7323,
+      "holding_balance": 25723,
+      "transaction_value_usd": 195371000,
+      "average_entry_value_usd": 26679.09,
+      "source_url": "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7",
+      "type": "buy"
+    },
+    {
+      "seq": 19,
+      "date_unix": 1767139200,
+      "signed_delta": 31937,
+      "holding_balance": 61137,
+      "transaction_value_usd": 63743000,
+      "average_entry_value_usd": 1995.9,
+      "source_url": "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7",
+      "type": "buy"
+    },
+    {
+      "seq": 20,
+      "date_unix": 1767139200,
+      "signed_delta": -2306639,
+      "holding_balance": 0,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7",
+      "type": "sell"
+    },
+    {
+      "seq": 21,
+      "date_unix": 1767139200,
+      "signed_delta": -11115528,
+      "holding_balance": 0,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://investor.galaxy.com/static-files/c50e544d-81dd-4d8b-93e7-3e408b9bbbc7",
+      "type": "sell"
+    },
+    {
+      "seq": 22,
+      "date_unix": 1774915200,
+      "signed_delta": -7343,
+      "holding_balance": 18380,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b",
+      "type": "sell"
+    },
+    {
+      "seq": 23,
+      "date_unix": 1774915200,
+      "signed_delta": -189096,
+      "holding_balance": 586193,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://investor.galaxy.com/static-files/b7ffbebc-97a9-45a6-98f6-22c174683d55",
+      "type": "sell"
+    },
+    {
+      "seq": 24,
+      "date_unix": 1774915200,
+      "signed_delta": 2226328,
+      "holding_balance": 2226328,
+      "transaction_value_usd": 72830000,
+      "average_entry_value_usd": 32.71,
+      "source_url": "https://investor.galaxy.com/static-files/b7ffbebc-97a9-45a6-98f6-22c174683d55",
+      "type": "buy"
+    },
+    {
+      "seq": 25,
+      "date_unix": 1774915200,
+      "signed_delta": 108352,
+      "holding_balance": 169489,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://investor.galaxy.com/static-files/b7ffbebc-97a9-45a6-98f6-22c174683d55",
+      "type": "buy"
+    },
+    {
+      "seq": 26,
+      "date_unix": 1782777600,
+      "signed_delta": 2704,
+      "holding_balance": 21084,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b",
+      "type": "buy"
+    },
+    {
+      "seq": 27,
+      "date_unix": 1782777600,
+      "signed_delta": -1013801,
+      "holding_balance": 1212527,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b",
+      "type": "sell"
+    },
+    {
+      "seq": 28,
+      "date_unix": 1782777600,
+      "signed_delta": 174642,
+      "holding_balance": 760835,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b",
+      "type": "buy"
+    },
+    {
+      "seq": 29,
+      "date_unix": 1782777600,
+      "signed_delta": -71725,
+      "holding_balance": 97764,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://investor.galaxy.com/static-files/828a6f22-b8eb-4390-bd2f-e67d73312b6b",
+      "type": "sell"
+    }
+  ],
+  "prices": {
+    "2022-09-14": 32.995377375971906,
+    "2024-08-19": 142.44778415093978,
+    "2024-12-31": 190.94897788677193,
+    "2025-03-31": 124.68140286594496,
+    "2025-07-30": 181.20893613953297,
+    "2025-08-05": 169.23693901090616,
+    "2025-09-30": 212.92369932398225,
+    "2025-12-31": 124.82656574921522,
+    "2026-03-31": 82.4461259589699,
+    "2026-06-30": 75.01499688974292
+  },
+  "chain": {
+    "status": "no_address",
+    "address": null,
+    "total_lamports": null
+  },
+  "holdings": 760835,
+  "rule_config": {
+    "r1_balance_tolerance": 0.5,
+    "r2_price_band": 0.25,
+    "r3_cost_basis_tolerance": 0.01,
+    "r3_cost_basis_floor_usd": 0.01,
+    "r5_chain_tolerance_sol": 1,
+    "freshness_days": 120
+  },
+  "fetch": {
+    "errors": []
+  },
+  "schema_version": "1",
+  "engine_version": "1.0.0",
+  "expect": {
+    "verdict": "anomalous",
+    "fired": [
+      "R1",
+      "R2"
+    ]
+  }
+}

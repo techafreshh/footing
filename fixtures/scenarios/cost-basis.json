@@ -1,0 +1,448 @@
+{
+  "entity": {
+    "id": "defi-dev",
+    "name": "DeFi Development Corp.",
+    "coin": "solana",
+    "type": "company"
+  },
+  "captured_at": "2026-12-07T19:01:32.570Z",
+  "truncated": false,
+  "transactions": [
+    {
+      "seq": 1,
+      "date_unix": 1744070400,
+      "signed_delta": 2858,
+      "holding_balance": 2858,
+      "transaction_value_usd": 300775.92,
+      "average_entry_value_usd": 105.24,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 2,
+      "date_unix": 1744156800,
+      "signed_delta": 36044,
+      "holding_balance": 38902,
+      "transaction_value_usd": 4243820.56,
+      "average_entry_value_usd": 117.74,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 3,
+      "date_unix": 1744243200,
+      "signed_delta": 44158,
+      "holding_balance": 83060,
+      "transaction_value_usd": 4922733.84,
+      "average_entry_value_usd": 111.48,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 4,
+      "date_unix": 1744502400,
+      "signed_delta": 1010,
+      "holding_balance": 84070,
+      "transaction_value_usd": 130189,
+      "average_entry_value_usd": 128.9,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 5,
+      "date_unix": 1744588800,
+      "signed_delta": 79557,
+      "holding_balance": 163627,
+      "transaction_value_usd": 10480043.61,
+      "average_entry_value_usd": 131.73,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 6,
+      "date_unix": 1745280000,
+      "signed_delta": 88164,
+      "holding_balance": 251791,
+      "transaction_value_usd": 11507165.28,
+      "average_entry_value_usd": 130.52,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 7,
+      "date_unix": 1745366400,
+      "signed_delta": 65305,
+      "holding_balance": 317096,
+      "transaction_value_usd": 8463528,
+      "average_entry_value_usd": 129.6,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 8,
+      "date_unix": 1746489600,
+      "signed_delta": 82405,
+      "holding_balance": 399501,
+      "transaction_value_usd": 11172469.9,
+      "average_entry_value_usd": 135.58,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 9,
+      "date_unix": 1746662400,
+      "signed_delta": 20473,
+      "holding_balance": 419974,
+      "transaction_value_usd": 2977388.39,
+      "average_entry_value_usd": 145.43,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 10,
+      "date_unix": 1747008000,
+      "signed_delta": 172670,
+      "holding_balance": 592644,
+      "transaction_value_usd": 23622982.7,
+      "average_entry_value_usd": 136.81,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 11,
+      "date_unix": 1747267200,
+      "signed_delta": 16447,
+      "holding_balance": 609092,
+      "transaction_value_usd": 2296988.02,
+      "average_entry_value_usd": 139.66,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 12,
+      "date_unix": 1751500800,
+      "signed_delta": 17760,
+      "holding_balance": 626852,
+      "transaction_value_usd": 2700000,
+      "average_entry_value_usd": 152.03,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 13,
+      "date_unix": 1751932800,
+      "signed_delta": 47272,
+      "holding_balance": 674124,
+      "transaction_value_usd": 7000000,
+      "average_entry_value_usd": 148.08,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 14,
+      "date_unix": 1752105600,
+      "signed_delta": 153225,
+      "holding_balance": 827349,
+      "transaction_value_usd": 23700000,
+      "average_entry_value_usd": 154.67,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 15,
+      "date_unix": 1752192000,
+      "signed_delta": 10758,
+      "holding_balance": 838107,
+      "transaction_value_usd": 1700000,
+      "average_entry_value_usd": 158.02,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 16,
+      "date_unix": 1753056000,
+      "signed_delta": 140383,
+      "holding_balance": 978490,
+      "transaction_value_usd": 18700000,
+      "average_entry_value_usd": 133.21,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 17,
+      "date_unix": 1753747200,
+      "signed_delta": 181303,
+      "holding_balance": 1159793,
+      "transaction_value_usd": 28200000,
+      "average_entry_value_usd": 155.54,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 18,
+      "date_unix": 1754265600,
+      "signed_delta": 110466,
+      "holding_balance": 1270259,
+      "transaction_value_usd": 18400000,
+      "average_entry_value_usd": 166.57,
+      "source_url": "https://defidevcorp.com/?tab=Purchases",
+      "type": "buy"
+    },
+    {
+      "seq": 19,
+      "date_unix": 1754956800,
+      "signed_delta": 4523,
+      "holding_balance": 1274782,
+      "transaction_value_usd": 808124.41,
+      "average_entry_value_usd": 178.67,
+      "source_url": null,
+      "type": "buy"
+    },
+    {
+      "seq": 20,
+      "date_unix": 1755216000,
+      "signed_delta": 110000,
+      "holding_balance": 1384782,
+      "transaction_value_usd": 22184800,
+      "average_entry_value_usd": 201.68,
+      "source_url": "https://www.globenewswire.com/news-release/2025/08/15/3134223/0/en/DeFi-Dev-Corp-Purchases-22M-SOL-Grows-Treasury-to-1-42M-SOL.html",
+      "type": "buy"
+    },
+    {
+      "seq": 21,
+      "date_unix": 1756339200,
+      "signed_delta": 407247,
+      "holding_balance": 1792029,
+      "transaction_value_usd": 76961538.06,
+      "average_entry_value_usd": 188.98,
+      "source_url": "https://www.globenewswire.com/news-release/2025/08/28/3140932/0/en/DeFi-Dev-Corp-Purchases-77M-SOL-Following-Recent-Equity-Raise.html",
+      "type": "buy"
+    },
+    {
+      "seq": 22,
+      "date_unix": 1756944000,
+      "signed_delta": 196141,
+      "holding_balance": 2027817,
+      "transaction_value_usd": 39769549.16,
+      "average_entry_value_usd": 202.76,
+      "source_url": "https://www.globenewswire.com/news-release/2025/09/04/3144760/0/en/DeFi-Development-Corp-Acquires-196-141-SOL-Surpasses-2-Million-in-Total-SOL-Treasury-Holdings.html",
+      "type": "buy"
+    },
+    {
+      "seq": 23,
+      "date_unix": 1758067200,
+      "signed_delta": 62745,
+      "holding_balance": 2095748,
+      "transaction_value_usd": 6700000,
+      "average_entry_value_usd": 106.78,
+      "source_url": "https://www.globenewswire.com/news-release/2025/09/17/3151591/0/en/DeFi-Development-Corp-Acquires-15M-of-SOL.html",
+      "type": "buy"
+    },
+    {
+      "seq": 24,
+      "date_unix": 1760572800,
+      "signed_delta": 86307,
+      "holding_balance": 2195926,
+      "transaction_value_usd": 9572309.37,
+      "average_entry_value_usd": 110.91,
+      "source_url": "https://www.globenewswire.com/news-release/2025/10/16/3167939/0/en/DeFi-Development-Corp-Acquires-86-307-SOL.html",
+      "type": "buy"
+    },
+    {
+      "seq": 25,
+      "date_unix": 1769817600,
+      "signed_delta": 25403,
+      "holding_balance": 2221329,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://defidevcorp.beehiiv.com/p/jan-2026",
+      "type": "buy"
+    },
+    {
+      "seq": 26,
+      "date_unix": 1774915200,
+      "signed_delta": 1745,
+      "holding_balance": 2223074,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://defidevcorp.beehiiv.com/p/mar-2026-recap",
+      "type": "buy"
+    },
+    {
+      "seq": 27,
+      "date_unix": 1778630400,
+      "signed_delta": 71502,
+      "holding_balance": 2294576,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2026/05/13/3294454/0/en/defi-development-corp-reports-q1-2026-results-repurchases-4-4m-of-convertibles-at-41-discount.html",
+      "type": "buy"
+    },
+    {
+      "seq": 28,
+      "date_unix": 1786492800,
+      "signed_delta": 16947,
+      "holding_balance": 2311523,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2026/08/12/3344093/0/en/defi-development-corp-reports-q2-2026-results-grows-sol-per-share-24-year-over-year-outlines-q3-cost-efficiencies-and-capital-structure-simplification.html",
+      "type": "buy"
+    },
+    {
+      "seq": 29,
+      "date_unix": 1787788800,
+      "signed_delta": 21909,
+      "holding_balance": 2333432,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2026/08/27/3352003/0/en/dfdv-resumes-sol-purchases-expands-treasury-to-2-33m-sol-and-sol-equivalents.html",
+      "type": "buy"
+    },
+    {
+      "seq": 30,
+      "date_unix": 1789344000,
+      "signed_delta": 55491,
+      "holding_balance": 2388923,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2026/09/14/3361102/0/en/dfdv-expands-sol-treasury-to-2-39-million-sol-and-establishes-300-million-chad-atm-to-fuel-continued-growth.html",
+      "type": "buy"
+    },
+    {
+      "seq": 31,
+      "date_unix": 1789948800,
+      "signed_delta": 101381,
+      "holding_balance": 2490304,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2026/09/21/3365490/0/en/dfdv-grows-sol-treasury-4-in-one-week-as-accumulation-accelerates.html",
+      "type": "buy"
+    },
+    {
+      "seq": 32,
+      "date_unix": 1790553600,
+      "signed_delta": 47706,
+      "holding_balance": 2538010,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2026/09/28/3369824/0/en/dfdv-grows-sol-treasury-10-in-just-6-weeks-surpassing-2-5-million-sol-held.html",
+      "type": "buy"
+    },
+    {
+      "seq": 33,
+      "date_unix": 1791158400,
+      "signed_delta": 26203,
+      "holding_balance": 2564213,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2026/10/05/3374471/0/en/dfdv-preliminary-q3-26-estimates-indicate-double-digit-sps-growth-and-more-than-100-nav-per-share-growth-in-q3-sol-treasury-growth-rises-to-11-since-august-12.html",
+      "type": "buy"
+    },
+    {
+      "seq": 34,
+      "date_unix": 1791763200,
+      "signed_delta": 22070,
+      "holding_balance": 2586283,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2026/10/12/3378819/0/en/dfdv-continues-accumulating-sol-as-treasury-growth-rises-to-12-since-august-12-chad-hits-record-highs-despite-crypto-selloff.html",
+      "type": "buy"
+    },
+    {
+      "seq": 35,
+      "date_unix": 1792368000,
+      "signed_delta": 3983,
+      "holding_balance": 2590266,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2026/10/26/3388037/0/en/index.html",
+      "type": "buy"
+    },
+    {
+      "seq": 36,
+      "date_unix": 1792972800,
+      "signed_delta": 5346,
+      "holding_balance": 2595612,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2026/10/26/3388037/0/en/index.html",
+      "type": "buy"
+    },
+    {
+      "seq": 37,
+      "date_unix": 1793577600,
+      "signed_delta": 5336,
+      "holding_balance": 2600948,
+      "transaction_value_usd": null,
+      "average_entry_value_usd": null,
+      "source_url": "https://www.globenewswire.com/news-release/2026/11/02/3393117/0/en/defi-development-corp-surpasses-2-6-million-sol-as-chad-s-14-annualized-dividend-rate-takes-effect.html",
+      "type": "buy"
+    }
+  ],
+  "prices": {
+    "2025-04-08": 106.93963222011568,
+    "2025-04-09": 105.49815675205372,
+    "2025-04-10": 119.047588932082,
+    "2025-04-13": 132.2374047346463,
+    "2025-04-14": 128.22071236489504,
+    "2025-04-22": 136.3966539793964,
+    "2025-04-23": 148.82906679056697,
+    "2025-05-06": 146.7609340137317,
+    "2025-05-08": 147.2086358738499,
+    "2025-05-12": 173.01949322534722,
+    "2025-05-15": 176.47843974554337,
+    "2025-07-03": 152.29223561513507,
+    "2025-07-08": 148.85292668054618,
+    "2025-07-10": 157.21815713505868,
+    "2025-07-11": 163.76462800100427,
+    "2025-07-21": 181.24698911515392,
+    "2025-07-29": 183.07561178603743,
+    "2025-08-04": 161.84702994994532,
+    "2025-08-12": 174.95725734067068,
+    "2025-08-15": 192.77887110952457,
+    "2025-08-28": 202.9300220995657,
+    "2025-09-04": 210.7382384629725,
+    "2025-09-17": 236.9184933999762,
+    "2025-10-16": 193.98189964651897,
+    "2026-01-31": 117.47753461829744,
+    "2026-03-31": 82.4461259589699,
+    "2026-05-13": 94.28512370471019,
+    "2026-08-12": 76.21620473970299,
+    "2026-08-27": 102.04890414405412,
+    "2026-09-14": 99.3260052236567,
+    "2026-09-21": 111.15414771124425,
+    "2026-09-28": 121.95552902058392,
+    "2026-10-05": 121.51595300100597,
+    "2026-10-12": 111.25234235586973,
+    "2026-10-19": 103.99956205166374,
+    "2026-10-26": 101.24135408938784,
+    "2026-11-02": 94.47850211439241
+  },
+  "chain": {
+    "status": "no_address",
+    "address": null,
+    "total_lamports": null
+  },
+  "holdings": 2600948,
+  "rule_config": {
+    "r1_balance_tolerance": 0.5,
+    "r2_price_band": 0.25,
+    "r3_cost_basis_tolerance": 0.01,
+    "r3_cost_basis_floor_usd": 0.01,
+    "r5_chain_tolerance_sol": 1,
+    "freshness_days": 120
+  },
+  "fetch": {
+    "errors": []
+  },
+  "schema_version": "1",
+  "engine_version": "1.0.0",
+  "expect": {
+    "verdict": "anomalous",
+    "fired": [
+      "R1",
+      "R2",
+      "R3"
+    ]
+  }
+}
