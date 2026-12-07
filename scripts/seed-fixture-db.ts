@@ -3,8 +3,10 @@ import { join } from "node:path";
 import { resolveManifestPath } from "../src/clients/fixture-transport.js";
 import { loadConfig } from "../src/config.js";
 import { closeDatabase, openDatabase, resolveDbPath } from "../src/db/database.js";
+import { classify } from "../src/domain/verdict.js";
 import type { RuleOutcome } from "../src/domain/types.js";
 import { loadEnv } from "../src/env.js";
+import { evaluateAllRules } from "../src/rules/index.js";
 import type { EvaluatedSnapshot } from "../src/ingest/recordings.js";
 import {
   loadRecordedSnapshots,
@@ -47,7 +49,7 @@ const WITNESSES: WitnessSpec[] = [
     scenario: "chain-unavailable",
     ruleId: "R5",
     entityId: "exodus-movement",
-    unavailableReason: "no_published_address",
+    unavailableReason: "chain_read_failed",
   },
 ];
 
@@ -165,6 +167,54 @@ export async function runSeed(
       storeSnapshotAndVerdict(store, item.snapshot);
     }
     for (const spec of WITNESSES) {
+      if (spec.scenario === "chain-unavailable") {
+        // Constructed-observation-only overlay: the recordings always resolve
+        // to no_address, so no recorded snapshot can witness a transport
+        // failure. Reuse the preferred witness trail verbatim and overlay
+        // only the chain observation plus a chain-scoped error.
+        const base =
+          universe.evaluated.find(
+            (e) => e.listing.entityId === spec.entityId,
+          ) ?? pickWitness(universe.evaluated, { ...spec, unavailableReason: "no_published_address" });
+        const overlay = {
+          ...base.snapshot,
+          chain: {
+            status: "error" as const,
+            address: base.snapshot.chain.address,
+            total_lamports: null,
+            slot: null,
+          },
+          fetch: {
+            errors: [
+              ...base.snapshot.fetch.errors,
+              {
+                scope: "chain",
+                message: "chain read failed: simulated transport failure",
+              },
+            ],
+          },
+        };
+        const outcomes = evaluateAllRules(overlay);
+        const verdict = classify(overlay, outcomes);
+        const fired = outcomes
+          .filter((o) => o.result === "fire")
+          .map((o) => o.id);
+        storeSnapshotAndVerdict(store, overlay);
+        const scenario = {
+          ...overlay,
+          expect: { verdict, fired },
+        };
+        writeFileSync(
+          join(scenariosDir, `${spec.scenario}.json`),
+          `${JSON.stringify(scenario, null, 2)}\n`,
+          "utf-8",
+        );
+        process.stdout.write(
+          `seed: scenario ${spec.scenario} <- ${base.listing.entityId} ` +
+            `(verdict=${verdict} fired=${fired.join(",") || "none"})\n`,
+        );
+        continue;
+      }
       let witness: EvaluatedSnapshot;
       try {
         witness = pickWitness(universe.evaluated, spec);
@@ -190,9 +240,9 @@ export async function runSeed(
       );
     }
     process.stdout.write(
-      `seed: stored ${universe.evaluated.length} snapshots ` +
-        `from ${universe.evaluated.length} resolved listings ` +
-        `(${universe.unresolved.length} unresolved, never guessed)\n`,
+      `seed: stored ${universe.evaluated.length + 1} snapshots ` +
+        `(${universe.evaluated.length} recorded plus the chain-unavailable ` +
+        `error overlay, ${universe.unresolved.length} unresolved, never guessed)\n`,
     );
     process.stdout.write(`${missingScenariosLine()}\n`);
     return 0;

@@ -14,6 +14,20 @@ export function classify(snapshot: Snapshot, rules: RuleOutcome[]): Verdict {
   if (snapshot.truncated === true || snapshot.transactions.length === 0) {
     return "unverifiable";
   }
+  // A failed chain read leaves the snapshot without its second onchain
+  // check, so it degrades to unverifiable even when the ledger trail itself
+  // disagrees. This precedes the fire check: the chain-unavailable seed
+  // witness fires R1/R2 on its recorded trail, yet its R5 chain_read_failed
+  // must still yield unverifiable per the fail-closed contract. A missing
+  // allowlist entry (no_published_address) still never degrades on its own.
+  const r5early = byId(rules, "R5");
+  if (
+    r5early !== undefined &&
+    r5early.result === "unavailable" &&
+    r5early.reason === "chain_read_failed"
+  ) {
+    return "unverifiable";
+  }
   if (rules.some((r) => r.result === "fire")) {
     return "anomalous";
   }

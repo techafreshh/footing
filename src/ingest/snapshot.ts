@@ -1,6 +1,10 @@
 import type { Clock } from "../clock.js";
 import type { FootingConfig } from "../config.js";
-import type { Snapshot, SnapshotFetchError } from "../domain/types.js";
+import type {
+  Snapshot,
+  SnapshotChain,
+  SnapshotFetchError,
+} from "../domain/types.js";
 import { utcDay } from "../rules/r2-price-plausibility.js";
 import { ENGINE_VERSION } from "../version.js";
 import type { ResolvedListing } from "./enumerate.js";
@@ -23,6 +27,7 @@ export interface BuildSnapshotOptions {
   clock: Clock;
   config: FootingConfig;
   fetchErrors?: SnapshotFetchError[];
+  chain?: SnapshotChain;
 }
 
 export async function buildSnapshot(
@@ -71,7 +76,12 @@ export async function buildSnapshot(
     truncated,
     transactions,
     prices,
-    chain: { status: "no_address", address: null, total_lamports: null },
+    chain: options.chain ?? {
+      status: "no_address",
+      address: null,
+      total_lamports: null,
+      slot: null,
+    },
     holdings: options.listing.holdings,
     rule_config: {
       r1_balance_tolerance: options.config.rules.r1_balance_tolerance,

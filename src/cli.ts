@@ -11,6 +11,13 @@ import {
   resolveManifestPath,
 } from "./clients/fixture-transport.js";
 import type { Transport } from "./clients/transport.js";
+import { loadAllowlist } from "./allowlist.js";
+import type { Allowlist } from "./allowlist.js";
+import {
+  createSolanaChainReader,
+  resolveSolanaRpcUrl,
+} from "./clients/solana.js";
+import type { SolanaChainReader } from "./clients/solana.js";
 import { loadConfig } from "./config.js";
 import { closeDatabase, openDatabase, resolveDbPath } from "./db/database.js";
 import { loadEnv } from "./env.js";
@@ -75,6 +82,24 @@ export async function runWatch(
     process.stderr.write(`watch: ${(err as Error).message}\n`);
     return 1;
   }
+  let allowlist: Allowlist;
+  try {
+    allowlist = loadAllowlist(config.chain.allowlist);
+  } catch (err) {
+    process.stderr.write(`watch: ${(err as Error).message}\n`);
+    return 1;
+  }
+  const rpcUrl = resolveSolanaRpcUrl(env);
+  let reader: SolanaChainReader | undefined;
+  if (rpcUrl !== undefined) {
+    reader =
+      allowlist.length === 0
+        ? undefined
+        : createSolanaChainReader({
+            endpoint: rpcUrl,
+            commitment: config.chain.commitment,
+          });
+  }
   const clock: Clock =
     clockIso !== undefined ? fixedClock(clockIso) : systemClock;
 
@@ -109,7 +134,13 @@ export async function runWatch(
 
   const store = openDatabase(dbPath ?? resolveDbPath());
   try {
-    const result = await watchOnce({ transport, clock, store, config });
+    const result = await watchOnce({
+      transport,
+      clock,
+      store,
+      config,
+      chain: { allowlist, ...(reader !== undefined ? { reader } : {}) },
+    });
     process.stdout.write(
       `watch: status=${result.status} resolved=${result.resolved} ` +
         `unresolved=${result.unresolved} verdicts=${result.verdicts} ` +

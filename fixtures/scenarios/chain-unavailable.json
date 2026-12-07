@@ -409,9 +409,10 @@
     "2026-05-31": 82.68649732797877
   },
   "chain": {
-    "status": "no_address",
+    "status": "error",
     "address": null,
-    "total_lamports": null
+    "total_lamports": null,
+    "slot": null
   },
   "holdings": 20673,
   "rule_config": {
@@ -423,12 +424,17 @@
     "freshness_days": 120
   },
   "fetch": {
-    "errors": []
+    "errors": [
+      {
+        "scope": "chain",
+        "message": "chain read failed: simulated transport failure"
+      }
+    ]
   },
   "schema_version": "1",
   "engine_version": "1.0.0",
   "expect": {
-    "verdict": "anomalous",
+    "verdict": "unverifiable",
     "fired": [
       "R1",
       "R2"
