@@ -41,8 +41,10 @@ export function evaluateR3(snapshot: Snapshot): RuleOutcome {
       detail: { rows_compared: 0, opening_balance: opening },
     };
   }
+  // 0 is a real claim per PRD §8.4 (compared with floor tolerance), not a missing
+  // sentinel; if a future probe proves otherwise, normalize at ingest, not here.
   const hasClaimed = txs.some(
-    (t) => isUsable(t.average_entry_value_usd) && (t.average_entry_value_usd as number) > 0,
+    (t) => t.average_entry_value_usd != null && isUsable(t.average_entry_value_usd),
   );
   if (!hasClaimed) {
     return {
@@ -110,14 +112,14 @@ export function evaluateR3(snapshot: Snapshot): RuleOutcome {
     if (units <= 0) {
       continue;
     }
-    if (!isUsable(claimed) || (claimed as number) <= 0) {
+    if (claimed == null || !isUsable(claimed)) {
       continue;
     }
     const c = claimed as number;
     const recomputed = totalCost / units;
     const diff = Math.abs(recomputed - c);
     const allowed = Math.max(tolerance * Math.abs(c), floor);
-    const ratio = diff / Math.abs(c);
+    const ratio = diff / Math.max(Math.abs(c), 0.01);
     rowsCompared += 1;
     if (diff > maxDeviationUsd) {
       maxDeviationUsd = diff;
