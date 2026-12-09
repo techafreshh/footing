@@ -19,7 +19,7 @@ invent one:
   recorded verdict is `anomalous`.
 - 16 of 24 listed companies cannot be resolved to a Coingecko entity ID and
   are never checked. They are counted, never guessed.
-- 0 of 24 publish a treasury address (the allowlist
+- 0 of 8 tracked publish a treasury address (the allowlist
   `config/treasury-addresses.json` is empty), so the chain check records R5
   `unavailable` for every entity. That outcome is a finding, not a reason to
   delete the rule.
@@ -36,13 +36,15 @@ invent one:
 
 The report page leads with two denominators, never a bare count:
 
-- **X of Y** tracked Solana treasury entities are unverifiable,
-- where **Y** tracked entities are **Y of N** entities listed by Coingecko,
-- **M = N − Y** listed entities could not be resolved to a disclosure trail,
-- **Z** of N publish a treasury address that can be checked onchain (today 0).
+- **X of N** tracked Solana treasury entities are unverifiable,
+- where **N** tracked entities are **N of M** entities listed by Coingecko,
+- **M − N** listed entities could not be resolved to a disclosure trail,
+- **Z of N** tracked entities publish a treasury address that can be checked
+  onchain (today 0).
 
 On a seeded database: 3 of 12 tracked are unverifiable, where 12 tracked are
-12 of 28 listed (16 unresolvable), and 0 of 28 publish a treasury address.
+12 of 28 listed (16 unresolvable), and 0 of 12 tracked publish a treasury
+address.
 
 ## Quickstart (offline, no keys)
 

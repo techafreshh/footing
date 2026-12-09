@@ -74,7 +74,14 @@ function seedEleven(db: DatabaseSync): void {
     started,
     "2026-12-07T19:05:11.000Z",
     "ok",
-    JSON.stringify({ resolved: 11, unresolved: 3, verdicts: 11, snapshots: 11, fetchErrors: 0 }),
+    JSON.stringify({
+      resolved: 11,
+      unresolved: 3,
+      verdicts: 11,
+      snapshots: 11,
+      fetchErrors: 0,
+      enumeration_complete: true,
+    }),
   );
 }
 
@@ -90,6 +97,9 @@ describe("GET /report seeded 14 listed / 11 tracked / 3 unverifiable", () => {
       const body = await res.text();
       expect(body).toContain("3 of 11");
       expect(body).toContain("11 of 14");
+      expect(body).toContain("3 of 14 listed entities");
+      expect(body).toContain("0 of 11 tracked entities publish");
+      expect(body).not.toContain("lower bound");
       expect(body).toContain("FOOTING compares arithmetic");
       expect(body).toContain("not affiliated with Coingecko");
       expect(body).toContain("&lt;script&gt;");

@@ -167,6 +167,8 @@ for key in r1_balance_tolerance r2_price_band r3_cost_basis_tolerance r3_cost_ba
   jassert "${WORK}/health.json" "v.thresholds && typeof v.thresholds['${key}'] === 'number'" \
     || fail 1 "health thresholds without secrets" "missing threshold ${key}"
 done
+jassert "${WORK}/health.json" "v.status === 'ok'" || fail 1 "health thresholds without secrets" "status is not ok"
+jassert "${WORK}/health.json" "Array.isArray(v.warnings) && v.warnings.some((w) => w === 'unresolved_listings:16')" || fail 1 "health thresholds without secrets" "missing unresolved_listings warning"
 if grep -q "x-cg-pro-api-key" "${WORK}/health.json"; then
   fail 1 "health thresholds without secrets" "health body leaks x-cg-pro-api-key"
 fi
@@ -185,7 +187,7 @@ jassert "${WORK}/entities.json" "v.coin === 'solana'" || fail 2 "entities matrix
 jassert "${WORK}/entities.json" "v.denominators && v.denominators.tracked === 12" || fail 2 "entities matrix with denominators" "tracked != 12"
 jassert "${WORK}/entities.json" "v.denominators && v.denominators.listed === 28" || fail 2 "entities matrix with denominators" "listed != 28"
 jassert "${WORK}/entities.json" "v.denominators && v.denominators.with_treasury_address === 0" || fail 2 "entities matrix with denominators" "with_treasury_address != 0"
-jassert "${WORK}/entities.json" "v.denominators && v.denominators.enumeration_complete === false" || fail 2 "entities matrix with denominators" "enumeration_complete should be false"
+jassert "${WORK}/entities.json" "v.denominators && v.denominators.enumeration_complete === true" || fail 2 "entities matrix with denominators" "enumeration_complete should be true"
 jassert "${WORK}/entities.json" "Array.isArray(v.entities) && v.entities.length === 12" || fail 2 "entities matrix with denominators" "entities length != 12"
 jassert "${WORK}/entities.json" "v.entities.map((e) => e.name).join('\u0000') === [...v.entities.map((e) => e.name)].sort().join('\u0000')" \
   || fail 2 "entities matrix with denominators" "names not sorted"
@@ -279,6 +281,11 @@ http_get_to "/report" "${WORK}/report.html" "${WORK}/report.hdr"
 [ "${HTTP_CODE}" = "200" ] || fail 10 "report denominators and disclaimer" "status ${HTTP_CODE}"
 grep -q "text/html" "${WORK}/report.hdr" || fail 10 "report denominators and disclaimer" "content-type is not text/html"
 grep -q "12 of 28" "${WORK}/report.html" || fail 10 "report denominators and disclaimer" "missing 12 of 28 denominators"
+grep -q "16 of 28" "${WORK}/report.html" || fail 10 "report denominators and disclaimer" "missing 16 of 28 unresolved note"
+grep -q "0 of 12" "${WORK}/report.html" || fail 10 "report denominators and disclaimer" "missing 0 of 12 tracked treasury-address denominator"
+if grep -q "lower bound" "${WORK}/report.html"; then
+  fail 10 "report denominators and disclaimer" "false lower-bound warning on a complete enumeration"
+fi
 for key in r1_balance_tolerance r2_price_band r3_cost_basis_tolerance r3_cost_basis_floor_usd r5_chain_tolerance_sol freshness_days; do
   grep -q "${key}" "${WORK}/report.html" || fail 10 "report denominators and disclaimer" "missing threshold ${key}"
 done

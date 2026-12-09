@@ -583,13 +583,20 @@ export function renderReport(model: ReportModel): string {
   const enumerationWarning = d.enumeration_complete
     ? html``
     : html`<p><strong>Enumeration is incomplete:</strong> ${d.listed} is a lower bound;
-      ${model.unresolved} listed entities could not be checked against a disclosure trail.</p>`;
+      some listed entities could not be fetched.</p>`;
+
+  const unresolvedNote =
+    model.unresolved > 0
+      ? html`<p><strong>${model.unresolved} of ${d.listed} listed entities</strong>
+          could not be resolved to a Coingecko entity ID. They count toward the listed
+          denominator, never toward tracked, and never receive a verdict.</p>`
+      : html``;
 
   const chainHeadline =
     d.with_treasury_address === 0
-      ? html`<p>0 of ${d.listed} publish a treasury address; the chain check is recorded
+      ? html`<p>0 of ${d.tracked} tracked entities publish a treasury address; the chain check is recorded
           unavailable for every entity.</p>`
-      : html`<p>${d.with_treasury_address} of ${d.listed} publish a treasury address
+      : html`<p>${d.with_treasury_address} of ${d.tracked} tracked entities publish a treasury address
           that can be checked onchain.</p>`;
 
   const emptyNote =
@@ -625,6 +632,7 @@ export function renderReport(model: ReportModel): string {
 where ${d.tracked} tracked entities are ${d.tracked} of ${d.listed} entities listed by Coingecko.</p>
 ${chainHeadline}
 ${enumerationWarning}
+${unresolvedNote}
 ${emptyNote}
 </section>
 <section>

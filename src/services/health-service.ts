@@ -85,11 +85,12 @@ export function getDenominators(
   } catch {
     allowlisted = 0;
   }
+  const enumerationFlag = stats?.["enumeration_complete"];
   const enumeration_complete =
     lastRun !== null &&
-    lastRun.status === "ok" &&
-    unresolved !== null &&
-    unresolved === 0;
+    (typeof enumerationFlag === "boolean"
+      ? enumerationFlag
+      : lastRun.status === "ok");
   return {
     tracked,
     listed,
@@ -112,18 +113,12 @@ export function getLastRunInfo(store: DatabaseSync | undefined): LastRunInfo | n
   let entities_partial = 0;
   if (stats !== null) {
     const resolved = stats["resolved"];
-    const unresolved = stats["unresolved"];
     const verdicts = stats["verdicts"];
-    const fetchErrors = stats["fetchErrors"];
     const r = typeof resolved === "number" && Number.isFinite(resolved) ? resolved : 0;
-    const u =
-      typeof unresolved === "number" && Number.isFinite(unresolved) ? unresolved : 0;
     const v = typeof verdicts === "number" && Number.isFinite(verdicts) ? verdicts : 0;
-    const f =
-      typeof fetchErrors === "number" && Number.isFinite(fetchErrors) ? fetchErrors : 0;
-    entities_total = r + u;
+    entities_total = r;
     entities_ok = v;
-    entities_partial = f;
+    entities_partial = Math.max(0, r - v);
   }
   return {
     id: row.id,
@@ -172,6 +167,10 @@ export function getHealth(
         warnings.push("degraded");
       }
     }
+  }
+  const unresolvedListings = denominators.listed - denominators.tracked;
+  if (unresolvedListings > 0) {
+    warnings.push(`unresolved_listings:${unresolvedListings}`);
   }
   return {
     status,

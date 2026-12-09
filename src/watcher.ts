@@ -28,6 +28,7 @@ export interface WatchStats {
   verdicts: number;
   snapshots: number;
   fetchErrors: number;
+  enumeration_complete: boolean;
 }
 
 export interface WatchChainOptions {
@@ -79,6 +80,7 @@ export async function watchOnce(
       verdicts: 0,
       snapshots: 0,
       fetchErrors: 1,
+      enumeration_complete: false,
     });
   }
 
@@ -177,6 +179,7 @@ export async function watchOnce(
     verdicts,
     snapshots,
     fetchErrors,
+    enumeration_complete: true,
   };
   if (verdicts === 0 && fetchErrors > 0) {
     return finalize("failed", stats);
