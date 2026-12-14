@@ -22,6 +22,7 @@ function fixtureTx(
 ): Snapshot["transactions"][number] {
   return {
     seq,
+    coin_id: "solana",
     date_unix: dateUnix,
     signed_delta: delta,
     holding_balance: balance,

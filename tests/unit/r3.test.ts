@@ -34,6 +34,7 @@ function row(
 ): Snapshot["transactions"][number] {
   return {
     seq,
+    coin_id: "solana",
     date_unix: 1700000000 + seq * 86400,
     signed_delta: delta,
     holding_balance: balance,

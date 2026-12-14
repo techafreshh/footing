@@ -33,6 +33,7 @@ function baseSnapshot(
 function row(seq: number, dateUnix: number, balance: number | null): Snapshot["transactions"][number] {
   return {
     seq,
+    coin_id: "solana",
     date_unix: dateUnix,
     signed_delta: 10,
     holding_balance: balance,

@@ -7,6 +7,7 @@ import {
   extractHistoryRows,
   normalizeTransactions,
 } from "../../src/ingest/normalize.js";
+import type { RawHistoryRow } from "../../src/ingest/normalize.js";
 
 const RECORDED = join(process.cwd(), "fixtures/recorded");
 const MANIFEST = join(process.cwd(), "fixtures/manifest.json");
@@ -101,6 +102,57 @@ describe("normalizeTransactions", () => {
     expect(txs.map((t) => t.date_unix)).toEqual([
       1700000000, 1700000000, 1700086400,
     ]);
+  });
+});
+
+describe("normalizeTransactions coin handling", () => {
+  function raw(date: number, coin?: unknown): RawHistoryRow {
+    return {
+      date,
+      holding_net_change: 10,
+      holding_balance: 10,
+      transaction_value_usd: 100,
+      average_entry_value_usd: 10,
+      source_url: "https://example.com/1.pdf",
+      type: "buy",
+      ...(coin === undefined ? {} : { coin_id: coin }),
+    };
+  }
+
+  it("preserves coin_id on every transaction", () => {
+    const txs = normalizeTransactions([
+      raw(1700000000000, "solana"),
+      raw(1700086400000, "bitcoin"),
+    ]);
+    expect(txs).toHaveLength(2);
+    expect(txs.map((t) => t.coin_id).sort()).toEqual([
+      "bitcoin",
+      "solana",
+    ]);
+  });
+
+  it("filters defensively to the allowed coin", () => {
+    const txs = normalizeTransactions(
+      [
+        raw(1700000000000, "solana"),
+        raw(1700086400000, "bitcoin"),
+        raw(1700172800000, "ethereum"),
+      ],
+      "solana",
+    );
+    expect(txs).toHaveLength(1);
+    expect(txs[0]?.coin_id).toBe("solana");
+    expect(txs[0]?.seq).toBe(1);
+  });
+
+  it("falls back to the allowed coin when coin_id is missing", () => {
+    const txs = normalizeTransactions(
+      [raw(1700000000000), raw(1700086400000, "")],
+      "solana",
+    );
+    // Legacy coin-less rows are kept, never silently dropped.
+    expect(txs).toHaveLength(2);
+    expect(txs.map((t) => t.coin_id)).toEqual(["solana", "solana"]);
   });
 });
 

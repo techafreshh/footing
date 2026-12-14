@@ -84,8 +84,8 @@ describe("seed:fixtures offline", () => {
           }>
         );
         const byVerdict = new Map(verdicts.map((v) => [v.verdict, v.n]));
-        expect(byVerdict.get("anomalous")).toBe(8);
-        expect(byVerdict.get("unverifiable")).toBe(1);
+        expect(byVerdict.get("anomalous")).toBe(4);
+        expect(byVerdict.get("unverifiable")).toBe(5);
         expect(snapshots).toBe(9);
       } finally {
         db.close();
@@ -169,11 +169,25 @@ describe("fixtures:catalog offline", () => {
     const rows = lines.slice(1).filter((l) => !l.startsWith("unresolved:"));
     const dataRows = rows.filter((l) => !l.startsWith("coverage:"));
     expect(dataRows).toHaveLength(8);
+    // Post coin-filter finding: 4 anomalous, 4 unverifiable; R1 fires only
+    // where the SOL chain itself breaks (defi-dev, forward-industries).
+    const expected: Record<string, [string, string]> = {
+      "bitgo-holdings": ["anomalous", "not_applicable"],
+      "defi-dev": ["anomalous", "fire"],
+      "defi-technologies": ["unverifiable", "pass"],
+      devvstream: ["unverifiable", "not_applicable"],
+      digitalx: ["unverifiable", "pass"],
+      "exodus-movement": ["unverifiable", "pass"],
+      "forward-industries": ["anomalous", "fire"],
+      "galaxy-digital-holdings-ltd": ["anomalous", "pass"],
+    };
     for (const row of dataRows) {
       const [entity, verdict, r1] = row.split("\t");
       expect(entity).toBeTruthy();
-      expect(verdict).toBe("anomalous");
-      expect(r1).toBe("fire");
+      const want = expected[entity as string];
+      expect(want, `unexpected entity ${entity}`).toBeDefined();
+      expect(verdict).toBe(want?.[0]);
+      expect(r1).toBe(want?.[1]);
     }
     expect(result.stdout).toContain("unresolved: 16 (never guessed)");
     for (const name of MISSING) {

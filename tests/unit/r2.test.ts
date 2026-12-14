@@ -34,9 +34,11 @@ function row(
   dateUnix: number,
   delta: number | null,
   value: number | null,
+  coin_id = "solana",
 ): Snapshot["transactions"][number] {
   return {
     seq,
+    coin_id,
     date_unix: dateUnix,
     signed_delta: delta,
     holding_balance: 1000 + seq,
@@ -117,5 +119,37 @@ describe("R2 price plausibility", () => {
     const out = evaluateR2(snap);
     expect(out.result).toBe("unavailable");
     expect(out.reason).toBe("price_or_value_missing");
+  });
+
+  it("counts a cross-coin row unevaluable instead of pricing it against SOL", () => {
+    const d = 1700000000;
+    const day = utcDay(d);
+    // One bitcoin for $60,000 against a $100 SOL day price would breach by
+    // a factor of 600 if priced; the coin guard must skip it instead.
+    const snap = baseSnapshot([row(1, d, 1, 60000, "bitcoin")], {
+      [day]: 100,
+    });
+    const out = evaluateR2(snap);
+    expect(out.result).toBe("unavailable");
+    expect(out.reason).toBe("price_or_value_missing");
+    expect(out.detail?.["rows_unevaluable"]).toBe(1);
+    expect(out.detail?.["rows_evaluated"]).toBe(0);
+  });
+
+  it("never breaches on the cross-coin row when the SOL row is sane", () => {
+    const d = 1700000000;
+    const day = utcDay(d);
+    const snap = baseSnapshot(
+      [row(1, d, 10, 1000, "solana"), row(2, d, 1, 60000, "bitcoin")],
+      { [day]: 100 },
+    );
+    const out = evaluateR2(snap);
+    // The bitcoin row is unevaluable, so the rule degrades instead of
+    // passing — but it must never record a breach for it.
+    expect(out.result).toBe("unavailable");
+    expect(out.detail?.["rows_evaluated"]).toBe(1);
+    expect(out.detail?.["rows_unevaluable"]).toBe(1);
+    expect(out.detail?.["breaches"]).toBeUndefined();
+    expect(out.detail?.["breaches_count"]).toBeUndefined();
   });
 });

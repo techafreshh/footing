@@ -10,7 +10,7 @@ describe("/health", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toContain("application/json");
     const text = await res.text();
-    expect(text).toContain('"engine_version":"1.0.0"');
+    expect(text).toContain('"engine_version":"1.1.0"');
     const body = JSON.parse(text) as {
       status: string;
       thresholds: Record<string, unknown>;
