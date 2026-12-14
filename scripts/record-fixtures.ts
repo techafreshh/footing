@@ -494,15 +494,33 @@ export async function runRecord(
   }
 
   function findEntitiesListBody(): unknown {
+    // The entities-list request is paginated (per_page=250, page=N until a
+    // short page): merge every recorded page so entity_ref: all expansion
+    // resolves against the full authority list, not just page 1.
+    const merged: unknown[] = [];
+    let found = false;
     for (const candidate of plan.requests) {
-      if (candidate.path.includes("entities/list")) {
-        const body = readKnownBody(candidate.id);
-        if (body !== undefined) {
-          return body;
+      if (!candidate.path.includes("entities/list")) {
+        continue;
+      }
+      const single = readKnownBody(candidate.id);
+      if (single !== undefined) {
+        merged.push(...extractRows(single));
+        found = true;
+      }
+      for (let page = 1; page <= plan.max_pages; page += 1) {
+        const body = readKnownBody(`${candidate.id}-p${page}`);
+        if (body === undefined) {
+          break;
+        }
+        merged.push(...extractRows(body));
+        found = true;
+        if (!pagedBody(body, plan.per_page)) {
+          break;
         }
       }
     }
-    return undefined;
+    return found ? merged : undefined;
   }
 
   const historyEntryIds: string[] = [];

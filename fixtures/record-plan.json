@@ -6,7 +6,8 @@
     {
       "id": "entities-list",
       "method": "GET",
-      "path": "/entities/list?coin_ids=solana"
+      "path": "/entities/list",
+      "paginate": true
     },
     {
       "id": "companies-solana",
