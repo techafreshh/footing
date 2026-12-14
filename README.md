@@ -15,8 +15,17 @@ never clean. The refusal is the product.
 The committed recordings contain **no clean entity**, and this README does not
 invent one:
 
-- 8 of 8 resolvable Solana companies fire R1 (balance chain break). Every
-  recorded verdict is `anomalous`.
+- 4 of 8 resolvable Solana companies are `anomalous` (bitgo-holdings,
+  defi-dev, forward-industries, galaxy-digital-holdings-ltd) and 4 are
+  `unverifiable` (defi-technologies, devvstream, digitalx, exodus-movement).
+- Only 2 of 8 fire R1 (balance chain break), both on their SOL trail alone:
+  defi-dev breaks 4 times and forward-industries breaks once (2026-06-30:
+  prior 7,013,536 + net 508,618 = 7,522,154 expected, 7,552,698 reported,
+  diff +30,544). The other 6 have no SOL-chain break. Earlier counts that
+  fired R1 on all 8 were cross-coin artifacts: the unfiltered trail added
+  bitcoin balances to solana balances and reported the step as a break.
+- bitgo-holdings and devvstream hold a single SOL row each, so R1 is
+  `not_applicable` and precedence degrades both to `unverifiable`.
 - 16 of 24 listed companies cannot be resolved to a Coingecko entity ID and
   are never checked. They are counted, never guessed.
 - 0 of 8 tracked publish a treasury address (the allowlist

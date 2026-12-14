@@ -10,6 +10,7 @@
   "transactions": [
     {
       "seq": 1,
+      "coin_id": "solana",
       "date_unix": 1757894400,
       "signed_delta": 6822000,
       "holding_balance": 6822000,
@@ -20,6 +21,7 @@
     },
     {
       "seq": 2,
+      "coin_id": "solana",
       "date_unix": 1760486400,
       "signed_delta": 49599.06,
       "holding_balance": 6871599.06,
@@ -30,6 +32,7 @@
     },
     {
       "seq": 3,
+      "coin_id": "solana",
       "date_unix": 1763251200,
       "signed_delta": 38969,
       "holding_balance": 6910568,
@@ -40,6 +43,7 @@
     },
     {
       "seq": 4,
+      "coin_id": "solana",
       "date_unix": 1767139200,
       "signed_delta": 51933,
       "holding_balance": 6962501,
@@ -50,6 +54,7 @@
     },
     {
       "seq": 5,
+      "coin_id": "solana",
       "date_unix": 1773705600,
       "signed_delta": 51035,
       "holding_balance": 7013536,
@@ -60,6 +65,7 @@
     },
     {
       "seq": 6,
+      "coin_id": "solana",
       "date_unix": 1782777600,
       "signed_delta": 508618,
       "holding_balance": 7552698,
@@ -70,6 +76,7 @@
     },
     {
       "seq": 7,
+      "coin_id": "solana",
       "date_unix": 1785715200,
       "signed_delta": 254324,
       "holding_balance": 7807022,
@@ -80,6 +87,7 @@
     },
     {
       "seq": 8,
+      "coin_id": "solana",
       "date_unix": 1789948800,
       "signed_delta": 356978,
       "holding_balance": 8164000,
@@ -90,6 +98,7 @@
     },
     {
       "seq": 9,
+      "coin_id": "solana",
       "date_unix": 1790812800,
       "signed_delta": 337298,
       "holding_balance": 8501298,
@@ -100,6 +109,7 @@
     },
     {
       "seq": 10,
+      "coin_id": "solana",
       "date_unix": 1794268800,
       "signed_delta": 226396,
       "holding_balance": 8727694,
@@ -140,7 +150,7 @@
     "errors": []
   },
   "schema_version": "1",
-  "engine_version": "1.0.0",
+  "engine_version": "1.1.0",
   "expect": {
     "verdict": "anomalous",
     "fired": [
