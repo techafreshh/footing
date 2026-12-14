@@ -50,7 +50,7 @@ is the one sentence that justifies this being a Solana project rather than a fin
 
 Confirmed from the Coingecko Pro API reference (`docs.coingecko.com/reference/...`):
 
-- `GET /entities/list` — company and government entities, with entity IDs. Filterable by `coin_ids`.
+- `GET /entities/list` — company and government entities, with entity IDs. Paged with `per_page=250` until a short page (up to `ENTITIES_MAX_PAGES`); `coin_ids` is never sent on this endpoint and holder filtering is client-side only via the unique case-insensitive name match in `enumerate.ts` (`enumerateListings` / `resolveRows`).
 - `GET /{entity}/public_treasury/{coin_id}` — holdings for every company or government holding one
   coin. `entity` is `companies` or `governments`; `per_page` up to 250. Returns per company:
   `total_holdings`, `total_entry_value_usd`, `total_current_value_usd`,
