@@ -133,6 +133,39 @@ export interface LiveTransportOptions {
   apiKey: string;
 }
 
+// /entities/list is paginated: per_page defaults to 100 (max 250) and page
+// defaults to 1. A single page ends at "Galaxy Digital Holdings Ltd", so
+// name resolution must merge every page before matching. coin_ids is not a
+// documented parameter on this endpoint; holder filtering stays
+// client-side via the unique case-insensitive name match in enumerate.ts.
+export const ENTITIES_PER_PAGE = 250;
+export const ENTITIES_MAX_PAGES = 10;
+
+function extractEntityRows(body: unknown): Record<string, unknown>[] {
+  const rows: Record<string, unknown>[] = [];
+  if (Array.isArray(body)) {
+    for (const item of body) {
+      if (item !== null && typeof item === "object" && !Array.isArray(item)) {
+        rows.push(item as Record<string, unknown>);
+      }
+    }
+    return rows;
+  }
+  if (body !== null && typeof body === "object") {
+    const found = Object.values(body as Record<string, unknown>).find((v) =>
+      Array.isArray(v),
+    );
+    if (Array.isArray(found)) {
+      for (const item of found) {
+        if (item !== null && typeof item === "object" && !Array.isArray(item)) {
+          rows.push(item as Record<string, unknown>);
+        }
+      }
+    }
+  }
+  return rows;
+}
+
 async function getJson(url: string, options: LiveTransportOptions): Promise<unknown> {
   const response = await fetchWithRetry(url, { apiKey: options.apiKey });
   if (response.status < 200 || response.status >= 300) {
@@ -148,6 +181,27 @@ async function getJson(url: string, options: LiveTransportOptions): Promise<unkn
   }
 }
 
+async function listAllEntities(
+  base: string,
+  options: LiveTransportOptions,
+): Promise<unknown> {
+  // Mirror collectHistoryPages: stop at the first short (< per_page) page
+  // so enumeration always resolves against the complete authority list.
+  const merged: Record<string, unknown>[] = [];
+  for (let page = 1; page <= ENTITIES_MAX_PAGES; page += 1) {
+    const body = await getJson(
+      `${base}/entities/list?per_page=${ENTITIES_PER_PAGE}&page=${page}`,
+      options,
+    );
+    const rows = extractEntityRows(body);
+    merged.push(...rows);
+    if (rows.length < ENTITIES_PER_PAGE) {
+      break;
+    }
+  }
+  return merged;
+}
+
 export function createLiveTransport(options: LiveTransportOptions): Transport {
   const base = options.baseUrl.replace(/\/+$/, "");
   return {
@@ -158,7 +212,7 @@ export function createLiveTransport(options: LiveTransportOptions): Transport {
       return getJson(`${base}/governments/public_treasury/solana`, options);
     },
     listEntities(): Promise<unknown> {
-      return getJson(`${base}/entities/list?coin_ids=solana`, options);
+      return listAllEntities(base, options);
     },
     historyPage(entityId: string, page: number, perPage: number, coinId?: string): Promise<unknown> {
       const params = new URLSearchParams({
