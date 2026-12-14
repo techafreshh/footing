@@ -195,6 +195,40 @@ describe("enumerateListings over the committed recordings", () => {
   });
 });
 
+describe("enumerateListings across a two-page entity authority", () => {
+  it("resolves a name that appears only on page 2 and reasons the rest", async () => {
+    // Page 1 ends at Galaxy (the old pagination cutoff); the wanted
+    // holding only exists on page 2 of the merged authority.
+    const page1 = [
+      { id: "galaxy-digital-holdings-ltd", name: "Galaxy Digital Holdings Ltd" },
+    ];
+    const page2 = [
+      { id: "upexi-inc", name: "Upexi" },
+      { id: "sol-strategies", name: "SOL Strategies" },
+    ];
+    const transport = {
+      listCompanies: () =>
+        Promise.resolve({
+          companies: [
+            { name: "Upexi", total_holdings: 100 },
+            { name: "No Such Company" },
+          ],
+        }),
+      listGovernments: () => Promise.resolve({ governments: [] }),
+      listEntities: () => Promise.resolve([...page1, ...page2]),
+      historyPage: () => Promise.resolve({ transactions: [] }),
+      coinHistory: () => Promise.resolve({}),
+    };
+    const { resolved, unresolved } = await enumerateListings(transport);
+    expect(resolved.map((r) => r.entityId)).toEqual(["upexi-inc"]);
+    expect(unresolved).toHaveLength(1);
+    expect(unresolved[0]?.name).toBe("No Such Company");
+    expect(typeof unresolved[0]?.reason).toBe("string");
+    expect((unresolved[0]?.reason ?? "").length).toBeGreaterThan(0);
+    expect(unresolved[0]?.reason).toContain("3 entities");
+  });
+});
+
 describe("forward-industries recording shape", () => {
   it("normalizes to 10 ascending txs with nulls where raw was 0", () => {
     const body = JSON.parse(

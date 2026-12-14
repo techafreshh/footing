@@ -11,8 +11,13 @@ import {
 const PRICE_PROBE_DATE = "01-01-2025";
 const MISSING_ENTITY = "__footing_probe_missing__";
 
+// Mirror the live transport: /entities/list pages with per_page=250 until
+// a short page, capped here so a runaway catalogue cannot loop forever.
+const ENTITIES_PER_PAGE = 250;
+const ENTITIES_MAX_PAGES = 10;
+
 const REQUIRED_ENDPOINTS = [
-  "GET /entities/list?coin_ids=solana",
+  "GET /entities/list?per_page=250&page=N (paged until a short page)",
   "GET /companies/public_treasury/solana",
   "GET /governments/public_treasury/solana",
   "GET /public_treasury/{entity_id}/transaction_history (page 1)",
@@ -45,6 +50,7 @@ interface ProbedCall {
   bodyText: string;
   bodyJson: unknown;
   rateLimitHeaders: Record<string, string>;
+  entityPageSizes?: number[];
 }
 
 function isHelp(argv: string[]): boolean {
@@ -404,10 +410,14 @@ function renderDocument(calls: ProbedCall[], gate: string): string {
   lines.push(
     "The live companies listing currently has no entity IDs (rows carry " +
       "name, symbol, country and holding fields but no id/entity_id/slug), " +
-      "so exact name matching is the only resolution path. The probe resolves " +
-      "the history entity in order: direct id/entity_id/slug from the " +
-      "companies listing, then the governments listing, then a unique " +
-      "case-insensitive name match against entities/list.",
+      "so exact name matching is the only resolution path. The probe pages " +
+      "entities/list with per_page=250 and page=1,2,... until a page returns " +
+      "fewer than 250 rows, then resolves the history entity in order: " +
+      "direct id/entity_id/slug from the companies listing, then the " +
+      "governments listing, then a unique " +
+      "case-insensitive name match against the merged entities authority. " +
+      "coin_ids is not a documented parameter on entities/list and is never " +
+      "sent there; holder filtering is client-side only.",
   );
   lines.push("");
   for (const call of calls) {
@@ -421,6 +431,15 @@ function renderDocument(calls: ProbedCall[], gate: string): string {
       lines.push(`- Top-level keys: ${topLevelKeysOf(call.bodyJson)}`);
       lines.push(`- First-row keys: ${firstRowKeysOf(call.bodyJson)}`);
       lines.push(`- Row count: ${rowCountOf(call.bodyJson)}`);
+      if (
+        call.label === "Entities list" &&
+        call.entityPageSizes !== undefined &&
+        call.entityPageSizes.length >= 1
+      ) {
+        lines.push(
+          `- Pages: ${call.entityPageSizes.length} (per-page counts: ${call.entityPageSizes.join(", ")})`,
+        );
+      }
     }
     lines.push(`- First-item sample: \`${firstItemSample(call.bodyJson)}\``);
     const dates: string[] = [];
@@ -528,10 +547,37 @@ export async function runProbe(
       "/companies/public_treasury/solana",
     );
     calls.push(companies);
-    const entities = await get(
-      "Entities list",
-      "/entities/list?coin_ids=solana",
-    );
+    // Page /entities/list the same way the live transport does: a single
+    // page 1 ends at "Galaxy Digital Holdings Ltd", so resolution must see
+    // the merged authority. coin_ids is client-side only on this endpoint.
+    const entityPageSizes: number[] = [];
+    const mergedEntities: unknown[] = [];
+    let entitiesCall: ProbedCall | undefined;
+    for (let page = 1; page <= ENTITIES_MAX_PAGES; page += 1) {
+      const paged = await get(
+        "Entities list",
+        `/entities/list?per_page=${ENTITIES_PER_PAGE}&page=${page}`,
+      );
+      if (entitiesCall === undefined) {
+        entitiesCall = paged;
+      }
+      const rows = extractProbeRows(paged.bodyJson);
+      entityPageSizes.push(rows.length);
+      mergedEntities.push(...rows);
+      if (paged.status < 200 || paged.status >= 300) {
+        break;
+      }
+      if (rows.length < ENTITIES_PER_PAGE) {
+        break;
+      }
+    }
+    const entities: ProbedCall = {
+      ...(entitiesCall as ProbedCall),
+      label: "Entities list",
+      bodyJson: mergedEntities,
+      bodyText: JSON.stringify(mergedEntities),
+      entityPageSizes,
+    };
     calls.push(entities);
     const governments = await get(
       "Treasury listing (governments)",

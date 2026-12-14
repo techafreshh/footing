@@ -27,7 +27,13 @@ invent one:
 - bitgo-holdings and devvstream hold a single SOL row each, so R1 is
   `not_applicable` and precedence degrades both to `unverifiable`.
 - 16 of 24 listed companies cannot be resolved to a Coingecko entity ID and
-  are never checked. They are counted, never guessed.
+  are never checked. They are counted, never guessed. The live client pages
+  `GET /entities/list` with `per_page=250` until a short page (`coin_ids`
+  is client-side only on this endpoint), so this cutoff is a limitation of
+  the committed single-page recording — not the fetcher: rerunning the
+  fixed code against the committed fixtures still resolves the same 8 and
+  reports each of the 16 with a reason citing the 100-row authority.
+  Resolving the rest needs an operator re-record with the Analyst key.
 - 0 of 8 tracked publish a treasury address (the allowlist
   `config/treasury-addresses.json` is empty), so the chain check records R5
   `unavailable` for every entity. That outcome is a finding, not a reason to

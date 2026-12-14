@@ -21,6 +21,7 @@ export interface UnresolvedListing {
   name: string;
   kind: ListingKind;
   index: number;
+  reason: string;
 }
 
 export interface Enumeration {
@@ -93,6 +94,7 @@ function resolveRows(
   authority: Record<string, unknown>[],
   kind: ListingKind,
 ): { resolved: ResolvedListing[]; unresolved: UnresolvedListing[] } {
+  const reason = `no unique case-insensitive name match in ${authority.length} entities`;
   const resolved: ResolvedListing[] = [];
   const unresolved: UnresolvedListing[] = [];
   rows.forEach((row, index) => {
@@ -132,7 +134,7 @@ function resolveRows(
         }
       }
     }
-    unresolved.push({ name, kind, index });
+    unresolved.push({ name, kind, index, reason });
   });
   return { resolved, unresolved };
 }
