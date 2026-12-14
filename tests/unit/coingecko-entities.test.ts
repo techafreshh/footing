@@ -63,7 +63,7 @@ describe("createLiveTransport.listEntities pagination", () => {
     }
   });
 
-  it("stops at the first full page when the authority fits in one page", async () => {
+  it("stops at the first short page when the authority fits in one page", async () => {
     let calls = 0;
     const fetchImpl = (async () => {
       calls += 1;
