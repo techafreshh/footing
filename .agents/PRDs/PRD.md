@@ -92,7 +92,7 @@ Needs:
 
 **Data and tracking**
 - [ ] Enumerate every Solana treasury entity from `GET /companies/public_treasury/solana` and `GET /governments/public_treasury/solana`, `per_page=250`, paginated if needed.
-- [ ] Resolve each listing to a Coingecko `entity_id` via the holdings response if present, otherwise via `GET /entities/list?coin_ids=solana`; unresolved listings are reported, never guessed.
+- [ ] Resolve each listing to a Coingecko `entity_id` via the holdings response if present, otherwise via paged unfiltered `GET /entities/list` with `per_page=250` until a short page (`coin_ids` is never sent; holder filtering is client-side only via the unique case-insensitive name match); unresolved listings are reported, never guessed.
 - [ ] Track all resolvable Solana entities by default. Operator include/exclude lists are supported and must record a reason.
 - [ ] Fetch the full transaction history per entity, paginated with `per_page=250`; page 2+ is expected to work on Analyst and is verified by the probe.
 - [ ] Fetch the Coingecko daily SOL price for each distinct transaction date and cache it by `(coin_id, date)`.
@@ -637,7 +637,7 @@ CREATE INDEX idx_verdicts_entity_captured ON verdicts(entity_id, captured_at DES
 - Each listing row becomes an `entities` row with `type`, `name`, `symbol`, `country`, `coin`, `active`, and a resolution status.
 - **Entity ID resolution order:**
   1. If the holdings row contains an `entity_id`, use it.
-  2. Else match against `GET /entities/list?coin_ids=solana` by normalized name. Exact case-insensitive match required and must be unique.
+  2. Else match against paged unfiltered `GET /entities/list` (`per_page=250` until a short page, `coin_ids` never sent) by normalized name. Exact case-insensitive match required and must be unique.
   3. Else store the listing as `resolution: "unresolved"`, `tracked: 0`. It counts toward M, not N, and appears in the report's data-quality note. Never guess.
 - Operator config may include or exclude entity IDs. Every exclusion requires a `reason` string and is shown in `/health` and the report methodology. Default: track every resolvable entity.
 - Entities no longer returned by the listings are marked `active = 0`; their snapshots and hash pages remain readable.
@@ -983,7 +983,7 @@ Server-rendered HTML from SQLite. No client-side JavaScript, no external assets,
 
 **Recorder:** `npm run fixtures:record -- --plan fixtures/record-plan.json`, run once by the operator with the Analyst key. It writes raw response bodies and a manifest; it never generates or mutates data.
 
-- Records: `/entities/list?coin_ids=solana`, both holdings endpoints, every history page for every selected entity, and the SOL price for every distinct transaction date.
+- Records: `/entities/list` (paged with `per_page=250` until a short page, `coin_ids` never sent), both holdings endpoints, every history page for every selected entity, and the SOL price for every distinct transaction date.
 - Manifest per recording: URL (no key), HTTP status, response content type, response body SHA-256, recorded_at, and the recording tool version.
 - Redacts all headers except content type and rate-limit metadata; never writes the API key.
 - Resumable and idempotent: skips existing files unless `--force`; a partial run can be continued.

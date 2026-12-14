@@ -336,7 +336,7 @@ function writeTempPlan(
       ? { price_dates: overrides.price_dates }
       : {}),
     requests: [
-      { id: "entities-list", method: "GET", path: "/entities/list?coin_ids=solana" },
+      { id: "entities-list", method: "GET", path: "/entities/list" },
       {
         id: "companies-solana",
         method: "GET",
