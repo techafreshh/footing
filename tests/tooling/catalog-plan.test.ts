@@ -50,10 +50,24 @@ describe("fixtures:catalog", () => {
       .slice(1)
       .filter((l) => !l.startsWith("unresolved:") && !l.startsWith("coverage:"));
     expect(dataRows).toHaveLength(8);
+    // Post coin-filter finding: 4 anomalous, 4 unverifiable; R1 fires only
+    // where the SOL chain itself breaks (defi-dev, forward-industries).
+    const expected: Record<string, [string, string]> = {
+      "bitgo-holdings": ["anomalous", "not_applicable"],
+      "defi-dev": ["anomalous", "fire"],
+      "defi-technologies": ["unverifiable", "pass"],
+      devvstream: ["unverifiable", "not_applicable"],
+      digitalx: ["unverifiable", "pass"],
+      "exodus-movement": ["unverifiable", "pass"],
+      "forward-industries": ["anomalous", "fire"],
+      "galaxy-digital-holdings-ltd": ["anomalous", "pass"],
+    };
     for (const row of dataRows) {
-      const [, verdict, r1] = row.split("\t");
-      expect(verdict).toBe("anomalous");
-      expect(r1).toBe("fire");
+      const [entity, verdict, r1] = row.split("\t");
+      const want = expected[entity as string];
+      expect(want, `unexpected entity ${entity}`).toBeDefined();
+      expect(verdict).toBe(want?.[0]);
+      expect(r1).toBe(want?.[1]);
     }
     expect(result.stdout).toContain("unresolved: 16 (never guessed)");
     for (const name of ["clean-chain", "zero-history", "truncated-trail"]) {

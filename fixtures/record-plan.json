@@ -21,14 +21,14 @@
     {
       "id": "history-companies",
       "method": "GET",
-      "path": "/public_treasury/{entity_id}/transaction_history",
+      "path": "/public_treasury/{entity_id}/transaction_history?coin_ids=solana",
       "entity_ref": { "from": "companies-solana", "strategy": "all" },
       "paginate": true
     },
     {
       "id": "history-governments",
       "method": "GET",
-      "path": "/public_treasury/{entity_id}/transaction_history",
+      "path": "/public_treasury/{entity_id}/transaction_history?coin_ids=solana",
       "entity_ref": { "from": "governments-solana", "strategy": "all" },
       "paginate": true
     }

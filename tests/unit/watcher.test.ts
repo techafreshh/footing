@@ -100,25 +100,49 @@ describe("watchOnce with the fixture transport", () => {
 
     const stored = storedSnapshots(db);
     expect(stored).toHaveLength(8);
+    // Post coin-filter finding: 4 anomalous (R1/R2/R3 fires on the SOL
+    // trail) and 4 unverifiable (single-SOL-row or unevaluable input).
+    const byEntity = new Map(stored.map((s) => [s.entityId, s]));
+    const anomalous = ["bitgo-holdings", "defi-dev", "forward-industries", "galaxy-digital-holdings-ltd"];
+    const unverifiable = ["defi-technologies", "devvstream", "digitalx", "exodus-movement"];
+    for (const id of anomalous) {
+      expect(byEntity.get(id)?.verdict).toBe("anomalous");
+    }
+    for (const id of unverifiable) {
+      expect(byEntity.get(id)?.verdict).toBe("unverifiable");
+    }
+    // R1 fires only on the two entities whose SOL chain actually breaks;
+    // every other SOL trail chains cleanly or is a single row.
+    const r1Fired = ["defi-dev", "forward-industries"];
     for (const item of stored) {
-      // Every resolved snapshot is anomalous with R1 fired: the product finding.
-      expect(item.verdict).toBe("anomalous");
       const snapshot = item.inputs as unknown as Parameters<
         typeof classify
       >[0];
       const outcomes = evaluateAllRules(snapshot);
-      expect(classify(snapshot, outcomes)).toBe("anomalous");
-      expect(outcomes.find((o) => o.id === "R1")?.result).toBe("fire");
+      expect(classify(snapshot, outcomes)).toBe(item.verdict);
+      const r1 = outcomes.find((o) => o.id === "R1");
+      if (r1Fired.includes(item.entityId)) {
+        expect(r1?.result).toBe("fire");
+      } else if (
+        item.entityId === "bitgo-holdings" ||
+        item.entityId === "devvstream"
+      ) {
+        // One SOL row each: nothing to chain.
+        expect(r1?.result).toBe("not_applicable");
+      } else {
+        expect(r1?.result).toBe("pass");
+      }
       // Identical inputs hash identically: reruns never duplicate rows.
       expect(item.hash).toBe(canonicalHash(item.inputs));
       const txs = snapshot.transactions;
       expect(txs.length).toBeGreaterThan(0);
       for (const tx of txs) {
+        expect(tx.coin_id).toBe("solana");
         expect(tx.transaction_value_usd).not.toBe(0);
         expect(tx.average_entry_value_usd).not.toBe(0);
       }
     }
-    // The 29 recorded sells stay negative through ingest.
+    // The 4 recorded SOL sells stay negative through ingest.
     const negatives = stored.flatMap((item) =>
       (
         item.inputs as unknown as {
@@ -128,7 +152,7 @@ describe("watchOnce with the fixture transport", () => {
         (t) => typeof t.signed_delta === "number" && t.signed_delta < 0,
       ),
     );
-    expect(negatives.length).toBe(29);
+    expect(negatives.length).toBe(4);
     // Unresolved listings produce no snapshot or verdict.
     const entityIds = stored.map((s) => s.entityId);
     expect(new Set(entityIds).size).toBe(8);

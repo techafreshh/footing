@@ -44,6 +44,7 @@ export interface RuleConfig {
 
 export interface SnapshotTransaction {
   seq: number;
+  coin_id: string;
   date_unix: number;
   signed_delta: number | null;
   holding_balance: number | null;

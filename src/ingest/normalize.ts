@@ -54,16 +54,32 @@ export function extractHistoryRows(body: unknown): RawHistoryRow[] {
   return [];
 }
 
-// Map raw rows to snapshot transactions: keep the signed net change, null
-// the 0-sentinel usd fields, convert milliseconds to unix seconds, then
-// stable-sort ascending by date (preserving API order within equal dates so
-// parallel filings stay in filing order) and assign seq 1..N.
+function asCoinId(value: unknown): string | null {
+  return typeof value === "string" && value.length > 0 ? value : null;
+}
+
+// Map raw rows to snapshot transactions: keep the row's coin_id (falling
+// back to the allowed coin when the raw row carries none, so legacy
+// coin-less rows are kept, never silently dropped), drop rows for other
+// coins defensively, null the 0-sentinel usd fields, convert milliseconds
+// to unix seconds, then stable-sort ascending by date (preserving API order
+// within equal dates so parallel filings stay in filing order) and assign
+// seq 1..N.
 export function normalizeTransactions(
   rows: RawHistoryRow[],
+  allowedCoin?: string,
 ): SnapshotTransaction[] {
-  const decorated = rows.map((row, index) => {
+  const filtered =
+    allowedCoin === undefined
+      ? rows
+      : rows.filter((row) => {
+          const coin = asCoinId(row.coin_id) ?? allowedCoin;
+          return coin === allowedCoin;
+        });
+  const decorated = filtered.map((row, index) => {
     const ms = asFiniteNumber(row.date);
     return {
+      coin_id: asCoinId(row.coin_id) ?? allowedCoin ?? "",
       date_unix: ms === null ? NaN : Math.floor(ms / 1000),
       signed_delta: asFiniteNumber(row.holding_net_change),
       holding_balance: asFiniteNumber(row.holding_balance),
@@ -82,6 +98,7 @@ export function normalizeTransactions(
   });
   return decorated.map((row, seq) => ({
     seq: seq + 1,
+    coin_id: row.coin_id,
     date_unix: row.date_unix,
     signed_delta: row.signed_delta,
     holding_balance: row.holding_balance,

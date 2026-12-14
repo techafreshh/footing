@@ -130,7 +130,7 @@ export function createFixtureTransport(
     listEntities(): Promise<unknown> {
       return Promise.resolve(requireBody("entities-list.json", "entities list"));
     },
-    historyPage(entityId: string, page: number): Promise<unknown> {
+    historyPage(entityId: string, page: number, _perPage: number, _coinId?: string): Promise<unknown> {
       const company = readBody(`history-companies-${entityId}-p${page}.json`);
       if (company !== undefined) {
         return Promise.resolve(company);

@@ -145,6 +145,7 @@ export async function loadRecordedSnapshots(
       listing.entityId,
       options.config.ingest.per_page,
       options.config.ingest.max_pages,
+      options.config.coin,
     );
     const snapshot = await buildSnapshot({
       listing,

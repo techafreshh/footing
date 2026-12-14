@@ -29,9 +29,11 @@ function tx(
   seq: number,
   holding_balance: number | null,
   signed_delta: number | null,
+  coin_id = "solana",
 ): Snapshot["transactions"][number] {
   return {
     seq,
+    coin_id,
     date_unix: 1700000000 + seq * 86400,
     signed_delta,
     holding_balance,
@@ -95,5 +97,36 @@ describe("R1 balance chain", () => {
     const out = evaluateR1(snap);
     expect(out.result).toBe("not_applicable");
     expect(out.reason).toBe("fewer_than_two_transactions");
+  });
+
+  it("ignores cross-coin boundaries: intact multi-coin trail passes", () => {
+    const snap = baseSnapshot([
+      tx(1, 1000, 1000, "solana"),
+      tx(2, 5, 5, "bitcoin"),
+      tx(3, 1500, 500, "solana"),
+      tx(4, 10, 5, "bitcoin"),
+    ]);
+    // solana 1000 + 500 = 1500 chains; bitcoin 5 + 5 = 10 chains.
+    // The solana->bitcoin and bitcoin->solana steps check nothing.
+    const out = evaluateR1(snap);
+    expect(out.result).toBe("pass");
+    expect(out.detail?.["rows_checked"]).toBe(2);
+  });
+
+  it("fires once on the broken coin only in a mixed-coin trail", () => {
+    const snap = baseSnapshot([
+      tx(1, 1000, 1000, "solana"),
+      tx(2, 5, 5, "bitcoin"),
+      tx(3, 1500, 500, "solana"),
+      tx(4, 100, 5, "bitcoin"),
+    ]);
+    // solana chains; bitcoin 5 + 5 = 10 but reports 100 -> one break.
+    const out = evaluateR1(snap);
+    expect(out.result).toBe("fire");
+    expect(out.reason).toBe("balance_chain_break");
+    expect(out.detail?.["breaks_count"]).toBe(1);
+    const breaks = out.detail?.["breaks"] as Array<Record<string, unknown>>;
+    expect(breaks).toHaveLength(1);
+    expect(breaks[0]?.["row"]).toBe(4);
   });
 });

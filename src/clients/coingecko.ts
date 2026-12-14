@@ -160,8 +160,9 @@ export function createLiveTransport(options: LiveTransportOptions): Transport {
     listEntities(): Promise<unknown> {
       return getJson(`${base}/entities/list?coin_ids=solana`, options);
     },
-    historyPage(entityId: string, page: number, perPage: number): Promise<unknown> {
+    historyPage(entityId: string, page: number, perPage: number, coinId?: string): Promise<unknown> {
       const params = new URLSearchParams({
+        coin_ids: coinId ?? "solana",
         per_page: String(perPage),
         page: String(page),
       });

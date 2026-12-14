@@ -33,12 +33,19 @@ export function evaluateR2(snapshot: Snapshot): RuleOutcome {
     };
   }
   const band = snapshot.rule_config.r2_price_band;
+  const snapshotCoin = snapshot.entity.coin;
   const breaches: Array<Record<string, unknown>> = [];
   let breachesCount = 0;
   let rowsEvaluated = 0;
   let rowsUnevaluable = 0;
   for (const row of nonzero) {
     const delta = row.signed_delta as number;
+    // The price map is keyed by day for the snapshot's own coin. A row for
+    // another coin must never be priced against it: count it unevaluable.
+    if ((row.coin_id || snapshotCoin) !== snapshotCoin) {
+      rowsUnevaluable += 1;
+      continue;
+    }
     const value = row.transaction_value_usd;
     if (!isUsable(value) || (value as number) <= 0) {
       rowsUnevaluable += 1;

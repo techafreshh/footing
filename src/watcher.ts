@@ -98,6 +98,7 @@ export async function watchOnce(
       listing.entityId,
       config.ingest.per_page,
       config.ingest.max_pages,
+      coinId,
     );
     const chainEntry =
       options.chain === undefined
