@@ -6,7 +6,7 @@ Key handling: the request key was sent only as the x-cg-pro-api-key header. The 
 
 ## Entity resolution
 
-The live companies listing currently has no entity IDs (rows carry name, symbol, country and holding fields but no id/entity_id/slug), so exact name matching is the only resolution path. The probe resolves the history entity in order: direct id/entity_id/slug from the companies listing, then the governments listing, then a unique case-insensitive name match against entities/list.
+The live companies listing currently has no entity IDs (rows carry name, symbol, country and holding fields but no id/entity_id/slug), so exact name matching is the only resolution path. The probe pages entities/list with per_page=250 and page=1,2,... until a page returns fewer than 250 rows, then resolves the history entity in order: direct id/entity_id/slug from the companies listing, then the governments listing, then a unique case-insensitive name match against the merged entities authority. coin_ids is not a documented parameter on entities/list and is never sent there; holder filtering is client-side only.
 
 ## Treasury listing (companies)
 
@@ -24,13 +24,14 @@ The live companies listing currently has no entity IDs (rows carry name, symbol,
 
 ## Entities list
 
-- Method/URL: `GET https://pro-api.coingecko.com/api/v3/entities/list?coin_ids=solana`
+- Method/URL: `GET https://pro-api.coingecko.com/api/v3/entities/list?per_page=250&page=1`
 - Status: 200
 - Content-Type: application/json; charset=utf-8
 - Top-level shape: array[100] of object{id: string, symbol: string, name: string, country: string, figi: string}
 - Top-level keys: (bare array)
 - First-row keys: id, symbol, name, country, figi
 - Row count: 100
+- Pages: 1 (per-page counts: 100) — the only page observed on 2026-12-07; the fetcher keeps paging with per_page=250 until a short page, so listings sorting after this page (e.g. Upexi, SOL Strategies) resolve once a multi-page authority is recorded.
 - First-item sample: `{"id":"333d","symbol":"T3D.AX","name":"333D","country":"AU","figi":"BBG000Q5HMF6"}`
 - Date fields: (none observed)
 - Pagination: top level is a bare array[100] with no pagination envelope; paging is driven by request page/per_page params
