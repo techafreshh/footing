@@ -7,14 +7,14 @@ import {
   redactUrl,
   resolveBaseUrl,
 } from "../src/clients/coingecko.js";
+import {
+  ENTITIES_MAX_PAGES,
+  ENTITIES_PER_PAGE,
+  extractEntityRows,
+} from "../src/clients/entities.js";
 
 const PRICE_PROBE_DATE = "01-01-2025";
 const MISSING_ENTITY = "__footing_probe_missing__";
-
-// Mirror the live transport: /entities/list pages with per_page=250 until
-// a short page, capped here so a runaway catalogue cannot loop forever.
-const ENTITIES_PER_PAGE = 250;
-const ENTITIES_MAX_PAGES = 10;
 
 const REQUIRED_ENDPOINTS = [
   "GET /entities/list?per_page=250&page=N (paged until a short page)",
@@ -236,19 +236,6 @@ function entitlementNote(calls: ProbedCall[]): string {
     .join("\n");
 }
 
-function extractProbeRows(body: unknown): unknown[] {
-  if (Array.isArray(body)) {
-    return body;
-  }
-  if (body !== null && typeof body === "object") {
-    const found = Object.values(body as Record<string, unknown>).find((v) =>
-      Array.isArray(v),
-    ) as unknown[] | undefined;
-    return found ?? [];
-  }
-  return [];
-}
-
 function probeRowId(row: unknown): string | undefined {
   if (row === null || typeof row !== "object" || Array.isArray(row)) {
     return undefined;
@@ -294,7 +281,7 @@ function topLevelKeysOf(value: unknown): string {
 }
 
 function firstRowKeysOf(body: unknown): string {
-  const rows = extractProbeRows(body);
+  const rows = extractEntityRows(body);
   if (rows.length === 0) {
     return "(no rows)";
   }
@@ -307,7 +294,7 @@ function firstRowKeysOf(body: unknown): string {
 }
 
 function rowCountOf(body: unknown): number {
-  return extractProbeRows(body).length;
+  return extractEntityRows(body).length;
 }
 
 type HistoryResolution =
@@ -319,9 +306,9 @@ function resolveHistoryEntity(
   governmentsBody: unknown,
   entitiesBody: unknown,
 ): HistoryResolution {
-  const companyRows = extractProbeRows(companiesBody);
-  const governmentRows = extractProbeRows(governmentsBody);
-  const authorityRows = extractProbeRows(entitiesBody);
+  const companyRows = extractEntityRows(companiesBody);
+  const governmentRows = extractEntityRows(governmentsBody);
+  const authorityRows = extractEntityRows(entitiesBody);
   for (const row of companyRows) {
     const direct = probeRowId(row);
     if (direct !== undefined) {
@@ -551,7 +538,7 @@ export async function runProbe(
     // page 1 ends at "Galaxy Digital Holdings Ltd", so resolution must see
     // the merged authority. coin_ids is client-side only on this endpoint.
     const entityPageSizes: number[] = [];
-    const mergedEntities: unknown[] = [];
+    const mergedEntities: Record<string, unknown>[] = [];
     let entitiesCall: ProbedCall | undefined;
     for (let page = 1; page <= ENTITIES_MAX_PAGES; page += 1) {
       const paged = await get(
@@ -561,7 +548,7 @@ export async function runProbe(
       if (entitiesCall === undefined) {
         entitiesCall = paged;
       }
-      const rows = extractProbeRows(paged.bodyJson);
+      const rows = extractEntityRows(paged.bodyJson);
       entityPageSizes.push(rows.length);
       mergedEntities.push(...rows);
       if (paged.status < 200 || paged.status >= 300) {

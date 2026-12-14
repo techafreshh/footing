@@ -8,6 +8,7 @@ import {
   resolveBaseUrl,
 } from "../src/clients/coingecko.js";
 import { sha256Hex } from "../src/domain/canonical.js";
+import { extractEntityRows } from "../src/clients/entities.js";
 import { ENGINE_VERSION } from "../src/version.js";
 
 const GATE_MARKER = "probe_gate: passed";
@@ -103,19 +104,6 @@ function utcDay(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-function extractRows(body: unknown): unknown[] {
-  if (Array.isArray(body)) {
-    return body;
-  }
-  if (body !== null && typeof body === "object") {
-    const found = Object.values(body as Record<string, unknown>).find((v) =>
-      Array.isArray(v),
-    ) as unknown[] | undefined;
-    return found ?? [];
-  }
-  return [];
-}
-
 function rowId(row: unknown): string | undefined {
   if (row === null || typeof row !== "object" || Array.isArray(row)) {
     return undefined;
@@ -150,16 +138,11 @@ function rowName(row: unknown): string | undefined {
 }
 
 function resolveEntityId(body: unknown, from: string): string {
-  const candidates = extractRows(body);
+  const candidates = extractEntityRows(body);
   for (const key of ["id", "entity_id", "slug"] as const) {
     for (const item of candidates) {
-      if (
-        item !== null &&
-        typeof item === "object" &&
-        typeof (item as Record<string, unknown>)[key] === "string" &&
-        ((item as Record<string, unknown>)[key] as string).length > 0
-      ) {
-        return (item as Record<string, unknown>)[key] as string;
+      if (typeof item[key] === "string" && (item[key] as string).length > 0) {
+        return item[key] as string;
       }
     }
   }
@@ -172,9 +155,9 @@ function resolveAllEntities(
   listingBody: unknown,
   entitiesListBody?: unknown,
 ): EntityResolution[] {
-  const rows = extractRows(listingBody);
+  const rows = extractEntityRows(listingBody);
   const authorityRows =
-    entitiesListBody === undefined ? [] : extractRows(entitiesListBody);
+    entitiesListBody === undefined ? [] : extractEntityRows(entitiesListBody);
   const out: EntityResolution[] = [];
   rows.forEach((row, index) => {
     const direct = rowId(row);
@@ -202,11 +185,7 @@ function resolveAllEntities(
     }
     out.push({
       unresolved: true,
-      name:
-        name ??
-        (row !== null && typeof row === "object" && !Array.isArray(row)
-          ? `row ${index}`
-          : `row ${index}`),
+      name: name ?? `row ${index}`,
     });
   });
   return out;
@@ -497,7 +476,7 @@ export async function runRecord(
     // The entities-list request is paginated (per_page=250, page=N until a
     // short page): merge every recorded page so entity_ref: all expansion
     // resolves against the full authority list, not just page 1.
-    const merged: unknown[] = [];
+    const merged: Record<string, unknown>[] = [];
     let found = false;
     for (const candidate of plan.requests) {
       if (!candidate.path.includes("entities/list")) {
@@ -505,7 +484,7 @@ export async function runRecord(
       }
       const single = readKnownBody(candidate.id);
       if (single !== undefined) {
-        merged.push(...extractRows(single));
+        merged.push(...extractEntityRows(single));
         found = true;
       }
       for (let page = 1; page <= plan.max_pages; page += 1) {
@@ -513,7 +492,7 @@ export async function runRecord(
         if (body === undefined) {
           break;
         }
-        merged.push(...extractRows(body));
+        merged.push(...extractEntityRows(body));
         found = true;
         if (!pagedBody(body, plan.per_page)) {
           break;
