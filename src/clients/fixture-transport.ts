@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
+import { extractEntityRows } from "./entities.js";
 import type { Transport } from "./transport.js";
 
 // Offline transport over the committed Phase 0 recordings. It reads the
@@ -77,31 +78,6 @@ function loadManifest(manifestPath: string): Record<string, ManifestEntry> {
   return entries;
 }
 
-function extractFixtureRows(body: unknown): Record<string, unknown>[] {
-  const rows: Record<string, unknown>[] = [];
-  if (Array.isArray(body)) {
-    for (const item of body) {
-      if (item !== null && typeof item === "object" && !Array.isArray(item)) {
-        rows.push(item as Record<string, unknown>);
-      }
-    }
-    return rows;
-  }
-  if (body !== null && typeof body === "object") {
-    const found = Object.values(body as Record<string, unknown>).find((v) =>
-      Array.isArray(v),
-    );
-    if (Array.isArray(found)) {
-      for (const item of found) {
-        if (item !== null && typeof item === "object" && !Array.isArray(item)) {
-          rows.push(item as Record<string, unknown>);
-        }
-      }
-    }
-  }
-  return rows;
-}
-
 export function createFixtureTransport(
   options: FixtureTransportOptions,
 ): Transport {
@@ -157,7 +133,7 @@ export function createFixtureTransport(
       // plus any recorded entities-list-p<N>.json pages, sorted by page.
       const merged: Record<string, unknown>[] = [];
       const base = readBody("entities-list.json");
-      merged.push(...extractFixtureRows(base));
+      merged.push(...extractEntityRows(base));
       const pages: Array<{ page: number; file: string }> = [];
       for (const name of byBasename.keys()) {
         const match = /^entities-list-p(\d+)\.json$/.exec(name);
@@ -167,7 +143,7 @@ export function createFixtureTransport(
       }
       pages.sort((a, b) => a.page - b.page);
       for (const { file } of pages) {
-        merged.push(...extractFixtureRows(readBody(file)));
+        merged.push(...extractEntityRows(readBody(file)));
       }
       if (merged.length > 0) {
         return Promise.resolve(merged);

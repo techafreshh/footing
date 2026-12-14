@@ -1,5 +1,8 @@
 import { loadConfig } from "../config.js";
+import { ENTITIES_MAX_PAGES, ENTITIES_PER_PAGE, extractEntityRows } from "./entities.js";
 import type { Transport } from "./transport.js";
+
+export { ENTITIES_MAX_PAGES, ENTITIES_PER_PAGE };
 
 export const PRO_API_BASE = "https://pro-api.coingecko.com/api/v3";
 
@@ -138,33 +141,6 @@ export interface LiveTransportOptions {
 // name resolution must merge every page before matching. coin_ids is not a
 // documented parameter on this endpoint; holder filtering stays
 // client-side via the unique case-insensitive name match in enumerate.ts.
-export const ENTITIES_PER_PAGE = 250;
-export const ENTITIES_MAX_PAGES = 10;
-
-function extractEntityRows(body: unknown): Record<string, unknown>[] {
-  const rows: Record<string, unknown>[] = [];
-  if (Array.isArray(body)) {
-    for (const item of body) {
-      if (item !== null && typeof item === "object" && !Array.isArray(item)) {
-        rows.push(item as Record<string, unknown>);
-      }
-    }
-    return rows;
-  }
-  if (body !== null && typeof body === "object") {
-    const found = Object.values(body as Record<string, unknown>).find((v) =>
-      Array.isArray(v),
-    );
-    if (Array.isArray(found)) {
-      for (const item of found) {
-        if (item !== null && typeof item === "object" && !Array.isArray(item)) {
-          rows.push(item as Record<string, unknown>);
-        }
-      }
-    }
-  }
-  return rows;
-}
 
 async function getJson(url: string, options: LiveTransportOptions): Promise<unknown> {
   const response = await fetchWithRetry(url, { apiKey: options.apiKey });

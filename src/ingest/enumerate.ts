@@ -1,4 +1,5 @@
 import type { Transport } from "../clients/transport.js";
+import { extractEntityRows } from "../clients/entities.js";
 
 // Listing enumeration: fetch the companies and governments solana listings
 // plus the entities authority list, then resolve each listing row to an
@@ -27,36 +28,6 @@ export interface UnresolvedListing {
 export interface Enumeration {
   resolved: ResolvedListing[];
   unresolved: UnresolvedListing[];
-}
-
-function extractRows(body: unknown): Record<string, unknown>[] {
-  const rows: Record<string, unknown>[] = [];
-  const collect = (value: unknown): void => {
-    if (
-      value !== null &&
-      typeof value === "object" &&
-      !Array.isArray(value)
-    ) {
-      rows.push(value as Record<string, unknown>);
-    }
-  };
-  if (Array.isArray(body)) {
-    for (const item of body) {
-      collect(item);
-    }
-    return rows;
-  }
-  if (body !== null && typeof body === "object") {
-    const found = Object.values(body as Record<string, unknown>).find((v) =>
-      Array.isArray(v),
-    );
-    if (Array.isArray(found)) {
-      for (const item of found) {
-        collect(item);
-      }
-    }
-  }
-  return rows;
 }
 
 function rowId(row: Record<string, unknown>): string | undefined {
@@ -147,10 +118,10 @@ export async function enumerateListings(
     transport.listGovernments(),
     transport.listEntities(),
   ]);
-  const authority = extractRows(entitiesBody);
-  const companies = resolveRows(extractRows(companiesBody), authority, "company");
+  const authority = extractEntityRows(entitiesBody);
+  const companies = resolveRows(extractEntityRows(companiesBody), authority, "company");
   const governments = resolveRows(
-    extractRows(governmentsBody),
+    extractEntityRows(governmentsBody),
     authority,
     "government",
   );
