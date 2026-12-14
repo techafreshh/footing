@@ -40,7 +40,7 @@ export async function buildSnapshot(
     pageSizes.push(rows.length);
     rawRows.push(...rows);
   }
-  const transactions = normalizeTransactions(rawRows);
+  const transactions = normalizeTransactions(rawRows, options.coinId);
 
   const seenDays = new Set<string>();
   const prices: Record<string, number> = {};

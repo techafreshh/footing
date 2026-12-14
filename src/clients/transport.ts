@@ -9,6 +9,7 @@ export interface Transport {
     entityId: string,
     page: number,
     perPage: number,
+    coinId?: string,
   ): Promise<unknown>;
   coinHistory(coinId: string, ddMmYyyy: string): Promise<unknown>;
 }

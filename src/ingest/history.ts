@@ -16,13 +16,14 @@ export async function collectHistoryPages(
   entityId: string,
   perPage: number,
   maxPages: number,
+  coinId?: string,
 ): Promise<CollectedHistory> {
   const bodies: unknown[] = [];
   const errors: SnapshotFetchError[] = [];
   for (let page = 1; page <= maxPages; page += 1) {
     let body: unknown;
     try {
-      body = await transport.historyPage(entityId, page, perPage);
+      body = await transport.historyPage(entityId, page, perPage, coinId);
     } catch (err) {
       errors.push({
         scope: "history",

@@ -18,15 +18,20 @@ export function evaluateR1(snapshot: Snapshot): RuleOutcome {
     };
   }
   const tolerance = snapshot.rule_config.r1_balance_tolerance;
+  const fallbackCoin = snapshot.entity.coin;
   const breaks: Array<Record<string, unknown>> = [];
   let breaksCount = 0;
   let rowsUnevaluable = 0;
   let rowsChecked = 0;
-  for (let i = 1; i < txs.length; i++) {
-    const prev = txs[i - 1];
-    const cur = txs[i];
-    if (!prev || !cur) {
-      rowsUnevaluable += 1;
+  // Compare only consecutive rows of the same coin: the trail may carry
+  // rows for several coins in date order, and a bitcoin balance never
+  // chains into a solana balance. Cross-coin boundaries check nothing.
+  const lastByCoin = new Map<string, (typeof txs)[number]>();
+  for (const cur of txs) {
+    const coin = cur.coin_id || fallbackCoin;
+    const prev = lastByCoin.get(coin);
+    lastByCoin.set(coin, cur);
+    if (prev === undefined) {
       continue;
     }
     const prevBal = prev.holding_balance;
@@ -80,6 +85,6 @@ export function evaluateR1(snapshot: Snapshot): RuleOutcome {
   return {
     id: "R1",
     result: "pass",
-    detail: { rows_checked: txs.length - 1 },
+    detail: { rows_checked: rowsChecked },
   };
 }
