@@ -10,42 +10,51 @@ disclosed holding is checked a second time against the Solana chain.
 When there is no disclosure trail to check, the verdict is `unverifiable` —
 never clean. The refusal is the product.
 
-## Phase-0 finding (read this first)
+## Status — live run, 2026-12-15 (read this first)
 
-The committed recordings contain **no clean entity**, and this README does not
-invent one:
+Live at **https://footing.techa.pro** — the web ledger at `/`, the machine-readable
+report at `/report.json`.
 
-- 4 of 8 resolvable Solana companies are `anomalous` (bitgo-holdings,
-  defi-dev, forward-industries, galaxy-digital-holdings-ltd) and 4 are
-  `unverifiable` (defi-technologies, devvstream, digitalx, exodus-movement).
-- Only 2 of 8 fire R1 (balance chain break), both on their SOL trail alone:
-  defi-dev breaks 4 times and forward-industries breaks once (2026-06-30:
-  prior 7,013,536 + net 508,618 = 7,522,154 expected, 7,552,698 reported,
-  diff +30,544). The other 6 have no SOL-chain break. Earlier counts that
-  fired R1 on all 8 were cross-coin artifacts: the unfiltered trail added
-  bitcoin balances to solana balances and reported the step as a break.
-- bitgo-holdings and devvstream hold a single SOL row each, so R1 is
-  `not_applicable` and precedence degrades both to `unverifiable`.
-- 16 of 24 listed companies cannot be resolved to a Coingecko entity ID and
-  are never checked. They are counted, never guessed. The live client pages
-  `GET /entities/list` with `per_page=250` until a short page (`coin_ids`
-  is client-side only on this endpoint), so this cutoff is a limitation of
-  the committed single-page recording — not the fetcher: rerunning the
-  fixed code against the committed fixtures still resolves the same 8 and
-  reports each of the 16 with a reason citing the 100-row authority.
-  Resolving the rest needs an operator re-record with the Analyst key.
-- 0 of 8 tracked publish a treasury address (the allowlist
-  `config/treasury-addresses.json` is empty), so the chain check records R5
-  `unavailable` for every entity. That outcome is a finding, not a reason to
-  delete the rule.
-- Earlier PRD examples that assume one reconciled entity are superseded by
-  this finding. There is no reconciled live example to show.
-- `clean-chain`, `zero-history`, and `truncated-trail` have no witness in the
-  recordings, so no fixture is synthesized for them. Ephemeral synthetic
-  probes (`acceptance-clean`, `acceptance-empty`, `acceptance-truncated`,
-  `acceptance-xss`) exist only inside the throwaway acceptance database and
-  are labeled as synthetic everywhere they appear. They are never presented
-  as live data.
+One watcher pass (captured `2026-12-15T14:56:08Z`) enumerated all 24 Solana
+treasury entities Coingecko lists, resolved every one to an entity ID
+(**0 unresolved**), and stored one snapshot and verdict per entity:
+
+| Verdict | Count | Entities |
+|---|---|---|
+| `reconciled` | 1 | Remixpoint |
+| `anomalous` | 9 | BitGo Holdings, DeFi Development Corp., Forward Industries, Galaxy Digital Holdings Ltd, SOL Strategies, SkyAI Inc (formerly Sharps Technology), Torrent Capital, Upexi, WIZE Inc (formerly Mobcast Holdings Inc.) |
+| `unverifiable` | 14 | 13 missing price/value · 4 cannot chain (fewer than two transactions) |
+| `stale` | 0 | |
+
+- **R1 (balance chain) fires on 4 entities**: defi-dev, forward-industries,
+  sol-strategies, upexi. Forward Industries' break is 2026-06-30: prior
+  7,013,536 + net 508,618 = 7,522,154 expected, 7,552,698 reported,
+  diff **+30,544**.
+- **R2 (price plausibility) fires on 6**; **R3 (cost basis) on 8**; R4, R5 never fire.
+- **0 of 24 publish a treasury address** (`config/treasury-addresses.json` is
+  empty), so R5 records `unavailable` for every entity. That outcome is a
+  finding, not a reason to delete the rule.
+- `unverifiable` is a first-class outcome, never a clean pass: 13 entities have
+  rows with no usable transaction value or price (Coingecko returns `0` as the
+  missing sentinel), and 4 disclose fewer than two transactions so the balance
+  chain cannot be tested at all.
+
+### What the committed fixtures still show
+
+The recordings under `fixtures/recorded/2026-12-07/` were captured before two
+fixes (#33, #34). Replayed offline they resolve 8 of 24 listed entities and give
+4 `anomalous` / 4 `unverifiable` — the recorded `entities/list` is a single
+100-row page and the recorded history carried rows for every coin an entity
+held. Both are fixed in the client and rules: the live watcher pages
+`entities/list` (`per_page=250` until a short page) and filters history to
+`coin_id = solana`. The fixtures were not re-recorded; the live run above is the
+current truth.
+
+No fixture is synthesized for `clean-chain`, `zero-history`, or
+`truncated-trail`; ephemeral synthetic probes (`acceptance-clean`,
+`acceptance-empty`, `acceptance-truncated`, `acceptance-xss`) exist only inside
+the throwaway acceptance database and are labelled synthetic wherever they
+appear.
 
 ## Headline numbers
 
@@ -57,9 +66,8 @@ The report page leads with two denominators, never a bare count:
 - **Z of N** tracked entities publish a treasury address that can be checked
   onchain (today 0).
 
-On a seeded database: 3 of 12 tracked are unverifiable, where 12 tracked are
-12 of 28 listed (16 unresolvable), and 0 of 12 tracked publish a treasury
-address.
+Live, 2026-12-15: **14 of 24** tracked are unverifiable, where 24 tracked is
+**24 of 24** listed (0 unresolved), and **0 of 24** publish a treasury address.
 
 ## Quickstart (offline, no keys)
 
@@ -99,19 +107,27 @@ frozen-clock offline watcher pass.
 | `GET /entities` | Tracked entities with latest verdicts plus denominators. |
 | `GET /verdict/{entity}` | Latest verdict for a tracked entity id, e.g. `GET /verdict/forward-industries`. |
 | `GET /verdict/{hash}` | Replay a stored verdict by snapshot hash (`sha256:…`). Recomputes from the stored snapshot and returns byte-identical bytes; a tampered row returns 500 `replay_mismatch`. |
-| `GET /report` | Server-rendered ledger page: denominators, verdict counts, entity table, per-entity evidence, thresholds. |
+| `GET /report` | Server-rendered ledger page (this repo). On the live deployment `/report` redirects to `/`. |
+| `GET /` | Live web ledger (deployed instance): denominators, entity table, replay, health. |
+| `GET /report.json` | Machine-readable report (deployed instance): denominators, thresholds, verdict counts, per-entity verdicts, why-unverifiable breakdown. |
 | `POST /mcp` | Streamable HTTP JSON-RPC with the `check_treasury` tool. |
 
 Error shapes are stable: `400 invalid_entity_id`, `404 unknown_entity`,
 `400 invalid_hash`, `404 unknown_hash`, `500 replay_mismatch`, each as
 `{error:{code,message}}`. A malformed id returns 400, never 500.
 
-Example (recorded, anomalous — no live entity reconciles):
+Example (live, 2026-12-15 — the one reconciled entity and one anomalous):
 
 ```sh
-curl http://127.0.0.1:3000/verdict/forward-industries | head -c 300
-# {"entity":{"id":"forward-industries",...},"verdict":"anomalous",
-#  "rules":[{"id":"R1","result":"fire",...}],...}
+curl https://footing.techa.pro/verdict/remixpoint | head -c 300
+# {"counts":{"coins":1,"transactions":2,"truncated":false},
+#  "entity":{"coin":"solana","id":"remixpoint","name":"Remixpoint",...},
+#  "verdict":"reconciled",...}
+
+curl https://footing.techa.pro/verdict/forward-industries | head -c 300
+# {"counts":{"coins":1,"transactions":10,"truncated":false},
+#  "entity":{"coin":"solana","id":"forward-industries","name":"Forward Industries",...},
+#  "rules":[{"id":"R1","result":"fire",...}],"verdict":"anomalous",...}
 ```
 
 ## CLI
@@ -171,18 +187,18 @@ Configured thresholds (also printed by `/health`):
 | `r5_chain_tolerance_sol` | 1.0 |
 | `freshness_days` | 120 |
 
-The watcher runs on a 6-hour systemd schedule
-(`deploy/footing-watch.timer`, `watcher.interval_hours: 6` documents the
-same cadence); the timer owns the actual schedule. See `docs/runbook.md`
-for deployment, backups, and `/health` monitoring.
+The watcher runs every 6 hours (`watcher.interval_hours: 6`): the Compose
+`watcher` loop on the live deployment, or `deploy/footing-watch.timer` on the
+bare-metal path. See `docs/runbook.md` for deployment, backups, and `/health`
+monitoring.
 
 ## Out of scope (deliberately not built)
 
 No trading or price prediction; no equity or share-price data; no PDF filing
 parsing; no non-Solana coins; no token/DeFi positions; no market-cap data; no
 accusation surface; no user accounts or multi-tenancy; no UI beyond the
-generated report page; no onchain writes of any kind; no alerts. An LLM never
-sets a verdict, score, threshold, or rule outcome.
+read-only web ledger and its JSON report; no onchain writes of any kind; no
+alerts. An LLM never sets a verdict, score, threshold, or rule outcome.
 
 ## Disclaimers
 
@@ -205,6 +221,8 @@ verdicts) is reused from prior projects `chaperone`, `kintsugi`, and
 ## Links
 
 - Repository: https://github.com/techafreshh/footing
-- Live report / video: operator gates (public URL, DNS, and the 90-second
-  video showing one entity that reconciles and one whose balances do not
-  chain are produced at submission time, not in this repo).
+- Live ledger: https://footing.techa.pro
+- JSON report: https://footing.techa.pro/report.json
+- MCP endpoint: https://footing.techa.pro/mcp (`check_treasury`)
+- Demo video: add the 90-second video URL here before submitting
+- Built for the Coingecko **Long Tail** hackathon (1–15 Dec 2026)
