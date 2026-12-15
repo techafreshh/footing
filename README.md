@@ -224,5 +224,5 @@ verdicts) is reused from prior projects `chaperone`, `kintsugi`, and
 - Live ledger: https://footing.techa.pro
 - JSON report: https://footing.techa.pro/report.json
 - MCP endpoint: https://footing.techa.pro/mcp (`check_treasury`)
-- Demo video: add the 90-second video URL here before submitting
-- Built for the Coingecko **Long Tail** hackathon (1–15 Dec 2026)
+- Demo video: https://youtu.be/GdFbRDJw0_w
+- Submitted to the Coingecko **Long Tail** hackathon (1–15 Dec 2026): AI Agents track and Analytics, Data & Media track
