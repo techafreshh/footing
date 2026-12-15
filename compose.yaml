@@ -1,0 +1,64 @@
+# FOOTING stack. This base file is portable: no host port publishes and no
+# shared network. compose.prod.yaml adds the Caddy gateway alias for this VPS.
+# See docs/runbook.md.
+name: footing
+
+services:
+  # Read-only HTTP API + report + MCP. Serves entirely from SQLite.
+  app:
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      FOOTING_DB_PATH: /var/lib/footing/footing.sqlite
+    volumes:
+      - ./data:/var/lib/footing
+      - ./config:/app/config:ro
+    expose:
+      - "3000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # One watcher pass every 6 hours (watcher.interval_hours documents the
+  # same cadence). The only writer to the shared SQLite file.
+  watcher:
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      FOOTING_DB_PATH: /var/lib/footing/footing.sqlite
+    volumes:
+      - ./data:/var/lib/footing
+      - ./config:/app/config:ro
+    command:
+      - sh
+      - -c
+      - while true; do node dist/cli.js watch --once; sleep 21600; done
+
+  # One-off tooling (profile "tools"): seeding from the committed recordings
+  # and the offline test suite. Runs from the build stage, which keeps the
+  # dev dependencies and fixtures.
+  seed:
+    profiles: ["tools"]
+    build:
+      context: .
+      target: build
+    user: "1000:1000"
+    environment:
+      FOOTING_DB_PATH: /var/lib/footing/footing.sqlite
+    volumes:
+      - ./data:/var/lib/footing
+      - ./config:/app/config:ro

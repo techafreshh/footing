@@ -4,104 +4,137 @@ How to deploy, schedule, back up, and watch the FOOTING service. Builder
 work ends at the repo; everything here needs the human with the VPS, the
 domain, and the API key.
 
+The current deployment is Docker Compose on the techa.pro VPS behind the
+shared Caddy gateway. The app never publishes a host port: Caddy reaches it
+over the external `web_gateway` network at `footing:3000`.
+
 ## 1. Install
 
-On the VPS (as root), with the repo checked out at `/opt/footing`:
+On the VPS, from the repo checkout (e.g. `/home/ubuntu/footing`):
 
 ```sh
-useradd --system --home /var/lib/footing --create-home footing
-mkdir -p /etc/footing
-cp deploy/footing.service deploy/footing-watch.service deploy/footing-watch.timer \
-  /etc/systemd/system/
-systemctl daemon-reload
-systemctl enable --now footing.service
-systemctl enable --now footing-watch.timer
+mkdir -p data
+cp .env.example .env && chmod 600 .env   # then fill in the secrets, section 2
+docker compose -f compose.yaml -f compose.prod.yaml build
 ```
 
-Build once before first start (or on every update):
+Seed the ledger from the committed recordings (offline, idempotent) so the
+report has data before the first live watcher pass:
 
 ```sh
-cd /opt/footing
-npm ci && npm run build
-npm run seed:fixtures   # seeds from committed recordings; offline, idempotent
-systemctl restart footing.service
+docker compose --profile tools run --rm seed \
+  npm run seed:fixtures -- --scenarios /var/lib/footing/scenarios
 ```
+
+Start the stack:
+
+```sh
+docker compose -f compose.yaml -f compose.prod.yaml up -d
+docker compose -f compose.yaml -f compose.prod.yaml ps
+```
+
+`app` serves the API/report/MCP; `watcher` runs one pass every 6 hours.
+Both share `./data` (the SQLite file) and read `./config` read-only.
 
 ## 2. Secrets and env file
 
-`/etc/footing/footing.env` holds the only secrets. It is read by both units
-via `EnvironmentFile=` and must never be committed:
+`.env` in the repo root holds the only secrets. It is gitignored and must be
+mode `0600`:
 
 ```sh
-cat >/etc/footing/footing.env <<'EOF'
+cat >.env <<'EOF'
 COINGECKO_API_KEY=<analyst key>
 SOLANA_RPC_URL=<https rpc endpoint>
-PORT=3000
+COINGECKO_BASE_URL=https://pro-api.coingecko.com/api/v3
 EOF
-chown footing:footing /etc/footing/footing.env
-chmod 0600 /etc/footing/footing.env
-systemctl restart footing.service footing-watch.service
+chmod 600 .env
+docker compose -f compose.yaml -f compose.prod.yaml up -d
 ```
 
-Verify the key travels header-only (`x-cg-pro-api-key`, never in a query
-string) and never appears in `GET /health`, `/report`, logs, or fixtures:
+`SOLANA_RPC_URL` is only used when `config/treasury-addresses.json` is
+non-empty; the chain check records `no_address` otherwise. The API key is
+sent header-only (`x-cg-pro-api-key`, never in a query string) and never
+appears in `GET /health`, `/report`, logs, or fixtures:
 
 ```sh
-curl -s http://127.0.0.1:3000/health | grep -c "api_key"   # expect 0
-journalctl -u footing.service --since "10 min ago" | grep -ci "key" || true
+curl -s https://footing.techa.pro/health | grep -c "api_key"   # expect 0
+docker compose logs app watcher | grep -ci "api_key" || true
 ```
 
-## 3. 6-hour watcher timer
+## 3. 6-hour watcher
 
-The timer owns the schedule (`OnCalendar=*-*-* 00/6:00:00`, `Persistent=true`
-so a missed run fires at boot). Check it with:
+The `watcher` service loops `node dist/cli.js watch --once` then sleeps
+21600 seconds; the config key `watcher.interval_hours` (6) documents the
+same cadence. Check it with:
 
 ```sh
-systemctl list-timers footing-watch.timer
-journalctl -u footing-watch.service --since "24 hours ago"
+docker compose -f compose.yaml -f compose.prod.yaml logs --tail 50 watcher
+curl -s https://footing.techa.pro/health | python3 -m json.tool
 ```
 
-The config value `watcher.interval_hours: 6` in
-`config/footing.config.json` documents the same cadence; systemd is the
-authority. First smoke test after install:
+Manual smoke pass:
 
 ```sh
-systemctl start footing-watch.service
-journalctl -u footing-watch.service --since "5 min ago"   # expect status=ok
+docker compose -f compose.yaml -f compose.prod.yaml run --rm watcher \
+  node dist/cli.js watch --once
 ```
 
-Live history (48h+ of unattended runs), public DNS/TLS, and the 90-second
-video remain operator gates and are not builder work.
+A partial Coingecko fetch still writes a truncated snapshot whose verdict is
+`unverifiable`; it never reconciles.
 
 ## 4. Caddy reverse proxy
 
-```sh
-cp deploy/Caddyfile.example /etc/caddy/Caddyfile   # then set the real hostname
-caddy reload
-curl -s https://<hostname>/health | head -c 200
+The gateway config is `~/caddy-gateway/Caddyfile`. FOOTING's block:
+
+```caddyfile
+# FOOTING: Solana treasury reconciliation ledger (public, read-only).
+# Stack ~/footing (compose.yaml + compose.prod.yaml), alias footing:3000.
+footing.techa.pro {
+	redir / /report 302
+	encode gzip zstd
+	reverse_proxy footing:3000
+}
 ```
 
-Caddy terminates TLS and proxies to `127.0.0.1:3000`. The API never listens
-on a public interface (`HOST` defaults to `127.0.0.1`).
+After editing, verify Caddy can resolve the app, then format, validate, and
+reload:
+
+```sh
+docker exec caddy-gateway-caddy-1 getent hosts footing
+docker exec caddy-gateway-caddy-1 wget -qO- --timeout=3 http://footing:3000/health
+docker exec caddy-gateway-caddy-1 caddy fmt --overwrite /etc/caddy/Caddyfile
+docker exec caddy-gateway-caddy-1 caddy validate --config /etc/caddy/Caddyfile
+docker exec caddy-gateway-caddy-1 caddy reload --config /etc/caddy/Caddyfile
+curl -I https://footing.techa.pro
+```
+
+If a reload reports the config unchanged after a real edit, the single-file
+bind mount detached: push the content through the container view
+(`docker exec -i caddy-gateway-caddy-1 sh -c 'cat > /etc/caddy/Caddyfile' < ~/caddy-gateway/Caddyfile`)
+or restart the Caddy container.
 
 ## 5. Backup and restore
 
-The ledger is one SQLite file (default `./data/footing.sqlite`, override
-with `FOOTING_DB_PATH`). Snapshots and verdicts are insert-only, so a file
-copy is a consistent backup:
+The ledger is one SQLite file: `data/footing.sqlite` (plus WAL/SHM while
+running). Stop the writers or use SQLite's backup command:
 
 ```sh
-sqlite3 /var/lib/footing/footing.sqlite ".backup '/backup/footing-$(date +%F).sqlite'"
+mkdir -p backup
+docker compose -f compose.yaml -f compose.prod.yaml stop watcher app
+cp data/footing.sqlite "backup/footing-$(date +%F).sqlite"
+docker compose -f compose.yaml -f compose.prod.yaml start app watcher
+# or, with sqlite3 installed:
+# sqlite3 data/footing.sqlite ".backup 'backup/footing-$(date +%F).sqlite'"
 ```
 
-Restore by stopping the service, swapping the file back, and restarting.
-Verify with the replay check (`GET /verdict/<hash>` twice, diff empty) and
+Restore by stopping the stack, swapping the file back, and starting it.
+Verify with the replay check (`GET /verdict/<hash>` twice, `diff` empty) and
 one `bash scripts/acceptance.sh` run against a copy.
 
 ## 6. Watching `/health`
 
 ```sh
-curl -s http://127.0.0.1:3000/health
+curl -s https://footing.techa.pro/health
 ```
 
 - `status: degraded` with `warnings: ["enumeration_incomplete"]` is the
@@ -117,12 +150,20 @@ curl -s http://127.0.0.1:3000/health
 ## 7. Updating
 
 ```sh
-cd /opt/footing && git pull
-npm ci && npm run build && npm test
-bash scripts/acceptance.sh   # 15/15 PASS before restart
-systemctl restart footing.service
+git pull
+docker compose -f compose.yaml -f compose.prod.yaml build
+docker compose --profile tools run --rm --user root seed npm test
+docker compose -f compose.yaml -f compose.prod.yaml up -d
 ```
 
 Never edit rule thresholds to make a verdict flip; thresholds live in
 `config/footing.config.json` and are printed by `/health` so judges can see
 the applied bar.
+
+## 8. Legacy: systemd deployment
+
+`deploy/footing.service`, `deploy/footing-watch.service`, and
+`deploy/footing-watch.timer` remain for a bare-metal install. They require
+Node 24 on the host and run as the `footing` user with
+`/etc/footing/footing.env`. The Compose deployment above is what runs on the
+techa.pro VPS; do not enable both against the same database.

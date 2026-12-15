@@ -1,0 +1,15 @@
+# VPS-only overlay: attach the HTTP app to the shared Caddy gateway.
+# Deploy with: docker compose -f compose.yaml -f compose.prod.yaml up -d
+services:
+  app:
+    container_name: footing
+    networks:
+      default: {}
+      web_gateway:
+        aliases: ["footing"]
+  watcher:
+    container_name: footing-watch
+
+networks:
+  web_gateway:
+    external: true
